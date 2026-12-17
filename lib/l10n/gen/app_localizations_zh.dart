@@ -1542,6 +1542,46 @@ class AppLocalizationsZh extends AppLocalizations {
   String get portYourRole => '您的角色';
 
   @override
+  String get portProfessions => '职业';
+
+  @override
+  String get portSkills => '技能';
+
+  @override
+  String get portProfessionsSearch => '搜索职业…';
+
+  @override
+  String get portSkillsSearch => '搜索技能…';
+
+  @override
+  String get portTagsAddMore => '添加更多…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return '最多 $max 个职业';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return '最多 $max 项技能';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return '没有与“$query”匹配的职业';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return '没有匹配“$query”的技能';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return '移除 $name';
+  }
+
+  @override
   String get settingsAppearance => '外观';
 
   @override

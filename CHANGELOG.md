@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2
+
+- Add professions and skills to a port, when you create it or later in its settings.
+- The port page shows which professions and skills the port is looking for.
+
 ## 1.0.1
 
 - Portfly stays by the clock: closing the window keeps it running, a red dot shows that something is unread, and the menu quits it completely.

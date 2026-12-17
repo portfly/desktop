@@ -1648,6 +1648,46 @@ class AppLocalizationsAr extends AppLocalizations {
   String get portYourRole => 'دورك';
 
   @override
+  String get portProfessions => 'المهن';
+
+  @override
+  String get portSkills => 'المهارات';
+
+  @override
+  String get portProfessionsSearch => 'بحث في المهن…';
+
+  @override
+  String get portSkillsSearch => 'بحث في المهارات…';
+
+  @override
+  String get portTagsAddMore => 'أضف المزيد…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return '$max مهن كحد أقصى';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return '$max مهارات كحد أقصى';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return 'لا توجد مهن تطابق “$query”';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return 'لا توجد مهارات تطابق «$query»';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return 'إزالة $name';
+  }
+
+  @override
   String get settingsAppearance => 'المظهر';
 
   @override

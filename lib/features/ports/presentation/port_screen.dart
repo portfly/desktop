@@ -40,6 +40,7 @@ import 'widgets/port_info.dart';
 import 'widgets/port_labels.dart';
 import 'widgets/port_layout.dart';
 import 'widgets/port_status.dart';
+import 'widgets/port_tags.dart';
 
 class PortScreen extends StatefulWidget {
   const PortScreen({super.key, required this.uid, this.tab, this.issue});
@@ -485,14 +486,17 @@ class _VisitorView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (port.roles.isNotEmpty)
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [for (final r in port.roles) StatusBadge(label: r, tone: BadgeTone.accent)],
-                )
-              else
-                Text(l10n.portAnyRole, style: AppText.body.copyWith(color: c.textMuted)),
+              if (port.roles.isNotEmpty) PortTags(port.roles) else Text(l10n.portAnyRole, style: AppText.body.copyWith(color: c.textMuted)),
+              for (final (kind, tags) in [(PortTagKind.professions, port.professions), (PortTagKind.skills, port.skills)])
+                if (tags.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  Text(
+                    kind.label(l10n),
+                    style: AppText.caption.copyWith(fontWeight: FontWeight.w600, color: c.textSecondary),
+                  ),
+                  const SizedBox(height: 8),
+                  PortTags(tags.map((tag) => tag.name)),
+                ],
               const SizedBox(height: 14),
               if (statusText != null) ...[
                 Align(

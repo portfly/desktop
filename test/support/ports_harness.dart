@@ -34,6 +34,8 @@ Map<String, Object?> portJson({
   bool verified = false,
   bool isAdmin = false,
   bool isHiring = true,
+  List<Map<String, Object?>> professions = const [],
+  List<Map<String, Object?>> skills = const [],
 }) => {
   'id': id,
   'uid': uid,
@@ -50,6 +52,8 @@ Map<String, Object?> portJson({
   'payment_verified': verified,
   if (role == 'owner') 'paid_amount': paid,
   'roles': ['Designer'],
+  'professions': professions,
+  'skills': skills,
   'is_hiring': isHiring,
   'visibility': 'public',
   'members_count': 1,
@@ -62,6 +66,8 @@ Map<String, Object?> portJson({
   'created_at': '2030-01-01T10:00:00Z',
   'updated_at': '2030-01-02T10:00:00Z',
 };
+
+Map<String, Object?> tagJson(int id, String name) => {'id': id, 'slug': name.toLowerCase(), 'name': name};
 
 Map<String, Object?> page(List<Object?> results, {bool more = false}) => {
   'count': results.length,

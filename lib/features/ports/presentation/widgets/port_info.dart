@@ -10,6 +10,7 @@ import '../../../../l10n/l10n.dart';
 import '../../data/money_text.dart';
 import '../../data/port_models.dart';
 import 'port_labels.dart';
+import 'port_tags.dart';
 
 /// Portning vazifalardan tashqari ma'lumoti: tavsif, narx va egasi, jamoa. Vazifalar xulosasi ostida ko'rsatiladi.
 class PortInfo extends StatelessWidget {
@@ -57,6 +58,8 @@ class PortInfo extends StatelessWidget {
             if (port.updatedAt != null) PaneFact(label: l10n.portUpdated, value: Text(context.timeAgo(port.updatedAt))),
           ],
         ),
+        for (final (kind, tags) in [(PortTagKind.professions, port.professions), (PortTagKind.skills, port.skills)])
+          if (tags.isNotEmpty) PaneSection(label: kind.label(l10n), children: [PortTags(tags.map((tag) => tag.name))]),
         PaneSection(
           label: '${l10n.commonTeam} · ${port.team.length}',
           trailing: AppButton.ghost(label: owner && !port.isClosed ? l10n.commonManage : l10n.portView, size: AppButtonSize.sm, onPressed: onTeam),

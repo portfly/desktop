@@ -1572,6 +1572,46 @@ class AppLocalizationsFr extends AppLocalizations {
   String get portYourRole => 'Votre rôle';
 
   @override
+  String get portProfessions => 'Métiers';
+
+  @override
+  String get portSkills => 'Compétences';
+
+  @override
+  String get portProfessionsSearch => 'Rechercher des métiers…';
+
+  @override
+  String get portSkillsSearch => 'Rechercher des compétences…';
+
+  @override
+  String get portTagsAddMore => 'Ajouter d’autres…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return '$max métiers au maximum';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return '$max compétences au maximum';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return 'Aucun métier pour « $query »';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return 'Aucune compétence ne correspond à « $query »';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return 'Retirer $name';
+  }
+
+  @override
   String get settingsAppearance => 'Apparence';
 
   @override

@@ -2,6 +2,8 @@ import '../../../core/network/api_client.dart';
 import '../../../core/network/json.dart';
 import 'port_models.dart';
 
+const _tagResults = 10;
+
 class PortsApi {
   const PortsApi(this._api);
 
@@ -30,8 +32,28 @@ class PortsApi {
     String? budget,
     String? deadline,
     List<String> roles = const [],
-  }) async =>
-      Port(await _api.post<Json>('/ports/', {'name': name, 'desc': desc, 'visibility': visibility, 'budget': budget, 'deadline': deadline, 'roles': roles}));
+    List<PortTag> professions = const [],
+    List<PortTag> skills = const [],
+  }) async => Port(
+    await _api.post<Json>('/ports/', {
+      'name': name,
+      'desc': desc,
+      'visibility': visibility,
+      'budget': budget,
+      'deadline': deadline,
+      'roles': roles,
+      'profession_ids': [for (final tag in professions) tag.id],
+      'skill_ids': [for (final tag in skills) tag.id],
+    }),
+  );
+
+  Future<List<PortTag>> professions(String search) async => [
+    for (final p in (await _api.get<List<Object?>>('/reference/professions/', query: {'search': search})).take(_tagResults))
+      PortTag((p! as Map).cast<String, Object?>()),
+  ];
+
+  Future<List<PortTag>> skills(String search) async =>
+      Page.fromJson(await _api.get<Json>('/reference/skills/', query: {'search': search, 'page_size': _tagResults}), PortTag.new).items;
 
   Future<Port> update(String uid, Json body) async => Port(await _api.patch<Json>('/ports/$uid/', body));
 

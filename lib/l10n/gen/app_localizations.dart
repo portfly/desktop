@@ -2811,6 +2811,66 @@ abstract class AppLocalizations {
   /// **'Your role'**
   String get portYourRole;
 
+  /// No description provided for @portProfessions.
+  ///
+  /// In en, this message translates to:
+  /// **'Professions'**
+  String get portProfessions;
+
+  /// No description provided for @portSkills.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills'**
+  String get portSkills;
+
+  /// No description provided for @portProfessionsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search professions…'**
+  String get portProfessionsSearch;
+
+  /// No description provided for @portSkillsSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search skills…'**
+  String get portSkillsSearch;
+
+  /// No description provided for @portTagsAddMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Add more…'**
+  String get portTagsAddMore;
+
+  /// No description provided for @portProfessionsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} professions'**
+  String portProfessionsLimit(String max);
+
+  /// No description provided for @portSkillsLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'At most {max} skills'**
+  String portSkillsLimit(String max);
+
+  /// No description provided for @portProfessionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No professions match “{query}”'**
+  String portProfessionsEmpty(String query);
+
+  /// No description provided for @portSkillsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No skills match “{query}”'**
+  String portSkillsEmpty(String query);
+
+  /// No description provided for @portTagRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String portTagRemove(String name);
+
   /// No description provided for @settingsAppearance.
   ///
   /// In en, this message translates to:

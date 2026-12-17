@@ -1544,6 +1544,46 @@ class AppLocalizationsTr extends AppLocalizations {
   String get portYourRole => 'Rolünüz';
 
   @override
+  String get portProfessions => 'Meslekler';
+
+  @override
+  String get portSkills => 'Beceriler';
+
+  @override
+  String get portProfessionsSearch => 'Meslek ara…';
+
+  @override
+  String get portSkillsSearch => 'Beceri ara…';
+
+  @override
+  String get portTagsAddMore => 'Daha fazla ekle…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return 'En fazla $max meslek';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return 'En fazla $max beceri';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return '“$query” ile eşleşen meslek yok';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return '“$query” ile eşleşen beceri yok';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return 'Kaldır: $name';
+  }
+
+  @override
   String get settingsAppearance => 'Görünüm';
 
   @override

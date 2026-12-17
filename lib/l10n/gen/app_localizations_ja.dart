@@ -1542,6 +1542,46 @@ class AppLocalizationsJa extends AppLocalizations {
   String get portYourRole => 'あなたの役割';
 
   @override
+  String get portProfessions => '職種';
+
+  @override
+  String get portSkills => 'スキル';
+
+  @override
+  String get portProfessionsSearch => '職種を検索…';
+
+  @override
+  String get portSkillsSearch => 'スキルを検索…';
+
+  @override
+  String get portTagsAddMore => 'さらに追加…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return '職種は最大 $max 件';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return 'スキルは最大 $max 件';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return '「$query」に一致する職種はありません';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return '「$query」に一致するスキルはありません';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return '$name を削除';
+  }
+
+  @override
   String get settingsAppearance => '外観';
 
   @override

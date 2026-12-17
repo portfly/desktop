@@ -50,6 +50,15 @@ class PortTeamEntry {
   String get role => json.string('role');
 }
 
+class PortTag {
+  const PortTag(this.json);
+
+  final Json json;
+
+  int get id => json.integer('id');
+  String get name => json.string('name');
+}
+
 class Port {
   const Port(this.json);
 
@@ -71,6 +80,8 @@ class Port {
   bool get paymentVerified => json.flag('payment_verified');
   String? get paidAmount => json.moneyOrNull('paid_amount');
   List<String> get roles => [for (final r in (json['roles'] as List?) ?? const []) '$r'];
+  List<PortTag> get professions => json.objects('professions').map(PortTag.new).toList();
+  List<PortTag> get skills => json.objects('skills').map(PortTag.new).toList();
   bool get isHiring => json.flag('is_hiring');
   String get visibility => json.string('visibility');
   int get membersCount => json.integer('members_count');

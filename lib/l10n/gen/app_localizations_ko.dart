@@ -1542,6 +1542,46 @@ class AppLocalizationsKo extends AppLocalizations {
   String get portYourRole => '내 역할';
 
   @override
+  String get portProfessions => '직업';
+
+  @override
+  String get portSkills => '기술';
+
+  @override
+  String get portProfessionsSearch => '직업 검색…';
+
+  @override
+  String get portSkillsSearch => '기술 검색…';
+
+  @override
+  String get portTagsAddMore => '더 추가…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return '직업 최대 $max개';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return '기술은 최대 $max개';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return '“$query”와 일치하는 직업이 없습니다';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return '“$query”와 일치하는 기술이 없어요';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return '$name 삭제';
+  }
+
+  @override
   String get settingsAppearance => '화면';
 
   @override

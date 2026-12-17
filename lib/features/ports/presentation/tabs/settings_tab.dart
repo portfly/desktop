@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,7 +23,10 @@ import '../../data/port_models.dart';
 import '../../data/ports_api.dart';
 import '../widgets/port_labels.dart';
 import '../widgets/port_layout.dart';
+import '../widgets/port_tags.dart';
 import '../widgets/visibility_picker.dart';
+
+bool _sameTags(List<PortTag> a, List<PortTag> b) => setEquals({for (final tag in a) tag.id}, {for (final tag in b) tag.id});
 
 String plainAmount(String? value) {
   if (value == null) return '';
@@ -45,6 +49,8 @@ class _SettingsTabState extends State<SettingsTab> {
   final _desc = TextEditingController();
   final _budget = TextEditingController();
   final _roles = TextEditingController();
+  List<PortTag> _professions = const [];
+  List<PortTag> _skills = const [];
   String? _deadline;
   String _status = 'track';
   String _visibility = 'public';
@@ -85,6 +91,8 @@ class _SettingsTabState extends State<SettingsTab> {
     _desc.text = _port.desc;
     _budget.text = plainAmount(_port.budget);
     _roles.text = _port.roles.join(', ');
+    _professions = _port.professions;
+    _skills = _port.skills;
     _deadline = _port.deadline;
     _status = _port.status;
     _visibility = _port.visibility;
@@ -100,6 +108,8 @@ class _SettingsTabState extends State<SettingsTab> {
       _desc.text != _port.desc ||
       _budgetValue != plainAmount(_port.budget) ||
       _roleList.join('|') != _port.roles.join('|') ||
+      !_sameTags(_professions, _port.professions) ||
+      !_sameTags(_skills, _port.skills) ||
       _deadline != _port.deadline ||
       _status != _port.status ||
       _visibility != _port.visibility;
@@ -137,6 +147,8 @@ class _SettingsTabState extends State<SettingsTab> {
           'status': _status,
           'budget': _budgetValue.isEmpty ? null : _budgetValue,
           'roles': _roleList,
+          'profession_ids': [for (final tag in _professions) tag.id],
+          'skill_ids': [for (final tag in _skills) tag.id],
           'visibility': _visibility,
         });
       } on ApiException catch (e) {
@@ -319,6 +331,24 @@ class _SettingsTabState extends State<SettingsTab> {
                         invalid: _fields['roles'] != null,
                         onChanged: (_) => setState(() {}),
                       ),
+                    ),
+                    const SizedBox(height: 14),
+                    PortTagField(
+                      kind: PortTagKind.professions,
+                      api: widget.api,
+                      value: _professions,
+                      enabled: !closed,
+                      error: _fields['profession_ids'],
+                      onChanged: (v) => setState(() => _professions = v),
+                    ),
+                    const SizedBox(height: 14),
+                    PortTagField(
+                      kind: PortTagKind.skills,
+                      api: widget.api,
+                      value: _skills,
+                      enabled: !closed,
+                      error: _fields['skill_ids'],
+                      onChanged: (v) => setState(() => _skills = v),
                     ),
                     const SizedBox(height: 14),
                     AppFormField(

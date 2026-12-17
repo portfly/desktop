@@ -23,6 +23,7 @@ import '../data/port_models.dart';
 import '../data/ports_api.dart';
 import 'widgets/port_labels.dart';
 import 'widgets/port_layout.dart';
+import 'widgets/port_tags.dart';
 import 'widgets/visibility_picker.dart';
 
 const _wideBreakpoint = 880.0;
@@ -32,7 +33,7 @@ const _maxRoleLength = 50;
 const _maxDays = 365;
 const _pricePresets = [100, 500, 1000, 5000];
 const _deadlinePresets = [7, 30, 90];
-const _fieldSteps = {'name': 0, 'desc': 0, 'budget': 1, 'deadline': 1, 'visibility': 2, 'roles': 2};
+const _fieldSteps = {'name': 0, 'desc': 0, 'budget': 1, 'deadline': 1, 'visibility': 2, 'roles': 2, 'profession_ids': 2, 'skill_ids': 2};
 
 /// Port yaratish — to'liq ekranli forma. Telefon faqat public port uchun kerak: buni server aytadi (phone_required).
 Future<void> openCreatePort(BuildContext context) async {
@@ -57,13 +58,23 @@ class _CreatePortScreenState extends State<CreatePortScreen> {
   late final String _initialVisibility = (AppServicesScope.of(context).auth.account?.phoneVerified ?? true) ? 'public' : 'private';
   late String _visibility = _initialVisibility;
   List<String> _roles = const [];
+  List<PortTag> _professions = const [];
+  List<PortTag> _skills = const [];
   int _step = 0;
   bool _busy = false;
   Map<String, String> _fields = const {};
 
   bool get _valid => _name.text.trim().isNotEmpty;
 
-  bool get _dirty => _valid || _desc.text.trim().isNotEmpty || _budget.text.isNotEmpty || _due != null || _roles.isNotEmpty || _visibility != _initialVisibility;
+  bool get _dirty =>
+      _valid ||
+      _desc.text.trim().isNotEmpty ||
+      _budget.text.isNotEmpty ||
+      _due != null ||
+      _roles.isNotEmpty ||
+      _professions.isNotEmpty ||
+      _skills.isNotEmpty ||
+      _visibility != _initialVisibility;
 
   bool get _wide => MediaQuery.sizeOf(context).width >= _wideBreakpoint;
 
@@ -134,6 +145,8 @@ class _CreatePortScreenState extends State<CreatePortScreen> {
           budget: budget.isEmpty ? null : budget,
           deadline: _due,
           roles: roles,
+          professions: _professions,
+          skills: _skills,
         );
       } on ApiException catch (e) {
         if (mounted) _showFieldErrors(e.fields);
@@ -437,6 +450,24 @@ class _CreatePortScreenState extends State<CreatePortScreen> {
             ],
           ),
         ],
+        const SizedBox(height: 22),
+        PortTagField(
+          kind: PortTagKind.professions,
+          api: _api,
+          value: _professions,
+          hint: l10n.portOptional,
+          error: _fields['profession_ids'],
+          onChanged: (v) => setState(() => _professions = v),
+        ),
+        const SizedBox(height: 22),
+        PortTagField(
+          kind: PortTagKind.skills,
+          api: _api,
+          value: _skills,
+          hint: l10n.portOptional,
+          error: _fields['skill_ids'],
+          onChanged: (v) => setState(() => _skills = v),
+        ),
       ],
     );
   }

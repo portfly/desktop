@@ -1628,6 +1628,46 @@ class AppLocalizationsRu extends AppLocalizations {
   String get portYourRole => 'Ваша роль';
 
   @override
+  String get portProfessions => 'Профессии';
+
+  @override
+  String get portSkills => 'Навыки';
+
+  @override
+  String get portProfessionsSearch => 'Поиск профессий…';
+
+  @override
+  String get portSkillsSearch => 'Поиск навыков…';
+
+  @override
+  String get portTagsAddMore => 'Добавить ещё…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return 'Не более $max профессий';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return 'Не больше $max навыков';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return 'Нет профессий по запросу «$query»';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return 'По запросу «$query» навыков нет';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return 'Убрать: $name';
+  }
+
+  @override
   String get settingsAppearance => 'Оформление';
 
   @override

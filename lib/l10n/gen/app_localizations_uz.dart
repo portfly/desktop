@@ -1544,6 +1544,46 @@ class AppLocalizationsUz extends AppLocalizations {
   String get portYourRole => 'Rolingiz';
 
   @override
+  String get portProfessions => 'Kasblar';
+
+  @override
+  String get portSkills => 'Ko\'nikmalar';
+
+  @override
+  String get portProfessionsSearch => 'Kasblarni qidirish…';
+
+  @override
+  String get portSkillsSearch => 'Ko\'nikmalarni qidirish…';
+
+  @override
+  String get portTagsAddMore => 'Yana qo\'shish…';
+
+  @override
+  String portProfessionsLimit(String max) {
+    return 'Ko\'pi bilan $max ta kasb';
+  }
+
+  @override
+  String portSkillsLimit(String max) {
+    return 'Ko\'pi bilan $max ta ko\'nikma';
+  }
+
+  @override
+  String portProfessionsEmpty(String query) {
+    return '“$query” bo\'yicha kasb topilmadi';
+  }
+
+  @override
+  String portSkillsEmpty(String query) {
+    return '“$query” ga mos ko\'nikma yo\'q';
+  }
+
+  @override
+  String portTagRemove(String name) {
+    return 'Olib tashlash: $name';
+  }
+
+  @override
   String get settingsAppearance => 'Ko\'rinish';
 
   @override

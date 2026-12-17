@@ -244,5 +244,15 @@
   "portsDueSoon": "Due soon",
   "portsNoMyTasks": "No open tasks assigned to you.",
   "portsSelectHint": "Select a port to see its summary and open it.",
-  "portYourRole": "Your role"
+  "portYourRole": "Your role",
+  "portProfessions": "Professions",
+  "portSkills": "Skills",
+  "portProfessionsSearch": "Search professions…",
+  "portSkillsSearch": "Search skills…",
+  "portTagsAddMore": "Add more…",
+  "portProfessionsLimit": "At most {max} professions",
+  "portSkillsLimit": "At most {max} skills",
+  "portProfessionsEmpty": "No professions match “{query}”",
+  "portSkillsEmpty": "No skills match “{query}”",
+  "portTagRemove": "Remove {name}"
 }
