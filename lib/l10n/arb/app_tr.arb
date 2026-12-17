@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "30 gün boyunca tekrar değiştiremezsiniz.",
   "settingsDesktop": "Bu bilgisayarda",
   "settingsDesktopAlerts": "Bildirimleri ekranda göster",
-  "settingsDesktopAlertsHint": "Portfly önde değilken: yeni mesajlar, görevler ve istekler.",
+  "settingsDesktopAlertsHint": "Yeni mesajlar, görevler ve istekler. Açık olan sohbet sessiz kalır.",
   "settingsDesktopTray": "Kapatınca çalışmaya devam et",
   "settingsDesktopTrayHint": "Pencere kapanır, saatin yanındaki simge kalır.",
   "settingsDesktopAutostart": "Bilgisayar açılınca başlat",

@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "Keyingi 30 kun davomida uni qayta o'zgartira olmaysiz.",
   "settingsDesktop": "Shu kompyuterda",
   "settingsDesktopAlerts": "Bildirishnomalarni ekranda ko'rsatish",
-  "settingsDesktopAlertsHint": "Portfly oldinda bo'lmaganda: yangi xabarlar, vazifalar va so'rovlar.",
+  "settingsDesktopAlertsHint": "Yangi xabarlar, vazifalar va so'rovlar. Ochiq turgan chat jim turadi.",
   "settingsDesktopTray": "Yopilganda ham ishlab tursin",
   "settingsDesktopTrayHint": "Oyna yopiladi, soat yonidagi belgi qoladi.",
   "settingsDesktopAutostart": "Kompyuter yonganda ochilsin",

@@ -43,6 +43,36 @@ void main() {
     live.dispose();
   });
 
+  testWidgets('a stream that went silent is opened again, pings keep it', (tester) async {
+    final bodies = <StreamController<List<int>>>[];
+    final live = LiveClient(
+      ApiClient(
+        baseUrl: 'http://x',
+        client: MockClient.streaming((request, _) async {
+          bodies.add(StreamController<List<int>>());
+          return http.StreamedResponse(bodies.last.stream, 200);
+        }),
+      ),
+    )..start();
+    await tester.pump();
+    bodies.last.add(utf8.encode('data: {"type": "ready"}\n\n'));
+    await tester.pump();
+
+    for (var i = 0; i < 4; i++) {
+      await tester.pump(const Duration(seconds: 25));
+      bodies.last.add(utf8.encode(': ping\n\n'));
+      await tester.pump();
+    }
+    expect(bodies, hasLength(1));
+    expect(live.connected.value, isTrue);
+
+    await tester.pump(liveSilenceLimit);
+    await tester.pump();
+    expect(bodies, hasLength(2));
+    expect(live.connected.value, isFalse);
+    live.dispose();
+  });
+
   test('refused stream stays disconnected and stop cancels the retry', () async {
     var calls = 0;
     final api = ApiClient(

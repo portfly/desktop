@@ -2183,7 +2183,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsDesktopAlerts => 'إظهار الإشعارات على الشاشة';
 
   @override
-  String get settingsDesktopAlertsHint => 'عندما لا يكون Portfly في الواجهة: الرسائل والمهام والطلبات الجديدة.';
+  String get settingsDesktopAlertsHint => 'الرسائل والمهام والطلبات الجديدة. المحادثة المفتوحة تبقى صامتة.';
 
   @override
   String get settingsDesktopTray => 'مواصلة العمل بعد الإغلاق';

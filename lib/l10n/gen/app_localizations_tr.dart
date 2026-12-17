@@ -2058,7 +2058,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsDesktopAlerts => 'Bildirimleri ekranda göster';
 
   @override
-  String get settingsDesktopAlertsHint => 'Portfly önde değilken: yeni mesajlar, görevler ve istekler.';
+  String get settingsDesktopAlertsHint => 'Yeni mesajlar, görevler ve istekler. Açık olan sohbet sessiz kalır.';
 
   @override
   String get settingsDesktopTray => 'Kapatınca çalışmaya devam et';

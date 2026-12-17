@@ -2049,7 +2049,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsDesktopAlerts => '通知を画面に表示する';
 
   @override
-  String get settingsDesktopAlertsHint => 'Portfly が手前にないとき：新しいメッセージ、タスク、リクエスト。';
+  String get settingsDesktopAlertsHint => '新しいメッセージ、タスク、リクエスト。開いているチャットは通知しません。';
 
   @override
   String get settingsDesktopTray => '閉じても実行を続ける';

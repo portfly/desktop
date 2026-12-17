@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "لن تتمكن من تغييره مرة أخرى لمدة 30 يومًا.",
   "settingsDesktop": "على هذا الكمبيوتر",
   "settingsDesktopAlerts": "إظهار الإشعارات على الشاشة",
-  "settingsDesktopAlertsHint": "عندما لا يكون Portfly في الواجهة: الرسائل والمهام والطلبات الجديدة.",
+  "settingsDesktopAlertsHint": "الرسائل والمهام والطلبات الجديدة. المحادثة المفتوحة تبقى صامتة.",
   "settingsDesktopTray": "مواصلة العمل بعد الإغلاق",
   "settingsDesktopTrayHint": "تُغلق النافذة وتبقى الأيقونة بجانب الساعة.",
   "settingsDesktopAutostart": "الفتح عند تشغيل الكمبيوتر",

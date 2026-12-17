@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "Vous ne pourrez plus le changer pendant 30 jours.",
   "settingsDesktop": "Sur cet ordinateur",
   "settingsDesktopAlerts": "Afficher les notifications à l’écran",
-  "settingsDesktopAlertsHint": "Quand Portfly n’est pas au premier plan : nouveaux messages, tâches et demandes.",
+  "settingsDesktopAlertsHint": "Nouveaux messages, tâches et demandes. La discussion ouverte reste silencieuse.",
   "settingsDesktopTray": "Rester actif après la fermeture",
   "settingsDesktopTrayHint": "La fenêtre se ferme, l’icône près de l’horloge reste.",
   "settingsDesktopAutostart": "Ouvrir au démarrage de l’ordinateur",

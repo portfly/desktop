@@ -2,6 +2,9 @@
 
 ## 1.0.3
 
+- Notifications now pop up while Portfly is in front too. Only the chat you have open stays quiet.
+- A chat you left for another tab no longer marks new messages as read.
+- Notifications keep coming after the computer wakes up or changes network.
 - The app icon has clean edges: the dark line around its corners is gone.
 - On Windows the icon is sharp at every size.
 

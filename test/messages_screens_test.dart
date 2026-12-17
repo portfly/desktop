@@ -74,6 +74,8 @@ class Harness {
 
   final Object? Function(http.Request request) handler;
   final List<http.Request> requests = [];
+  final visible = ValueNotifier(true);
+  AppServices? services;
 
   Future<void> pump(WidgetTester tester, {String? portUid, Size size = const Size(1200, 900)}) async {
     tester.view.physicalSize = size;
@@ -86,13 +88,17 @@ class Harness {
       final body = handler(request);
       return body is http.Response ? body : http.Response.bytes(utf8.encode(jsonEncode(body)), 200, headers: {'content-type': 'application/json'});
     });
-    final services = AppServices.create(storage: store, baseUrl: 'http://x', window: NoopWindowMode(), deviceLanguage: 'en', httpClient: client)
+    final services = this.services = AppServices.create(storage: store, baseUrl: 'http://x', window: NoopWindowMode(), deviceLanguage: 'en', httpClient: client)
       ..auth.restore();
     final router = GoRouter(
       routes: [
         GoRoute(
           path: '/',
-          builder: (_, _) => MessagesScreen(portUid: portUid),
+          builder: (_, _) => ValueListenableBuilder(
+            valueListenable: visible,
+            builder: (_, enabled, child) => TickerMode(enabled: enabled, child: child!),
+            child: MessagesScreen(portUid: portUid),
+          ),
         ),
         GoRoute(
           path: '/u/:username',
@@ -186,6 +192,29 @@ void main() {
     expect(harness.where('POST', '/ports/messages/read/'), isNotEmpty);
     expect(harness.where('GET', '/ports/messages/').any((r) => r.url.queryParameters['port'] == '7'), isTrue);
     await unmount(tester);
+  });
+
+  testWidgets('a chat behind another tab leaves new messages unread until it is back', (tester) async {
+    var messages = [message(1, 'First note', from: me)];
+    final harness = Harness((r) => chatApi(r, messages: messages));
+    await harness.pump(tester);
+    final read = harness.where('POST', '/ports/messages/read/').length;
+
+    harness.visible.value = false;
+    await tester.pump();
+    messages = [message(2, 'While you were away'), ...messages];
+    await tester.pump(const Duration(seconds: 13));
+    await tester.pump();
+    expect(harness.where('POST', '/ports/messages/read/').length, read);
+    expect(harness.services!.openChat, isNull);
+
+    harness.visible.value = true;
+    await tester.pumpAndSettle();
+    expect(harness.where('POST', '/ports/messages/read/').length, read + 1);
+    expect(find.text('While you were away', findRichText: true), findsWidgets);
+    expect(harness.services!.openChat?.id, 7);
+    await unmount(tester);
+    expect(harness.services!.openChat, isNull);
   });
 
   testWidgets('tapping a chat image opens the fullscreen viewer and Close or Esc pops it', (tester) async {
@@ -285,7 +314,13 @@ void main() {
 
     testWidgets('a closed port offers only copy items', (tester) async {
       mockClipboard(tester);
-      final harness = Harness((r) => chatApi(r, ports: [port(status: 'done')], messages: [message(2, 'Old news', from: me)]));
+      final harness = Harness(
+        (r) => chatApi(
+          r,
+          ports: [port(status: 'done')],
+          messages: [message(2, 'Old news', from: me)],
+        ),
+      );
       await harness.pump(tester);
 
       await tester.longPress(find.text('Old news', findRichText: true));

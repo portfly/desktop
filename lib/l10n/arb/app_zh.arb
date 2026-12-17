@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "30 天内无法再次更改。",
   "settingsDesktop": "在此电脑上",
   "settingsDesktopAlerts": "在屏幕上显示通知",
-  "settingsDesktopAlertsHint": "当 Portfly 不在前台时：新消息、任务和请求。",
+  "settingsDesktopAlertsHint": "新消息、任务和请求。当前打开的聊天不会提醒。",
   "settingsDesktopTray": "关闭后继续运行",
   "settingsDesktopTrayHint": "窗口会关闭，时钟旁边的图标会保留。",
   "settingsDesktopAutostart": "开机时打开",

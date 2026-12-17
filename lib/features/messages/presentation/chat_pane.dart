@@ -72,7 +72,8 @@ class ChatPane extends StatefulWidget {
 }
 
 class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
-  late final LiveClient _liveClient = AppServicesScope.of(context).live;
+  late final AppServices _services = AppServicesScope.of(context);
+  late final LiveClient _liveClient = _services.live;
   StreamSubscription<LiveEvent>? _live;
   final _ctl = TextEditingController();
   final _focus = FocusNode();
@@ -90,6 +91,7 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
   bool _loadingOlder = false;
   bool _sending = false;
   bool _foreground = true;
+  bool _visible = false;
 
   PortRef get _port => widget.thread.port;
   MessagesApi get _api => widget.api;
@@ -108,8 +110,24 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
     _loadFirst();
   }
 
+  /// Boshqa bo'lim ochilganda chat daraxtda qoladi: ko'rinmayotganda yangilanmaydi va xabarlarni o'qilgan qilmaydi.
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final visible = TickerMode.valuesOf(context).enabled;
+    if (visible == _visible) return;
+    _visible = visible;
+    visible ? _services.openChat = _port : _leaveChat();
+    if (visible) _refresh();
+  }
+
+  void _leaveChat() {
+    if (_services.openChat?.id == _port.id) _services.openChat = null;
+  }
+
   @override
   void dispose() {
+    _leaveChat();
     WidgetsBinding.instance.removeObserver(this);
     _poll?.cancel();
     _live?.cancel();
@@ -154,7 +172,7 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
   }
 
   Future<void> _refresh() async {
-    if (_loading || _loadingOlder || _sending || !_foreground || !mounted) return;
+    if (_loading || _loadingOlder || _sending || !_foreground || !_visible || !mounted) return;
     try {
       final page = await _api.page(_port.id, 1);
       if (!mounted) return;
@@ -199,9 +217,8 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
   }
 
   Future<void> _markRead() async {
-    final services = AppServicesScope.of(context);
     try {
-      services.setUnreadMessages(await _api.markRead(_port.id));
+      _services.setUnreadMessages(await _api.markRead(_port.id));
       if (mounted) widget.onRead();
     } catch (_) {
       return;

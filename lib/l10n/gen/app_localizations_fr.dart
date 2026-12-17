@@ -2102,7 +2102,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsDesktopAlerts => 'Afficher les notifications à l’écran';
 
   @override
-  String get settingsDesktopAlertsHint => 'Quand Portfly n’est pas au premier plan : nouveaux messages, tâches et demandes.';
+  String get settingsDesktopAlertsHint => 'Nouveaux messages, tâches et demandes. La discussion ouverte reste silencieuse.';
 
   @override
   String get settingsDesktopTray => 'Rester actif après la fermeture';

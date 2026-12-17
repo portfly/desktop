@@ -2159,7 +2159,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsDesktopAlerts => 'Показывать уведомления на экране';
 
   @override
-  String get settingsDesktopAlertsHint => 'Когда Portfly не на переднем плане: новые сообщения, задачи и заявки.';
+  String get settingsDesktopAlertsHint => 'Новые сообщения, задачи и заявки. Открытый чат не беспокоит.';
 
   @override
   String get settingsDesktopTray => 'Продолжать работу после закрытия';

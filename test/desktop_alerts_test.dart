@@ -8,6 +8,7 @@ import 'package:portfly_app/app/app_services.dart';
 import 'package:portfly_app/core/platform/system_notifier.dart';
 import 'package:portfly_app/core/platform/window_mode.dart';
 import 'package:portfly_app/features/notifications/application/desktop_alerts.dart';
+import 'package:portfly_app/features/tasks/data/task_models.dart';
 
 import 'support/memory_store.dart';
 import 'support/shell_harness.dart' show accountJson, jsonReply, pageOf;
@@ -50,7 +51,7 @@ Map<String, Object?> messageJson({int author = 2, String content = 'Hello', Stri
 };
 
 class Setup {
-  Setup({Map<String, Object?>? message, this.focused = false}) {
+  Setup({Map<String, Object?>? message, this.focused = false, this.noteUrl = '/ports/abc/tasks'}) {
     final client = MockClient.streaming((request, _) async {
       requests.add('${request.method} ${request.url.path}');
       http.StreamedResponse send(http.Response r) => http.StreamedResponse(Stream.value(r.bodyBytes), r.statusCode, headers: r.headers);
@@ -67,15 +68,7 @@ class Setup {
         '/notifications/' => send(
           jsonReply(
             pageOf([
-              {
-                'id': 70,
-                'kind': 'task',
-                'title': 'New task',
-                'body': 'Logo',
-                'url': '/ports/abc/tasks',
-                'is_read': false,
-                'created_at': '2030-01-01T10:00:00Z',
-              },
+              {'id': 70, 'kind': 'task', 'title': 'New task', 'body': 'Logo', 'url': noteUrl, 'is_read': false, 'created_at': '2030-01-01T10:00:00Z'},
             ]),
           ),
         ),
@@ -89,6 +82,7 @@ class Setup {
   }
 
   final bool focused;
+  final String noteUrl;
   final events = StreamController<List<int>>();
   final requests = <String>[];
   final notifier = FakeNotifier();
@@ -109,6 +103,8 @@ class Setup {
 
   Future<void> sendMessage() => send({'type': 'message', 'port': 5, 'id': 9, 'action': 'created'});
 }
+
+PortRef _chat(int id, String uid) => PortRef.fromJson({'id': id, 'uid': uid, 'name': uid, 'team': <Object?>[]});
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -169,12 +165,27 @@ void main() {
     expect(s.requests, contains('POST /notifications/70/read/'));
   });
 
-  test('stays quiet while the window is in front or when switched off', () async {
-    final front = Setup(focused: true);
-    await front.start();
-    await front.sendMessage();
-    expect(front.notifier.shown, isEmpty);
+  test('pops up while the window is in front, except for the chat that is open', () async {
+    final other = Setup(focused: true)..services.openChat = _chat(6, 'other');
+    await other.start();
+    await other.sendMessage();
+    await other.send({'type': 'notification', 'id': 70});
+    expect(other.notifier.shown, hasLength(2));
 
+    final open = Setup(focused: true, noteUrl: '/messages?port=abc')..services.openChat = _chat(5, 'abc');
+    await open.start();
+    await open.sendMessage();
+    await open.send({'type': 'notification', 'id': 70});
+    expect(open.notifier.shown, isEmpty);
+
+    final behind = Setup(noteUrl: '/messages?port=abc')..services.openChat = _chat(5, 'abc');
+    await behind.start();
+    await behind.sendMessage();
+    await behind.send({'type': 'notification', 'id': 70});
+    expect(behind.notifier.shown, hasLength(2));
+  });
+
+  test('stays quiet when switched off', () async {
     final off = Setup();
     off.services.settings.systemNotifications = false;
     await off.start();

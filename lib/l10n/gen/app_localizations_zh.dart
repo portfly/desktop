@@ -2049,7 +2049,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsDesktopAlerts => '在屏幕上显示通知';
 
   @override
-  String get settingsDesktopAlertsHint => '当 Portfly 不在前台时：新消息、任务和请求。';
+  String get settingsDesktopAlertsHint => '新消息、任务和请求。当前打开的聊天不会提醒。';
 
   @override
   String get settingsDesktopTray => '关闭后继续运行';

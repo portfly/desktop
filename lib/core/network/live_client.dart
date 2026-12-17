@@ -8,6 +8,9 @@ import 'api_client.dart';
 const _minDelay = Duration(seconds: 5);
 const _maxDelay = Duration(minutes: 5);
 
+/// Server har 25 soniyada `: ping` yuboradi. Shuncha jim turgan ulanish uzilgan (uyqu, tarmoq almashishi), faqat buni sezmagan.
+const liveSilenceLimit = Duration(seconds: 70);
+
 /// Server hodisasi: faqat nima o'zgargani (port chati, bildirishnoma) — ma'lumotning o'zi oddiy API orqali olinadi.
 class LiveEvent {
   const LiveEvent({required this.type, this.id, this.port, this.action, this.again = false});
@@ -39,6 +42,7 @@ class LiveClient {
   final _events = StreamController<LiveEvent>.broadcast();
   StreamSubscription<String>? _lines;
   Timer? _retry;
+  Timer? _silence;
   Duration _delay = _minDelay;
   bool _running = false;
   bool _readyBefore = false;
@@ -57,6 +61,7 @@ class LiveClient {
   void reconnect() {
     if (!_running) return;
     _retry?.cancel();
+    _silence?.cancel();
     _lines?.cancel();
     _lines = null;
     connected.value = false;
@@ -67,6 +72,7 @@ class LiveClient {
   void stop() {
     _running = false;
     _retry?.cancel();
+    _silence?.cancel();
     _lines?.cancel();
     _lines = null;
     connected.value = false;
@@ -81,13 +87,27 @@ class LiveClient {
         return;
       }
       final parser = _SseParser(_dispatch);
+      _watchSilence();
       _lines = res.stream
           .transform(utf8.decoder)
           .transform(const LineSplitter())
-          .listen(parser.add, onDone: _closed, onError: (_) => _closed(), cancelOnError: true);
+          .listen(
+            (line) {
+              _watchSilence();
+              parser.add(line);
+            },
+            onDone: _closed,
+            onError: (_) => _closed(),
+            cancelOnError: true,
+          );
     } catch (_) {
       _closed();
     }
+  }
+
+  void _watchSilence() {
+    _silence?.cancel();
+    _silence = Timer(liveSilenceLimit, reconnect);
   }
 
   void _dispatch(String data) {
@@ -109,6 +129,7 @@ class LiveClient {
   }
 
   void _closed() {
+    _silence?.cancel();
     _lines = null;
     connected.value = false;
     if (!_running) return;

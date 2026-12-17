@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "В течение следующих 30 дней изменить его снова будет нельзя.",
   "settingsDesktop": "На этом компьютере",
   "settingsDesktopAlerts": "Показывать уведомления на экране",
-  "settingsDesktopAlertsHint": "Когда Portfly не на переднем плане: новые сообщения, задачи и заявки.",
+  "settingsDesktopAlertsHint": "Новые сообщения, задачи и заявки. Открытый чат не беспокоит.",
   "settingsDesktopTray": "Продолжать работу после закрытия",
   "settingsDesktopTrayHint": "Окно закроется, значок возле часов останется.",
   "settingsDesktopAutostart": "Открывать при включении компьютера",

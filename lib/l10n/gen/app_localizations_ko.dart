@@ -2049,7 +2049,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsDesktopAlerts => '화면에 알림 표시';
 
   @override
-  String get settingsDesktopAlertsHint => 'Portfly가 앞에 없을 때: 새 메시지, 작업, 요청.';
+  String get settingsDesktopAlertsHint => '새 메시지, 작업, 요청. 열려 있는 채팅은 알리지 않습니다.';
 
   @override
   String get settingsDesktopTray => '닫아도 계속 실행';

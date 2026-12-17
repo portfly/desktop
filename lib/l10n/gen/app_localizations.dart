@@ -3750,7 +3750,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDesktopAlertsHint.
   ///
   /// In en, this message translates to:
-  /// **'When Portfly is not in front: new messages, tasks and requests.'**
+  /// **'New messages, tasks and requests. The chat you have open stays quiet.'**
   String get settingsDesktopAlertsHint;
 
   /// No description provided for @settingsDesktopTray.

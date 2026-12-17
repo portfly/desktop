@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "Du kannst ihn 30 Tage lang nicht erneut ändern.",
   "settingsDesktop": "Auf diesem Computer",
   "settingsDesktopAlerts": "Benachrichtigungen auf dem Bildschirm anzeigen",
-  "settingsDesktopAlertsHint": "Wenn Portfly nicht im Vordergrund ist: neue Nachrichten, Aufgaben und Anfragen.",
+  "settingsDesktopAlertsHint": "Neue Nachrichten, Aufgaben und Anfragen. Der geöffnete Chat bleibt still.",
   "settingsDesktopTray": "Nach dem Schließen weiterlaufen",
   "settingsDesktopTrayHint": "Das Fenster schließt sich, das Symbol neben der Uhr bleibt.",
   "settingsDesktopAutostart": "Beim Start des Computers öffnen",

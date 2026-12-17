@@ -606,7 +606,7 @@
   "settingsUsernameConfirmHint": "30 日間は再度変更できません。",
   "settingsDesktop": "このパソコン",
   "settingsDesktopAlerts": "通知を画面に表示する",
-  "settingsDesktopAlertsHint": "Portfly が手前にないとき：新しいメッセージ、タスク、リクエスト。",
+  "settingsDesktopAlertsHint": "新しいメッセージ、タスク、リクエスト。開いているチャットは通知しません。",
   "settingsDesktopTray": "閉じても実行を続ける",
   "settingsDesktopTrayHint": "ウィンドウは閉じ、時計の横のアイコンは残ります。",
   "settingsDesktopAutostart": "パソコンの起動時に開く",

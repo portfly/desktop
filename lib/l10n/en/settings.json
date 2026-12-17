@@ -145,7 +145,7 @@
   "settingsUsernameConfirmHint": "You won't be able to change it again for 30 days.",
   "settingsDesktop": "On this computer",
   "settingsDesktopAlerts": "Show notifications on the screen",
-  "settingsDesktopAlertsHint": "When Portfly is not in front: new messages, tasks and requests.",
+  "settingsDesktopAlertsHint": "New messages, tasks and requests. The chat you have open stays quiet.",
   "settingsDesktopTray": "Keep running after closing",
   "settingsDesktopTrayHint": "The window closes, the icon near the clock stays.",
   "settingsDesktopAutostart": "Open when the computer starts",

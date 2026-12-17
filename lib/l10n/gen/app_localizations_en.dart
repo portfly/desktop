@@ -2058,7 +2058,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsDesktopAlerts => 'Show notifications on the screen';
 
   @override
-  String get settingsDesktopAlertsHint => 'When Portfly is not in front: new messages, tasks and requests.';
+  String get settingsDesktopAlertsHint => 'New messages, tasks and requests. The chat you have open stays quiet.';
 
   @override
   String get settingsDesktopTray => 'Keep running after closing';

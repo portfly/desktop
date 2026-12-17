@@ -57,6 +57,9 @@ class AppServices {
 
   /// main.dart'dan beriladi; testlarda bo'lmaydi.
   DesktopIntegration? desktop;
+
+  /// Hozir ekranda ochiq turgan port chati.
+  PortRef? openChat;
   late final LiveClient live = LiveClient(api);
   AppLifecycleListener? _lifecycle;
   StreamSubscription<LiveEvent>? _portEvents;

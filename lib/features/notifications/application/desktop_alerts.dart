@@ -20,7 +20,7 @@ int _noteId(int id) => id * 2 + 2;
 
 int _chatId(int portId) => portId * 2 + 3;
 
-/// Oyna oldinda bo'lmaganda yangi bildirishnoma va chat xabarlarini tizim xabarnomasi qilib ko'rsatadi.
+/// Yangi bildirishnoma va chat xabarlarini tizim xabarnomasi qilib ko'rsatadi. Ko'z oldida ochiq turgan chat jim turadi.
 class DesktopAlerts {
   DesktopAlerts({required this.services, required this.notifier, required this.onOpen, bool Function()? focused}) : _focused = focused ?? _appFocused;
 
@@ -44,7 +44,9 @@ class DesktopAlerts {
     await notifier.start(_onTap);
   }
 
-  bool get _quiet => !services.settings.systemNotifications || !services.auth.isSignedIn || _focused();
+  bool get _quiet => !services.settings.systemNotifications || !services.auth.isSignedIn;
+
+  PortRef? get _chatInView => _focused() ? services.openChat : null;
 
   Future<void> _onEvent(LiveEvent event) async {
     if (event.type == 'read') {
@@ -64,7 +66,10 @@ class DesktopAlerts {
     final page = await _notifications.page(unreadOnly: true, size: 10);
     final note = page.items.where((n) => n.id == event.id).firstOrNull;
     if (note == null || _quiet) return;
-    await _show(id: _noteId(note.id), title: note.title, body: note.body, route: routeForNotificationUrl(note.url), note: note.id);
+    final route = routeForNotificationUrl(note.url);
+    final chat = _chatInView;
+    if (chat != null && route == chatRoute(chat.uid)) return;
+    await _show(id: _noteId(note.id), title: note.title, body: note.body, route: route, note: note.id);
   }
 
   Future<void> _showMessage(LiveEvent event) async {
@@ -75,7 +80,7 @@ class DesktopAlerts {
     final author = message.user;
     if (message.isEvent || message.isDeleted || author == null || message.isMine(me) || message.users.any((u) => u.id == me)) return;
     final port = await _port(message.portId);
-    if (port == null || _quiet) return;
+    if (port == null || _quiet || _chatInView?.id == port.id) return;
     await _show(
       id: _chatId(port.id),
       title: '${author.name} · ${port.name}',

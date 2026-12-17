@@ -2058,7 +2058,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get settingsDesktopAlerts => 'Bildirishnomalarni ekranda ko\'rsatish';
 
   @override
-  String get settingsDesktopAlertsHint => 'Portfly oldinda bo\'lmaganda: yangi xabarlar, vazifalar va so\'rovlar.';
+  String get settingsDesktopAlertsHint => 'Yangi xabarlar, vazifalar va so\'rovlar. Ochiq turgan chat jim turadi.';
 
   @override
   String get settingsDesktopTray => 'Yopilganda ham ishlab tursin';
