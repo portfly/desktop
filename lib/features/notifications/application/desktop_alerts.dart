@@ -69,7 +69,7 @@ class DesktopAlerts {
     final route = routeForNotificationUrl(note.url);
     final chat = _chatInView;
     if (chat != null && route == chatRoute(chat.uid)) return;
-    await _show(id: _noteId(note.id), title: note.title, body: note.body, route: route, note: note.id);
+    await _show(id: _noteId(note.id), title: note.title, body: note.body, route: route, note: note.id, face: _face(note.actor?.name, note.actor?.photo));
   }
 
   Future<void> _showMessage(LiveEvent event) async {
@@ -86,8 +86,11 @@ class DesktopAlerts {
       title: '${author.name} · ${port.name}',
       body: message.content.isNotEmpty ? message.content : _l10n.chatPhoto,
       route: chatRoute(port.uid),
+      face: _face(author.name, author.photo),
     );
   }
+
+  NoteFace? _face(String? name, String? photo) => name == null || name.isEmpty ? null : (name: name, photo: photo);
 
   Future<PortRef?> _port(int id) async {
     if (!_ports.containsKey(id)) {
@@ -103,11 +106,12 @@ class DesktopAlerts {
     await _show(id: _keepsRunningId, title: _l10n.desktopStillRunning, body: _l10n.desktopStillRunningHint);
   }
 
-  Future<void> _show({required int id, required String title, required String body, String? route, int? note}) => notifier.show(
+  Future<void> _show({required int id, required String title, required String body, String? route, int? note, NoteFace? face}) => notifier.show(
     id: id,
     title: title,
     body: body.length > _bodyLimit ? '${body.characters.take(_bodyLimit)}…' : body,
     payload: jsonEncode({'route': ?route, 'note': ?note}),
+    face: face,
   );
 
   void _onTap(String payload, String? token) {

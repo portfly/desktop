@@ -168,6 +168,8 @@ class AppColors extends ThemeExtension<AppColors> {
 
   final List<Color> chart;
 
+  Color toneOf(String name) => chart[name.runes.fold<int>(7, (hash, ch) => (hash * 31 + ch) & 0xFFFFFFFF) % chart.length];
+
   @override
   AppColors copyWith() => this;
 

@@ -1,23 +1,37 @@
 import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show Bidi;
 
 import '../core/platform/system_notifier.dart';
 import '../core/platform/system_tray.dart';
+import '../core/theme/app_colors.dart';
 import '../features/notifications/application/desktop_alerts.dart';
 import '../features/notifications/application/notification_routes.dart';
 import '../l10n/l10n.dart';
 import 'app_services.dart';
+import 'app_settings.dart';
 
 const _hintKey = 'portfly.tray.hint';
 const _trayWait = Duration(seconds: 15);
+
+PopupStyle _popupStyle(AppSettings settings) {
+  final dark = switch (settings.themeMode) {
+    ThemeMode.light => false,
+    ThemeMode.dark => true,
+    ThemeMode.system => PlatformDispatcher.instance.platformBrightness == Brightness.dark,
+  };
+  final rtl = Bidi.isRtlLanguage(settings.locale.languageCode);
+  return (colors: dark ? AppColors.dark : AppColors.light, direction: rtl ? TextDirection.rtl : TextDirection.ltr);
+}
 
 /// Kompyuter bilan bog'lanish: soat yonidagi belgi, X bosilganda fonda qolish va tizim xabarnomalari.
 class DesktopIntegration {
   DesktopIntegration(this._services, {SystemTray? tray, SystemNotifier? notifier})
     : tray = tray ?? SystemTray.forPlatform(),
-      _notifier = notifier ?? SystemNotifier.forPlatform();
+      _notifier = notifier ?? SystemNotifier.forPlatform(style: () => _popupStyle(_services.settings));
 
   final AppServices _services;
   final SystemTray tray;

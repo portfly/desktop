@@ -13,7 +13,7 @@ import 'package:portfly_app/features/tasks/data/task_models.dart';
 import 'support/memory_store.dart';
 import 'support/shell_harness.dart' show accountJson, jsonReply, pageOf;
 
-typedef Shown = ({int id, String title, String body, String payload});
+typedef Shown = ({int id, String title, String body, String payload, NoteFace? face});
 
 class FakeNotifier implements SystemNotifier {
   final shown = <Shown>[];
@@ -24,8 +24,8 @@ class FakeNotifier implements SystemNotifier {
   Future<void> start(NotificationTap onTap) async => tap = onTap;
 
   @override
-  Future<void> show({required int id, required String title, required String body, required String payload}) async =>
-      shown.add((id: id, title: title, body: body, payload: payload));
+  Future<void> show({required int id, required String title, required String body, required String payload, NoteFace? face}) async =>
+      shown.add((id: id, title: title, body: body, payload: payload, face: face));
 
   @override
   Future<void> cancel(int id) async => cancelled.add(id);
@@ -116,6 +116,7 @@ void main() {
 
     final note = s.notifier.shown.single;
     expect((note.title, note.body), ('Sara Yusupova · Coffee shop', 'Hello'));
+    expect(note.face, (name: 'Sara Yusupova', photo: null));
 
     s.notifier.tap!(note.payload, 'token');
     expect(s.opened.single, ('/messages?port=abc', 'token'));

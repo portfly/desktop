@@ -93,12 +93,9 @@ class UserAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.colors;
-    final hash = name.runes.fold<int>(7, (h, ch) => (h * 31 + ch) & 0xFFFFFFFF);
-    final tone = c.chart[hash % c.chart.length];
     final initials = initialsOf(name);
     final radius = AppRadius.all(square ? size * 0.3 : size / 2);
-    final letters = _letters(context, initials, tone);
+    final letters = _letters(context, initials, context.colors.toneOf(name));
     if (photo != null && photo!.isNotEmpty) {
       return ClipRRect(
         borderRadius: radius,

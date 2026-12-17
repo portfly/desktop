@@ -37,8 +37,9 @@ lib/
 - **Soat yonidagi belgi** (`system_tray.dart`, `linux_tray.dart`). X oynani yashiradi, ilova belgida qoladi; menyudagi
   "Chiqish" to'liq yopadi. Belgi uchun joyi yo'q Linux ish stollarida X ilovani yopadi. Windows va macOS'da
   `packages/tray_manager`, Linux'da to'g'ridan-to'g'ri D-Bus. Rasmlar: `python3 tool/gen_tray_icons.py` -> `assets/tray`.
-- **Tizim xabarnomalari** (`system_notifier.dart`, `desktop_alerts.dart`). Bildirishnomalar
-  va chat xabarlari, oyna oldinda bo'lsa ham; faqat ko'z oldida ochiq chat jim turadi. Chat belgilashi (@) ikki marta chiqmaydi, bitta port xabarlari bitta xabarnomada almashadi.
+- **Xabarnomalar** (`system_notifier.dart`, `desktop_alerts.dart`). Windows va macOS'da burchakda chiqadigan o'z oynachamiz:
+  rasmini `popup_painter.dart` chizadi, oynani `windows/runner/toast_popup.cpp` va `macos/Runner/ToastPopup.swift` ko'rsatadi, ruxsat
+  so'ralmaydi. Linux'da tizimniki (D-Bus), chunki Wayland oynani burchakka qo'ydirmaydi. Bildirishnomalar va chat xabarlari, oyna oldinda bo'lsa ham; faqat ko'z oldida ochiq chat jim turadi. Chat belgilashi (@) ikki marta chiqmaydi, bitta port xabarlari bitta xabarnomada almashadi.
 - **Yangi versiya** (`update_checker.dart`). Ochilganda va har 6 soatda `https://portfly.me/releases/desktop.json`;
   yangisi bo'lsa tepada xabar chiqadi, tugma shu kompyuterga mos faylni yuklab oladi.
 - **Kompyuter yonganda ochilish** (`autostart.dart`). Windows va Linux'da `--hidden` bilan: oyna ko'rinmaydi.

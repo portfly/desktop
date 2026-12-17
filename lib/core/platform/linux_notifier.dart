@@ -48,7 +48,7 @@ class LinuxNotifier implements SystemNotifier {
   }
 
   @override
-  Future<void> show({required int id, required String title, required String body, required String payload}) async {
+  Future<void> show({required int id, required String title, required String body, required String payload, NoteFace? face}) async {
     final reply = await _call('Notify', [
       const DBusString('Portfly'),
       DBusUint32(_shown[id]?.system ?? 0),

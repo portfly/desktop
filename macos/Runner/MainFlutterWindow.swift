@@ -3,6 +3,8 @@ import FlutterMacOS
 import ServiceManagement
 
 class MainFlutterWindow: NSWindow {
+  private var popups: PopupChannel?
+
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
     let windowFrame = self.frame
@@ -11,6 +13,7 @@ class MainFlutterWindow: NSWindow {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
     registerAutostart(flutterViewController.engine.binaryMessenger)
+    popups = PopupChannel(flutterViewController.engine.binaryMessenger)
 
     super.awakeFromNib()
   }

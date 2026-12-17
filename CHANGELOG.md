@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4
+
+- On Windows and macOS, notifications are now Portfly's own cards in the corner of the screen, with the sender's photo. They need no permission.
+- A card waits while the mouse is over it or you are away from the computer. Click it to open the chat or task, or close it with ×.
+
 ## 1.0.3
 
 - Notifications now pop up while Portfly is in front too. Only the chat you have open stays quiet.
