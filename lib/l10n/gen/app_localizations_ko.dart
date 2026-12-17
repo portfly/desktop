@@ -473,6 +473,29 @@ class AppLocalizationsKo extends AppLocalizations {
   String get confirmAnswer => '답변';
 
   @override
+  String get trayOpen => 'Portfly 열기';
+
+  @override
+  String get trayQuit => '종료';
+
+  @override
+  String get desktopStillRunning => 'Portfly가 계속 실행 중입니다';
+
+  @override
+  String get desktopStillRunningHint => '새 메시지가 여기에 표시됩니다. 완전히 종료하려면 시계 옆 아이콘을 사용하세요.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version 버전이 나왔습니다';
+  }
+
+  @override
+  String get updateNow => '업데이트';
+
+  @override
+  String get updateLater => '나중에';
+
+  @override
   String get chatSearchHint => '포트와 멤버 검색';
 
   @override
@@ -1978,6 +2001,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => '30일 동안 다시 변경할 수 없습니다.';
+
+  @override
+  String get settingsDesktop => '이 컴퓨터';
+
+  @override
+  String get settingsDesktopAlerts => '화면에 알림 표시';
+
+  @override
+  String get settingsDesktopAlertsHint => 'Portfly가 앞에 없을 때: 새 메시지, 작업, 요청.';
+
+  @override
+  String get settingsDesktopTray => '닫아도 계속 실행';
+
+  @override
+  String get settingsDesktopTrayHint => '창은 닫히고 시계 옆 아이콘은 남습니다.';
+
+  @override
+  String get settingsDesktopAutostart => '컴퓨터가 켜질 때 열기';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return '버전 $version';
+  }
 
   @override
   String get taskScreenTitle => '내 작업';

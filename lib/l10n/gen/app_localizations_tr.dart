@@ -474,6 +474,29 @@ class AppLocalizationsTr extends AppLocalizations {
   String get confirmAnswer => 'Yanıt';
 
   @override
+  String get trayOpen => 'Portfly’ı aç';
+
+  @override
+  String get trayQuit => 'Çıkış';
+
+  @override
+  String get desktopStillRunning => 'Portfly çalışmaya devam ediyor';
+
+  @override
+  String get desktopStillRunningHint => 'Yeni mesajlar burada görünecek. Tamamen kapatmak için saatin yanındaki simgeyi kullanın.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version yayınlandı';
+  }
+
+  @override
+  String get updateNow => 'Güncelle';
+
+  @override
+  String get updateLater => 'Daha sonra';
+
+  @override
   String get chatSearchHint => 'Port ve üye ara';
 
   @override
@@ -1987,6 +2010,29 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => '30 gün boyunca tekrar değiştiremezsiniz.';
+
+  @override
+  String get settingsDesktop => 'Bu bilgisayarda';
+
+  @override
+  String get settingsDesktopAlerts => 'Bildirimleri ekranda göster';
+
+  @override
+  String get settingsDesktopAlertsHint => 'Portfly önde değilken: yeni mesajlar, görevler ve istekler.';
+
+  @override
+  String get settingsDesktopTray => 'Kapatınca çalışmaya devam et';
+
+  @override
+  String get settingsDesktopTrayHint => 'Pencere kapanır, saatin yanındaki simge kalır.';
+
+  @override
+  String get settingsDesktopAutostart => 'Bilgisayar açılınca başlat';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'Sürüm $version';
+  }
 
   @override
   String get taskScreenTitle => 'Görevlerim';

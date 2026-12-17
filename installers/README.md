@@ -42,7 +42,7 @@ Boshqalar: `SKIP_ICONS=1` (ikonkalarni qayta yaratmaslik), Linux'da `SKIP_APPIMA
 
 ## Windows
 
-Talab: Flutter, Visual Studio (C++ desktop), [Inno Setup 6](https://jrsoftware.org/isdl.php), Python + Pillow.
+Talab: Flutter, Visual Studio (C++ desktop va "C++ ATL" — tizim xabarnomalari uchun), [Inno Setup 6](https://jrsoftware.org/isdl.php), Python + Pillow.
 
 - Start menyu va ish stoli yorlig'i (ish stoli — o'rnatishda belgilanadigan katakcha, odatiy yoqilgan), uninstaller
   ("Ilovalar va xususiyatlar"), ilova ikonkasi.
@@ -78,7 +78,7 @@ birinchi ishga tushirishda `build/tools/` ga yuklab olinadi (yoki `APPIMAGETOOL=
 
 - `.deb`: ilova `/opt/portfly_app`, buyruq `/usr/bin/portfly_app` (symlink), menyu yorlig'i
   `/usr/share/applications/me.portfly.app.desktop`, ikonkalar `/usr/share/icons/hicolor/*/apps/`.
-  O'rnatish: `sudo apt install ./dist/portfly_*.deb`.
+  O'rnatish: `sudo apt install ./dist/portfly_*.deb`. Yangilanganda fonda turgan eski nusxa yopiladi (`postinst`).
 - AppImage: o'rnatishsiz ishga tushadi — `chmod +x Portfly-*.AppImage && ./Portfly-*.AppImage`.
   GStreamer AppImage ichida yo'q — tizimda bo'lishi kerak (Ubuntu/Fedora desktop'da odatda o'rnatilgan).
 

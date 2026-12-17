@@ -41,6 +41,7 @@ DisableProgramGroupPage=yes
 ; o'rnatishda "barcha foydalanuvchilar uchun" ni tanlash mumkin
 PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog commandline
+UsedUserAreasWarning=no
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
@@ -73,6 +74,10 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+
+[Registry]
+; "Kompyuter yonganda ochilsin" yozuvi (ilova o'zi qo'shadi) — o'chirilganda qolib ketmasin
+Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: none; ValueName: "Portfly"; Flags: uninsdeletevalue dontcreatekey
 
 [Run]
 ; Oddiy o'rnatishdan keyin — "ishga tushirish" belgisi; avtomatik yangilanish (jim rejim) — ilova o'zi qayta ochiladi

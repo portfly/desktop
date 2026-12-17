@@ -5,25 +5,36 @@ import 'package:http/http.dart' as http;
 
 import '../core/network/api_client.dart';
 import '../core/network/live_client.dart';
+import '../core/platform/update_checker.dart';
 import '../core/platform/window_mode.dart';
 import '../core/storage/key_value_store.dart';
 import '../features/auth/application/auth_controller.dart';
 import '../features/auth/data/auth_api.dart';
+import '../features/messages/data/messages_api.dart';
+import '../features/notifications/data/notifications_api.dart';
 import '../features/tasks/data/task_models.dart';
 import '../features/tasks/data/tasks_api.dart';
 import 'app_settings.dart';
+import 'desktop_integration.dart';
 
 const _portSettleDelay = Duration(milliseconds: 400);
 
 class AppServices {
-  AppServices._({required this.api, required this.storage, required this.auth, required this.settings, required this.window});
+  AppServices._({required this.api, required this.storage, required this.auth, required this.settings, required this.window, required this.updates});
 
   factory AppServices.create({required KeyValueStore storage, http.Client? httpClient, String? baseUrl, WindowMode? window, String? deviceLanguage}) {
     final settings = AppSettings.restore(storage, deviceLanguage: deviceLanguage);
     final api = ApiClient(client: httpClient, baseUrl: baseUrl, language: () => settings.locale.languageCode);
     final auth = AuthController(AuthApi(api), storage);
     api.tokens = auth;
-    final services = AppServices._(api: api, storage: storage, auth: auth, settings: settings, window: window ?? WindowMode.forPlatform());
+    final services = AppServices._(
+      api: api,
+      storage: storage,
+      auth: auth,
+      settings: settings,
+      window: window ?? WindowMode.forPlatform(),
+      updates: UpdateChecker(client: httpClient),
+    );
     var language = settings.locale.languageCode;
     settings.addListener(() async {
       final code = settings.locale.languageCode;
@@ -33,6 +44,7 @@ class AppServices {
     });
     auth.onSignedIn = services.syncLanguage;
     api.onWrite = services._onWrite;
+    auth.addListener(services._clearUnread);
     return services;
   }
 
@@ -41,6 +53,10 @@ class AppServices {
   final AuthController auth;
   final AppSettings settings;
   final WindowMode window;
+  final UpdateChecker updates;
+
+  /// main.dart'dan beriladi; testlarda bo'lmaydi.
+  DesktopIntegration? desktop;
   late final LiveClient live = LiveClient(api);
   AppLifecycleListener? _lifecycle;
   StreamSubscription<LiveEvent>? _portEvents;
@@ -85,7 +101,32 @@ class AppServices {
   /// Ilova o'zi port, vazifa yoki a'zolarni o'zgartirdi: yashirin tablar qayta ko'ringanda yangilanadi (RefreshOnShow).
   final localWrites = ValueNotifier<int>(0);
   final unreadNotifications = ValueNotifier<int>(0);
+  final unreadMessages = ValueNotifier<int>(0);
   final runningTimers = ValueNotifier<List<TimerEntry>>(const []);
+
+  void _clearUnread() {
+    if (auth.isSignedIn) return;
+    unreadNotifications.value = 0;
+    unreadMessages.value = 0;
+  }
+
+  Future<void> refreshUnreadNotifications() async {
+    try {
+      unreadNotifications.value = await NotificationsApi(api).unreadCount();
+    } catch (_) {
+      return;
+    }
+  }
+
+  void setUnreadMessages(Map<int, int> byPort) => unreadMessages.value = byPort.values.fold(0, (sum, n) => sum + n);
+
+  Future<void> refreshUnreadMessages() async {
+    try {
+      setUnreadMessages(await MessagesApi(api).unread());
+    } catch (_) {
+      return;
+    }
+  }
 
   TimerEntry? get myRunningTimer {
     final me = auth.account?.id;
@@ -117,8 +158,8 @@ class AppServices {
     _lifecycle = AppLifecycleListener(onShow: live.reconnect);
   }
 
-  Future<void> initWindow() async {
-    await window.init(fullscreen: settings.fullscreen, store: storage);
+  Future<void> initWindow({bool hidden = false}) async {
+    await window.init(fullscreen: settings.fullscreen, store: storage, hidden: hidden);
     settings.addListener(() => window.setFullscreen(settings.fullscreen));
     window.onExternalChange = (value) => settings.fullscreen = value;
   }
@@ -143,6 +184,8 @@ class AppServices {
     portsChanged.dispose();
     localWrites.dispose();
     unreadNotifications.dispose();
+    unreadMessages.dispose();
+    updates.dispose();
     runningTimers.dispose();
     auth.dispose();
     settings.dispose();

@@ -145,6 +145,13 @@
   "homePremiumUntil": "Active until {date}",
   "confirmSolve": "Solve to confirm: {problem}",
   "confirmAnswer": "Answer",
+  "trayOpen": "Open Portfly",
+  "trayQuit": "Quit",
+  "desktopStillRunning": "Portfly is still running",
+  "desktopStillRunningHint": "New messages will show up here. To close it completely, use the icon near the clock.",
+  "updateAvailable": "Portfly {version} is available",
+  "updateNow": "Update",
+  "updateLater": "Later",
   "chatSearchHint": "Search ports and members",
   "chatNoConversations": "No conversations yet.",
   "chatNoMatches": "No conversations match “{query}”.",
@@ -587,6 +594,13 @@
   "settingsUsernameChanged": "Username changed.",
   "settingsUsernameConfirmTitle": "Change username to @{username}?",
   "settingsUsernameConfirmHint": "You won't be able to change it again for 30 days.",
+  "settingsDesktop": "On this computer",
+  "settingsDesktopAlerts": "Show notifications on the screen",
+  "settingsDesktopAlertsHint": "When Portfly is not in front: new messages, tasks and requests.",
+  "settingsDesktopTray": "Keep running after closing",
+  "settingsDesktopTrayHint": "The window closes, the icon near the clock stays.",
+  "settingsDesktopAutostart": "Open when the computer starts",
+  "settingsDesktopVersion": "Version {version}",
   "taskScreenTitle": "My tasks",
   "taskScopeMine": "Mine",
   "taskEditTitle": "Edit task",
@@ -788,6 +802,13 @@
   "@confirmSolve": {
     "placeholders": {
       "problem": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateAvailable": {
+    "placeholders": {
+      "version": {
         "type": "String"
       }
     }
@@ -1422,6 +1443,13 @@
   "@settingsUsernameConfirmTitle": {
     "placeholders": {
       "username": {
+        "type": "String"
+      }
+    }
+  },
+  "@settingsDesktopVersion": {
+    "placeholders": {
+      "version": {
         "type": "String"
       }
     }

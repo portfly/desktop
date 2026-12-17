@@ -13,7 +13,6 @@ import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/board.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../../core/widgets/pressable.dart';
-import '../../features/notifications/data/notifications_api.dart';
 import '../../features/ports/presentation/create_port_screen.dart';
 import '../../features/tasks/data/tasks_api.dart';
 import '../../features/tasks/presentation/board_screen.dart';
@@ -21,6 +20,7 @@ import '../../l10n/l10n.dart';
 import '../app_services.dart';
 import 'app_scaffold.dart';
 import 'top_bar_tools.dart';
+import 'update_banner.dart';
 import 'window_caption.dart';
 
 const _unreadInterval = Duration(seconds: 60);
@@ -45,10 +45,10 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   late final AppServices _services = AppServicesScope.of(context);
-  late final NotificationsApi _notifications = NotificationsApi(_services.api);
   Timer? _timer;
   StreamSubscription<LiveEvent>? _live;
   StreamSubscription<LiveEvent>? _liveTimers;
+  StreamSubscription<LiveEvent>? _liveMessages;
   bool _canBoard = false;
 
   @override
@@ -61,10 +61,12 @@ class _AppShellState extends State<AppShell> {
       _refreshUnread();
       _services.refreshRunningTimers();
     });
-    _live = _services.live.of({'notification', 'ready'}).listen((_) => _refreshUnread());
+    _live = _services.live.of({'notification', 'ready'}).listen((_) => _services.refreshUnreadNotifications());
+    _liveMessages = _services.live.of({'message', 'read', 'ready'}).listen((_) => _services.refreshUnreadMessages());
     _liveTimers = _services.live.of({'timer', 'ready'}).listen((_) => _services.refreshRunningTimers());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _services.unreadNotifications.addListener(_onUnread);
+      _services.unreadMessages.addListener(_onUnread);
       _services.runningTimers.addListener(_onUnread);
       _refreshUnread();
       _services.refreshRunningTimers();
@@ -80,7 +82,9 @@ class _AppShellState extends State<AppShell> {
     _timer?.cancel();
     _live?.cancel();
     _liveTimers?.cancel();
+    _liveMessages?.cancel();
     _services.unreadNotifications.removeListener(_onUnread);
+    _services.unreadMessages.removeListener(_onUnread);
     _services.runningTimers.removeListener(_onUnread);
     _services.portsChanged.removeListener(_loadBoard);
     super.dispose();
@@ -95,13 +99,9 @@ class _AppShellState extends State<AppShell> {
     }
   }
 
-  Future<void> _refreshUnread() async {
-    try {
-      final count = await _notifications.unreadCount();
-      if (mounted) _services.unreadNotifications.value = count;
-    } catch (_) {
-      return;
-    }
+  void _refreshUnread() {
+    _services.refreshUnreadNotifications();
+    _services.refreshUnreadMessages();
   }
 
   void _open(int index) {
@@ -116,7 +116,7 @@ class _AppShellState extends State<AppShell> {
     final tabs = <_Tab>[
       (branch: 0, icon: AppIcons.checkCircle, label: l10n.navTasks, dot: _services.myRunningTimer != null),
       (branch: 1, icon: AppIcons.briefcase, label: l10n.navPorts, dot: false),
-      (branch: 2, icon: AppIcons.message, label: l10n.navMessages, dot: false),
+      (branch: 2, icon: AppIcons.message, label: l10n.navMessages, dot: _services.unreadMessages.value > 0),
       (branch: 3, icon: AppIcons.bell, label: l10n.navNotifications, dot: _services.unreadNotifications.value > 0),
     ];
     final size = context.screenSize;
@@ -133,7 +133,9 @@ class _AppShellState extends State<AppShell> {
               maxScaleFactor: _navMaxTextScale,
               child: _TopNav(tabs: top, current: current, onTap: _open),
             ),
+          if (!size.isCompact) const UpdateBanner(),
           Expanded(child: ShellScope(child: widget.shell)),
+          if (size.isCompact && !keyboard) const UpdateBanner(),
         ],
       ),
       bottomNavigationBar: size.isCompact && !keyboard

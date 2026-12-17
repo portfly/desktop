@@ -142,5 +142,12 @@
   "settingsUsernameVerified": "Verified accounts can't change their username.",
   "settingsUsernameChanged": "Username changed.",
   "settingsUsernameConfirmTitle": "Change username to @{username}?",
-  "settingsUsernameConfirmHint": "You won't be able to change it again for 30 days."
+  "settingsUsernameConfirmHint": "You won't be able to change it again for 30 days.",
+  "settingsDesktop": "On this computer",
+  "settingsDesktopAlerts": "Show notifications on the screen",
+  "settingsDesktopAlertsHint": "When Portfly is not in front: new messages, tasks and requests.",
+  "settingsDesktopTray": "Keep running after closing",
+  "settingsDesktopTrayHint": "The window closes, the icon near the clock stays.",
+  "settingsDesktopAutostart": "Open when the computer starts",
+  "settingsDesktopVersion": "Version {version}"
 }

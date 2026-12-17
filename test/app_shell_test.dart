@@ -11,7 +11,8 @@ import 'support/shell_harness.dart';
 
 const tabs = ['Tasks', 'Ports', 'Messages', 'Notifications'];
 
-Widget? bottomBar(WidgetTester tester) => tester.widget<Scaffold>(find.descendant(of: find.byType(AppShell), matching: find.byType(Scaffold)).first).bottomNavigationBar;
+Widget? bottomBar(WidgetTester tester) =>
+    tester.widget<Scaffold>(find.descendant(of: find.byType(AppShell), matching: find.byType(Scaffold)).first).bottomNavigationBar;
 
 Object? api(http.Request request) => request.url.path == '/notifications/unread-count/' ? {'unread': 0} : null;
 
@@ -76,6 +77,19 @@ void main() {
     expect(find.byType(NotificationsScreen), findsOneWidget);
     expect(find.byType(TasksScreen), findsNothing);
     expect(find.descendant(of: find.byType(AppTopBar), matching: find.text('Notifications')), findsOneWidget);
+    await harness.dispose(tester);
+  });
+
+  testWidgets('unread chats put a dot on the Messages tab', (tester) async {
+    final harness = ShellHarness(
+      (r) => r.url.path == '/ports/messages/unread/'
+          ? {
+              'ports': {'5': 3},
+            }
+          : api(r),
+    );
+    await harness.pumpApp(tester, size: const Size(1280, 800));
+    expect(harness.services.unreadMessages.value, 3);
     await harness.dispose(tester);
   });
 }

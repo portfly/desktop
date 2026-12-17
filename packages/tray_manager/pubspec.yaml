@@ -1,0 +1,24 @@
+name: tray_manager
+description: Tray icon for Windows and macOS (tray_manager 0.5.3 without its Linux part).
+version: 0.5.3
+homepage: https://github.com/leanflutter/tray_manager
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.3.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  menu_base: ^0.1.0
+  path: ^1.8.0
+  shortid: ^0.1.2
+
+flutter:
+  plugin:
+    platforms:
+      macos:
+        pluginClass: TrayManagerPlugin
+      windows:
+        pluginClass: TrayManagerPlugin

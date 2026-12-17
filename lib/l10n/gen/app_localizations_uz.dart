@@ -473,6 +473,29 @@ class AppLocalizationsUz extends AppLocalizations {
   String get confirmAnswer => 'Javob';
 
   @override
+  String get trayOpen => 'Portflyni ochish';
+
+  @override
+  String get trayQuit => 'Chiqish';
+
+  @override
+  String get desktopStillRunning => 'Portfly ishlab turibdi';
+
+  @override
+  String get desktopStillRunningHint => 'Yangi xabarlar shu yerda chiqadi. Butunlay yopish uchun soat yonidagi belgidan foydalaning.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version chiqdi';
+  }
+
+  @override
+  String get updateNow => 'Yangilash';
+
+  @override
+  String get updateLater => 'Keyinroq';
+
+  @override
   String get chatSearchHint => 'Portlar va a\'zolarni qidirish';
 
   @override
@@ -1987,6 +2010,29 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => 'Keyingi 30 kun davomida uni qayta o\'zgartira olmaysiz.';
+
+  @override
+  String get settingsDesktop => 'Shu kompyuterda';
+
+  @override
+  String get settingsDesktopAlerts => 'Bildirishnomalarni ekranda ko\'rsatish';
+
+  @override
+  String get settingsDesktopAlertsHint => 'Portfly oldinda bo\'lmaganda: yangi xabarlar, vazifalar va so\'rovlar.';
+
+  @override
+  String get settingsDesktopTray => 'Yopilganda ham ishlab tursin';
+
+  @override
+  String get settingsDesktopTrayHint => 'Oyna yopiladi, soat yonidagi belgi qoladi.';
+
+  @override
+  String get settingsDesktopAutostart => 'Kompyuter yonganda ochilsin';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'Versiya: $version';
+  }
 
   @override
   String get taskScreenTitle => 'Vazifalarim';

@@ -1,5 +1,11 @@
 #!/bin/sh
 set -e
+# Soat yonidagi belgida qolgan eski nusxa yopiladi, aks holda ilova qayta ochilganda o'sha ko'rinaveradi
+for pid in $(pidof portfly_app 2>/dev/null || true); do
+  case "$(readlink "/proc/$pid/exe" 2>/dev/null || true)" in
+    /opt/portfly_app/portfly_app*) kill "$pid" 2>/dev/null || true ;;
+  esac
+done
 # Menyu va ikonka keshini yangilash (bo'lmasa — o'tkazib yuboriladi)
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications || true
 command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true

@@ -11,9 +11,10 @@ import 'router.dart';
 import 'shell/window_caption.dart';
 
 class PortflyApp extends StatefulWidget {
-  const PortflyApp({super.key, required this.services});
+  const PortflyApp({super.key, required this.services, this.onRouter});
 
   final AppServices services;
+  final ValueChanged<GoRouter>? onRouter;
 
   @override
   State<PortflyApp> createState() => _PortflyAppState();
@@ -21,6 +22,12 @@ class PortflyApp extends StatefulWidget {
 
 class _PortflyAppState extends State<PortflyApp> {
   late final GoRouter _router = createRouter(widget.services);
+
+  @override
+  void initState() {
+    super.initState();
+    widget.onRouter?.call(_router);
+  }
 
   @override
   void dispose() {

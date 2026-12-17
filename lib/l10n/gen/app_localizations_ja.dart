@@ -473,6 +473,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String get confirmAnswer => '回答';
 
   @override
+  String get trayOpen => 'Portfly を開く';
+
+  @override
+  String get trayQuit => '終了';
+
+  @override
+  String get desktopStillRunning => 'Portfly は実行中です';
+
+  @override
+  String get desktopStillRunningHint => '新しいメッセージはここに表示されます。完全に終了するには、時計の横のアイコンを使ってください。';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version が利用できます';
+  }
+
+  @override
+  String get updateNow => '更新';
+
+  @override
+  String get updateLater => 'あとで';
+
+  @override
   String get chatSearchHint => 'ポートとメンバーを検索';
 
   @override
@@ -1978,6 +2001,29 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => '30 日間は再度変更できません。';
+
+  @override
+  String get settingsDesktop => 'このパソコン';
+
+  @override
+  String get settingsDesktopAlerts => '通知を画面に表示する';
+
+  @override
+  String get settingsDesktopAlertsHint => 'Portfly が手前にないとき：新しいメッセージ、タスク、リクエスト。';
+
+  @override
+  String get settingsDesktopTray => '閉じても実行を続ける';
+
+  @override
+  String get settingsDesktopTrayHint => 'ウィンドウは閉じ、時計の横のアイコンは残ります。';
+
+  @override
+  String get settingsDesktopAutostart => 'パソコンの起動時に開く';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'バージョン $version';
+  }
 
   @override
   String get taskScreenTitle => 'マイタスク';

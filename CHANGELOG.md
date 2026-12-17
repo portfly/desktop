@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.1
+
+- Portfly stays by the clock: closing the window keeps it running, a red dot shows that something is unread, and the menu quits it completely.
+- New messages, tasks and requests pop up on the screen with a sound when Portfly is not in front. Click one to open it.
+- The app tells you when a new version is out.
+- Settings → On this computer: choose notifications, what closing does, and whether Portfly opens when the computer starts.
+- The Messages tab shows a dot while a chat has unread messages.
+- Starting Portfly again brings back the window that is already open.
+
 ## 1.0.0
 
 - First release of Portfly for Windows, macOS and Linux.

@@ -199,8 +199,9 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
   }
 
   Future<void> _markRead() async {
+    final services = AppServicesScope.of(context);
     try {
-      await _api.markRead(_port.id);
+      services.setUnreadMessages(await _api.markRead(_port.id));
       if (mounted) widget.onRead();
     } catch (_) {
       return;

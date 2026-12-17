@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:window_manager/window_manager.dart';
 
@@ -9,6 +10,8 @@ import 'window_controls.dart';
 
 const _boundsKey = 'portfly.window.bounds';
 const _saveDelay = Duration(milliseconds: 400);
+const _leaveFullscreenLimit = Duration(seconds: 2);
+const _nativeWindow = MethodChannel('portfly/window');
 
 abstract class WindowMode {
   factory WindowMode.forPlatform() {
@@ -23,9 +26,19 @@ abstract class WindowMode {
 
   ValueChanged<bool>? onExternalChange;
 
-  Future<void> init({required bool fullscreen, required KeyValueStore store});
+  /// Oyna yopilmoqchi (X, Alt+F4). Berilmagan bo'lsa ilova butunlay chiqadi.
+  AsyncCallback? onCloseRequest;
+
+  Future<void> init({required bool fullscreen, required KeyValueStore store, bool hidden = false});
 
   Future<void> setFullscreen(bool value);
+
+  /// Yashirilgan, yig'ilgan yoki orqada qolgan oynani oldinga chiqaradi.
+  Future<void> show({String? token});
+
+  Future<void> hide();
+
+  Future<void> quit();
 
   WindowControls? get controls;
 }
@@ -38,10 +51,22 @@ class NoopWindowMode implements WindowMode {
   ValueChanged<bool>? onExternalChange;
 
   @override
-  Future<void> init({required bool fullscreen, required KeyValueStore store}) async {}
+  AsyncCallback? onCloseRequest;
+
+  @override
+  Future<void> init({required bool fullscreen, required KeyValueStore store, bool hidden = false}) async {}
 
   @override
   Future<void> setFullscreen(bool value) async {}
+
+  @override
+  Future<void> show({String? token}) async {}
+
+  @override
+  Future<void> hide() async {}
+
+  @override
+  Future<void> quit() async {}
 
   @override
   WindowControls? get controls => null;
@@ -52,6 +77,8 @@ class _DesktopWindowMode with WindowListener, ChangeNotifier implements WindowMo
   bool _maximized = false;
   KeyValueStore? _store;
   Timer? _saveTimer;
+  AsyncCallback? _prepare;
+  Completer<void>? _leftFullscreen;
 
   @override
   bool get supported => true;
@@ -69,22 +96,21 @@ class _DesktopWindowMode with WindowListener, ChangeNotifier implements WindowMo
   ValueChanged<bool>? onExternalChange;
 
   @override
-  Future<void> init({required bool fullscreen, required KeyValueStore store}) async {
+  AsyncCallback? onCloseRequest;
+
+  @override
+  Future<void> init({required bool fullscreen, required KeyValueStore store, bool hidden = false}) async {
     _store = store;
     await windowManager.ensureInitialized();
     windowManager.addListener(this);
     const options = WindowOptions(title: 'Portfly', minimumSize: Size(400, 560), titleBarStyle: TitleBarStyle.hidden, windowButtonVisibility: true);
     final saved = store.readJson(_boundsKey);
-    await windowManager.waitUntilReadyToShow(options, () async {
-      if (fullscreen) {
-        await windowManager.setFullScreen(true);
-      } else {
-        await _restore(saved);
-      }
-      await windowManager.show();
-      await windowManager.focus();
-    });
+    _prepare = () => fullscreen ? windowManager.setFullScreen(true) : _restore(saved);
+    await windowManager.waitUntilReadyToShow(options);
+    await windowManager.setPreventClose(true);
     _fullscreen = fullscreen;
+    if (hidden) return;
+    await show();
     final maximized = await windowManager.isMaximized();
     if (!_maximized) _setMaximized(maximized);
   }
@@ -122,6 +148,40 @@ class _DesktopWindowMode with WindowListener, ChangeNotifier implements WindowMo
     }
     final bounds = await windowManager.getBounds();
     await store.writeJson(_boundsKey, {'maximized': false, 'x': bounds.left, 'y': bounds.top, 'width': bounds.width, 'height': bounds.height});
+  }
+
+  @override
+  Future<void> show({String? token}) async {
+    final prepare = _prepare;
+    _prepare = null;
+    await prepare?.call();
+    if (defaultTargetPlatform == TargetPlatform.linux) {
+      await _nativeWindow.invokeMethod<void>('present', token);
+      return;
+    }
+    if (await windowManager.isMinimized()) await windowManager.restore();
+    await windowManager.show();
+    await windowManager.focus();
+  }
+
+  @override
+  Future<void> hide() async {
+    if (_fullscreen && defaultTargetPlatform == TargetPlatform.macOS) {
+      final left = _leftFullscreen = Completer<void>();
+      await windowManager.setFullScreen(false);
+      await left.future.timeout(_leaveFullscreenLimit, onTimeout: () {});
+      _leftFullscreen = null;
+    }
+    await windowManager.hide();
+  }
+
+  @override
+  Future<void> quit() => windowManager.destroy();
+
+  @override
+  void onWindowClose() {
+    final request = onCloseRequest;
+    request == null ? quit() : request();
   }
 
   @override
@@ -195,7 +255,11 @@ class _DesktopWindowMode with WindowListener, ChangeNotifier implements WindowMo
   void onWindowEnterFullScreen() => _external(true);
 
   @override
-  void onWindowLeaveFullScreen() => _external(false);
+  void onWindowLeaveFullScreen() {
+    _leftFullscreen?.complete();
+    _leftFullscreen = null;
+    _external(false);
+  }
 
   void _external(bool value) {
     if (value == _fullscreen) return;

@@ -28,10 +28,12 @@ String? routeForNotificationUrl(String url) {
       return extra.isEmpty ? base : Uri(path: base, queryParameters: extra).toString();
     case 'messages':
       final port = query['port'];
-      return port == null || port.isEmpty ? AppRoutes.messages : Uri(path: AppRoutes.messages, queryParameters: {'port': port}).toString();
+      return port == null || port.isEmpty ? AppRoutes.messages : chatRoute(port);
     default:
       return null;
   }
 }
+
+String chatRoute(String portUid) => Uri(path: AppRoutes.messages, queryParameters: {'port': portUid}).toString();
 
 bool isShellTabRoute(String route) => _shellTabs.contains(Uri.parse(route).path);

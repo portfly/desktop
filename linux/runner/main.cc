@@ -1,4 +1,6 @@
+#include <stdio.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #include "my_application.h"
 
@@ -13,6 +15,9 @@ static void drop_vscode_snap_env() {
 
 int main(int argc, char** argv) {
   drop_vscode_snap_env();
-  g_autoptr(MyApplication) app = my_application_new();
-  return g_application_run(G_APPLICATION(app), argc, argv);
+  MyApplication* app = my_application_new();
+  int status = g_application_run(G_APPLICATION(app), argc, argv);
+  g_object_unref(app);
+  fflush(nullptr);
+  _exit(status);
 }

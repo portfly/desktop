@@ -473,6 +473,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get confirmAnswer => 'Answer';
 
   @override
+  String get trayOpen => 'Open Portfly';
+
+  @override
+  String get trayQuit => 'Quit';
+
+  @override
+  String get desktopStillRunning => 'Portfly is still running';
+
+  @override
+  String get desktopStillRunningHint => 'New messages will show up here. To close it completely, use the icon near the clock.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version is available';
+  }
+
+  @override
+  String get updateNow => 'Update';
+
+  @override
+  String get updateLater => 'Later';
+
+  @override
   String get chatSearchHint => 'Search ports and members';
 
   @override
@@ -1987,6 +2010,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => 'You won\'t be able to change it again for 30 days.';
+
+  @override
+  String get settingsDesktop => 'On this computer';
+
+  @override
+  String get settingsDesktopAlerts => 'Show notifications on the screen';
+
+  @override
+  String get settingsDesktopAlertsHint => 'When Portfly is not in front: new messages, tasks and requests.';
+
+  @override
+  String get settingsDesktopTray => 'Keep running after closing';
+
+  @override
+  String get settingsDesktopTrayHint => 'The window closes, the icon near the clock stays.';
+
+  @override
+  String get settingsDesktopAutostart => 'Open when the computer starts';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'Version $version';
+  }
 
   @override
   String get taskScreenTitle => 'My tasks';

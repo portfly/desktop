@@ -33,6 +33,8 @@ class MessagesApi {
     return MessagePage(items: res.objects('results').map(Message.fromJson).toList(), hasMore: res['next'] != null);
   }
 
+  Future<Message> message(int id) async => Message.fromJson(await _api.get<Json>('/ports/messages/$id/'));
+
   Future<Message> send(int portId, String content, {String? imagePath}) async {
     if (imagePath != null) {
       return Message.fromJson(await _api.upload<Json>('/ports/messages/', fields: {'port': '$portId', 'content': content}, files: {'image': imagePath}));

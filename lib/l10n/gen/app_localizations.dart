@@ -981,6 +981,48 @@ abstract class AppLocalizations {
   /// **'Answer'**
   String get confirmAnswer;
 
+  /// No description provided for @trayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Portfly'**
+  String get trayOpen;
+
+  /// No description provided for @trayQuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit'**
+  String get trayQuit;
+
+  /// No description provided for @desktopStillRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfly is still running'**
+  String get desktopStillRunning;
+
+  /// No description provided for @desktopStillRunningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New messages will show up here. To close it completely, use the icon near the clock.'**
+  String get desktopStillRunningHint;
+
+  /// No description provided for @updateAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Portfly {version} is available'**
+  String updateAvailable(String version);
+
+  /// No description provided for @updateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateNow;
+
+  /// No description provided for @updateLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLater;
+
   /// No description provided for @chatSearchHint.
   ///
   /// In en, this message translates to:
@@ -3632,6 +3674,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You won\'t be able to change it again for 30 days.'**
   String get settingsUsernameConfirmHint;
+
+  /// No description provided for @settingsDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'On this computer'**
+  String get settingsDesktop;
+
+  /// No description provided for @settingsDesktopAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show notifications on the screen'**
+  String get settingsDesktopAlerts;
+
+  /// No description provided for @settingsDesktopAlertsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'When Portfly is not in front: new messages, tasks and requests.'**
+  String get settingsDesktopAlertsHint;
+
+  /// No description provided for @settingsDesktopTray.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep running after closing'**
+  String get settingsDesktopTray;
+
+  /// No description provided for @settingsDesktopTrayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The window closes, the icon near the clock stays.'**
+  String get settingsDesktopTrayHint;
+
+  /// No description provided for @settingsDesktopAutostart.
+  ///
+  /// In en, this message translates to:
+  /// **'Open when the computer starts'**
+  String get settingsDesktopAutostart;
+
+  /// No description provided for @settingsDesktopVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsDesktopVersion(String version);
 
   /// No description provided for @taskScreenTitle.
   ///

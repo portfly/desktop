@@ -10,10 +10,12 @@ class AppSettings extends ChangeNotifier {
     Locale locale = defaultLocale,
     bool localeChosen = false,
     bool fullscreen = false,
+    bool systemNotifications = true,
+    bool keepInTray = true,
     KeyValueStore? storage,
-  }) : this._(storage, themeMode, locale, localeChosen, fullscreen);
+  }) : this._(storage, themeMode, locale, localeChosen, fullscreen, systemNotifications, keepInTray);
 
-  AppSettings._(this._storage, this._themeMode, this._locale, this._localeChosen, this._fullscreen);
+  AppSettings._(this._storage, this._themeMode, this._locale, this._localeChosen, this._fullscreen, this._systemNotifications, this._keepInTray);
 
   static const defaultLocale = Locale('en');
 
@@ -45,6 +47,8 @@ class AppSettings extends ChangeNotifier {
           : defaultLocale,
       localeChosen: saved?['localeChosen'] == true,
       fullscreen: saved?['fullscreen'] == true,
+      systemNotifications: saved?['systemNotifications'] != false,
+      keepInTray: saved?['keepInTray'] != false,
     );
   }
 
@@ -55,11 +59,17 @@ class AppSettings extends ChangeNotifier {
   Locale _locale;
   bool _localeChosen;
   bool _fullscreen;
+  bool _systemNotifications;
+  bool _keepInTray;
 
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
   bool get localeChosen => _localeChosen;
   bool get fullscreen => _fullscreen;
+  bool get systemNotifications => _systemNotifications;
+
+  /// X bosilganda ilova yopilmaydi, soat yonidagi belgida qoladi.
+  bool get keepInTray => _keepInTray;
 
   set themeMode(ThemeMode value) {
     if (value == _themeMode) return;
@@ -70,6 +80,18 @@ class AppSettings extends ChangeNotifier {
   set fullscreen(bool value) {
     if (value == _fullscreen) return;
     _fullscreen = value;
+    _save();
+  }
+
+  set systemNotifications(bool value) {
+    if (value == _systemNotifications) return;
+    _systemNotifications = value;
+    _save();
+  }
+
+  set keepInTray(bool value) {
+    if (value == _keepInTray) return;
+    _keepInTray = value;
     _save();
   }
 
@@ -97,7 +119,14 @@ class AppSettings extends ChangeNotifier {
   }
 
   void _save() {
-    _storage?.writeJson(_key, {'theme': _themeMode.name, 'locale': _locale.languageCode, 'localeChosen': _localeChosen, 'fullscreen': _fullscreen});
+    _storage?.writeJson(_key, {
+      'theme': _themeMode.name,
+      'locale': _locale.languageCode,
+      'localeChosen': _localeChosen,
+      'fullscreen': _fullscreen,
+      'systemNotifications': _systemNotifications,
+      'keepInTray': _keepInTray,
+    });
     notifyListeners();
   }
 }

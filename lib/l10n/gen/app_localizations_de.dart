@@ -474,6 +474,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get confirmAnswer => 'Antwort';
 
   @override
+  String get trayOpen => 'Portfly öffnen';
+
+  @override
+  String get trayQuit => 'Beenden';
+
+  @override
+  String get desktopStillRunning => 'Portfly läuft weiter';
+
+  @override
+  String get desktopStillRunningHint => 'Neue Nachrichten erscheinen hier. Zum vollständigen Beenden das Symbol neben der Uhr verwenden.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version ist verfügbar';
+  }
+
+  @override
+  String get updateNow => 'Aktualisieren';
+
+  @override
+  String get updateLater => 'Später';
+
+  @override
   String get chatSearchHint => 'Ports und Mitglieder suchen';
 
   @override
@@ -1992,6 +2015,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => 'Du kannst ihn 30 Tage lang nicht erneut ändern.';
+
+  @override
+  String get settingsDesktop => 'Auf diesem Computer';
+
+  @override
+  String get settingsDesktopAlerts => 'Benachrichtigungen auf dem Bildschirm anzeigen';
+
+  @override
+  String get settingsDesktopAlertsHint => 'Wenn Portfly nicht im Vordergrund ist: neue Nachrichten, Aufgaben und Anfragen.';
+
+  @override
+  String get settingsDesktopTray => 'Nach dem Schließen weiterlaufen';
+
+  @override
+  String get settingsDesktopTrayHint => 'Das Fenster schließt sich, das Symbol neben der Uhr bleibt.';
+
+  @override
+  String get settingsDesktopAutostart => 'Beim Start des Computers öffnen';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'Version $version';
+  }
 
   @override
   String get taskScreenTitle => 'Meine Aufgaben';

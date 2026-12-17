@@ -527,6 +527,29 @@ class AppLocalizationsAr extends AppLocalizations {
   String get confirmAnswer => 'الإجابة';
 
   @override
+  String get trayOpen => 'فتح Portfly';
+
+  @override
+  String get trayQuit => 'إنهاء';
+
+  @override
+  String get desktopStillRunning => 'ما زال Portfly يعمل';
+
+  @override
+  String get desktopStillRunningHint => 'ستظهر الرسائل الجديدة هنا. لإغلاقه تمامًا، استخدم الأيقونة بجانب الساعة.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'يتوفر Portfly $version';
+  }
+
+  @override
+  String get updateNow => 'تحديث';
+
+  @override
+  String get updateLater => 'لاحقًا';
+
+  @override
   String get chatSearchHint => 'ابحث في البورتات والأعضاء';
 
   @override
@@ -2112,6 +2135,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => 'لن تتمكن من تغييره مرة أخرى لمدة 30 يومًا.';
+
+  @override
+  String get settingsDesktop => 'على هذا الكمبيوتر';
+
+  @override
+  String get settingsDesktopAlerts => 'إظهار الإشعارات على الشاشة';
+
+  @override
+  String get settingsDesktopAlertsHint => 'عندما لا يكون Portfly في الواجهة: الرسائل والمهام والطلبات الجديدة.';
+
+  @override
+  String get settingsDesktopTray => 'مواصلة العمل بعد الإغلاق';
+
+  @override
+  String get settingsDesktopTrayHint => 'تُغلق النافذة وتبقى الأيقونة بجانب الساعة.';
+
+  @override
+  String get settingsDesktopAutostart => 'الفتح عند تشغيل الكمبيوتر';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'الإصدار $version';
+  }
 
   @override
   String get taskScreenTitle => 'مهامي';

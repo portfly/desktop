@@ -473,6 +473,29 @@ class AppLocalizationsZh extends AppLocalizations {
   String get confirmAnswer => '答复';
 
   @override
+  String get trayOpen => '打开 Portfly';
+
+  @override
+  String get trayQuit => '退出';
+
+  @override
+  String get desktopStillRunning => 'Portfly 仍在运行';
+
+  @override
+  String get desktopStillRunningHint => '新消息会显示在这里。要完全关闭，请使用时钟旁边的图标。';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version 已发布';
+  }
+
+  @override
+  String get updateNow => '更新';
+
+  @override
+  String get updateLater => '稍后';
+
+  @override
   String get chatSearchHint => '搜索 Port 和成员';
 
   @override
@@ -1978,6 +2001,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => '30 天内无法再次更改。';
+
+  @override
+  String get settingsDesktop => '在此电脑上';
+
+  @override
+  String get settingsDesktopAlerts => '在屏幕上显示通知';
+
+  @override
+  String get settingsDesktopAlertsHint => '当 Portfly 不在前台时：新消息、任务和请求。';
+
+  @override
+  String get settingsDesktopTray => '关闭后继续运行';
+
+  @override
+  String get settingsDesktopTrayHint => '窗口会关闭，时钟旁边的图标会保留。';
+
+  @override
+  String get settingsDesktopAutostart => '开机时打开';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return '版本 $version';
+  }
 
   @override
   String get taskScreenTitle => '我的任务';

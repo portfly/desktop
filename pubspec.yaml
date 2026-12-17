@@ -2,7 +2,7 @@ name: portfly_app
 description: "Portfly — ishlar, jamoa va portfolio: Windows, macOS va Linux ilovasi."
 publish_to: 'none'
 
-version: 1.0.0+3
+version: 1.0.1+4
 
 environment:
   sdk: ^3.13.4
@@ -24,6 +24,12 @@ dependencies:
   cached_network_image: ^4.0.4
   file_selector: ^1.1.0
   pasteboard: ^0.6.0
+  path: ^1.9.1
+  dbus: ^0.8.1
+  flutter_local_notifications: ^23.2.0
+  package_info_plus: ^10.2.2
+  tray_manager:
+    path: packages/tray_manager
 
 dev_dependencies:
   flutter_test:
@@ -40,6 +46,7 @@ flutter:
   assets:
     - assets/icons/
     - assets/brand/
+    - assets/tray/
 
   fonts:
     - family: Inter

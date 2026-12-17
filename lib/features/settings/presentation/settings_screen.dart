@@ -12,6 +12,7 @@ import '../../../core/widgets/display.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/selection.dart';
 import '../../../l10n/l10n.dart';
+import 'desktop_section.dart';
 import 'plan_sheet.dart';
 import '../../../core/layout/page_width.dart';
 
@@ -21,7 +22,8 @@ class SettingsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settings = AppSettingsScope.of(context);
-    final auth = AppServicesScope.of(context).auth;
+    final services = AppServicesScope.of(context);
+    final auth = services.auth;
     final l10n = context.l10n;
     final c = context.colors;
     return AppScaffold(
@@ -100,6 +102,7 @@ class SettingsScreen extends StatelessWidget {
               hint: l10n.settingsStorageHint,
               onTap: () => context.push(AppRoutes.settingsStorage),
             ),
+            if (services.window.supported) ...[const SizedBox(height: 24), const DesktopSection()],
             const SizedBox(height: 24),
             Text(l10n.settingsAppearance, style: AppText.title.copyWith(color: c.textStrong)),
             const SizedBox(height: 12),

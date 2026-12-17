@@ -4,8 +4,9 @@ Portfly'ning Windows, macOS va Linux ilovasi (Flutter). Mobil ilova (Android, iO
 Dizayn tokenlari va ikonkalar `portfly_web` dan. Backend — `portfly` (Django REST), sayt ishlatadigan API.
 
 `lib/features`, `lib/core` va `lib/l10n` mobil ilova bilan umumiy asosga ega: umumiy imkoniyat o'zgarsa, ikkala repoda
-ham o'zgartiriladi. Faqat desktopga xos kod — `lib/core/platform` (oyna, avtomatik yangilanish) va
-`lib/app/shell/window_caption.dart` (oyna sarlavhasi).
+ham o'zgartiriladi. Faqat desktopga xos kod — `lib/core/platform`, `lib/app/desktop_integration.dart`,
+`lib/app/shell/{window_caption,update_banner}.dart`, `lib/features/notifications/application/desktop_alerts.dart` va
+`lib/features/settings/presentation/desktop_section.dart`.
 
 ## Ishga tushirish
 
@@ -31,6 +32,18 @@ lib/
     gen/               flutter gen-l10n natijasi
 ```
 
+## Kompyuter bilan bog'lanish
+
+- **Soat yonidagi belgi** (`system_tray.dart`, `linux_tray.dart`). X oynani yashiradi, ilova belgida qoladi; menyudagi
+  "Chiqish" to'liq yopadi. Belgi uchun joyi yo'q Linux ish stollarida X ilovani yopadi. Windows va macOS'da
+  `packages/tray_manager`, Linux'da to'g'ridan-to'g'ri D-Bus. Rasmlar: `python3 tool/gen_tray_icons.py` -> `assets/tray`.
+- **Tizim xabarnomalari** (`system_notifier.dart`, `desktop_alerts.dart`). Faqat oyna oldinda bo'lmaganda: bildirishnomalar
+  va chat xabarlari. Chat belgilashi (@) ikki marta chiqmaydi, bitta port xabarlari bitta xabarnomada almashadi.
+- **Yangi versiya** (`update_checker.dart`). Ochilganda va har 6 soatda `https://portfly.me/releases/desktop.json`;
+  yangisi bo'lsa tepada xabar chiqadi, tugma shu kompyuterga mos faylni yuklab oladi.
+- **Kompyuter yonganda ochilish** (`autostart.dart`). Windows va Linux'da `--hidden` bilan: oyna ko'rinmaydi.
+- **Bitta nusxa.** Ilova qayta ochilsa, ishlab turgan oyna oldinga chiqadi (debug buildda o'chiq).
+
 ## Qoidalar
 
 - **Auth.** `X-Portfly-Client: app` — tokenlar javob tanasida, keyin `Authorization: Bearer`. Cookie ishlatilmaydi.
@@ -55,6 +68,7 @@ lib/
 ```sh
 python3 tool/gen_icons.py                 # portfly_web ikonkalari -> assets/icons + AppIcons
 python3 tool/gen_l10n.py && flutter gen-l10n
+python3 tool/gen_tray_icons.py            # soat yonidagi belgi
 ./scripts/generate_icons.sh               # ilova ikonkasi: assets/icon/icon.png
 ```
 

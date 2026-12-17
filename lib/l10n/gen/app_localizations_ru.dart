@@ -508,6 +508,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get confirmAnswer => 'Ответ';
 
   @override
+  String get trayOpen => 'Открыть Portfly';
+
+  @override
+  String get trayQuit => 'Выйти';
+
+  @override
+  String get desktopStillRunning => 'Portfly продолжает работать';
+
+  @override
+  String get desktopStillRunningHint => 'Новые сообщения будут появляться здесь. Чтобы закрыть полностью, используйте значок возле часов.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Доступна версия Portfly $version';
+  }
+
+  @override
+  String get updateNow => 'Обновить';
+
+  @override
+  String get updateLater => 'Позже';
+
+  @override
   String get chatSearchHint => 'Поиск по портам и участникам';
 
   @override
@@ -2088,6 +2111,29 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => 'В течение следующих 30 дней изменить его снова будет нельзя.';
+
+  @override
+  String get settingsDesktop => 'На этом компьютере';
+
+  @override
+  String get settingsDesktopAlerts => 'Показывать уведомления на экране';
+
+  @override
+  String get settingsDesktopAlertsHint => 'Когда Portfly не на переднем плане: новые сообщения, задачи и заявки.';
+
+  @override
+  String get settingsDesktopTray => 'Продолжать работу после закрытия';
+
+  @override
+  String get settingsDesktopTrayHint => 'Окно закроется, значок возле часов останется.';
+
+  @override
+  String get settingsDesktopAutostart => 'Открывать при включении компьютера';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'Версия $version';
+  }
 
   @override
   String get taskScreenTitle => 'Мои задачи';

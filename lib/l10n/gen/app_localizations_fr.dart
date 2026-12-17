@@ -474,6 +474,29 @@ class AppLocalizationsFr extends AppLocalizations {
   String get confirmAnswer => 'Réponse';
 
   @override
+  String get trayOpen => 'Ouvrir Portfly';
+
+  @override
+  String get trayQuit => 'Quitter';
+
+  @override
+  String get desktopStillRunning => 'Portfly reste ouvert';
+
+  @override
+  String get desktopStillRunningHint => 'Les nouveaux messages s’afficheront ici. Pour quitter complètement, utilisez l’icône près de l’horloge.';
+
+  @override
+  String updateAvailable(String version) {
+    return 'Portfly $version est disponible';
+  }
+
+  @override
+  String get updateNow => 'Mettre à jour';
+
+  @override
+  String get updateLater => 'Plus tard';
+
+  @override
   String get chatSearchHint => 'Rechercher des ports et des membres';
 
   @override
@@ -2031,6 +2054,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsUsernameConfirmHint => 'Vous ne pourrez plus le changer pendant 30 jours.';
+
+  @override
+  String get settingsDesktop => 'Sur cet ordinateur';
+
+  @override
+  String get settingsDesktopAlerts => 'Afficher les notifications à l’écran';
+
+  @override
+  String get settingsDesktopAlertsHint => 'Quand Portfly n’est pas au premier plan : nouveaux messages, tâches et demandes.';
+
+  @override
+  String get settingsDesktopTray => 'Rester actif après la fermeture';
+
+  @override
+  String get settingsDesktopTrayHint => 'La fenêtre se ferme, l’icône près de l’horloge reste.';
+
+  @override
+  String get settingsDesktopAutostart => 'Ouvrir au démarrage de l’ordinateur';
+
+  @override
+  String settingsDesktopVersion(String version) {
+    return 'Version $version';
+  }
 
   @override
   String get taskScreenTitle => 'Mes tâches';
