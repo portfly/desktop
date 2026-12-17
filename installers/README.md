@@ -26,7 +26,7 @@ scripts/
   build_windows.ps1  build_macos.sh  build_linux.sh  generate_icons.sh
   publish_release.sh                    GitHub Release: sarlavha, CHANGELOG.md matni, fayl nomlari
   lib/common.sh                         versiya, dart-define, umumiy funksiyalar (macOS/Linux)
-.github/workflows/release.yml           tag -> Windows, macOS, Linux -> GitHub Release
+.github/workflows/release.yml           main'ga push, yangi versiya -> Windows, macOS, Linux -> GitHub Release
 ```
 
 ## Ilova sozlamalari (env)
@@ -84,27 +84,20 @@ birinchi ishga tushirishda `build/tools/` ga yuklab olinadi (yoki `APPIMAGETOOL=
 
 ## Chiqarish (GitHub Release)
 
-Release `v*` tag bilan chiqadi: tag push qilinadi, qolganini GitHub Actions bajaradi. Release qo'lda yaratilmaydi.
+Release `main` ga push bilan chiqadi: `pubspec.yaml` dagi versiya hali chiqmagan bo'lsa, qolganini GitHub Actions
+bajaradi. Tag va Release qo'lda yaratilmaydi. Versiya o'zgarmagan push release chiqarmaydi.
 
-### 1. Tayyorlash
+### 1. Versiyani oshirish
 
-```sh
-git switch main && git pull
-flutter analyze && flutter test
-```
-
-`git status` toza bo'lishi kerak — tag faqat commit qilingan kodni yig'adi.
-
-### 2. Versiyani oshirish
-
-`pubspec.yaml`:
+`pubspec.yaml` da versiya oshiriladi:
 
 ```yaml
-version: 1.1.0+2
+version: 1.1.0+4
 ```
 
 - `1.1.0` — foydalanuvchi ko'radigan versiya (tuzatish — `1.1.1`, yangi imkoniyat — `1.2.0`).
-- `+2` — build raqami. **Har release'da oshadi**: `.deb` paketi va avtomatik yangilanish shu raqamga qaraydi.
+- `+4` — build raqami. Release'ga ta'sir qilmaydi, lekin uni ham bittaga oshirgan ma'qul: macOS'da avtomatik yangilanish
+  shu raqamga qaraydi.
 
 `CHANGELOG.md` ga shu versiya bo'limi qo'shiladi — Release matni shundan olinadi (inglizcha, qisqa, foydalanuvchi tilida):
 
@@ -115,25 +108,23 @@ version: 1.1.0+2
 - Crash fixes and other bug fixes.
 ```
 
-### 3. Commit va tag
+### 2. Commit va push
 
 ```sh
+flutter analyze && flutter test
 git commit -am "Release 1.1.0"
-git tag v1.1.0
-git push origin main v1.1.0
+git push origin main
 ```
 
-Tag pubspec versiyasiga mos bo'lishi shart: `v1.1.0` yoki `v1.1.0+2`. Mos kelmasa yoki `CHANGELOG.md` da shu versiya
-bo'lmasa — workflow birinchi qadamda to'xtaydi.
+`CHANGELOG.md` da shu versiya bo'lmasa, workflow birinchi qadamda xato bilan to'xtaydi.
 
-**Sinov versiyasi (pre-release):** tagda `-` bo'lsa Release *Pre-release* belgisi bilan chiqadi va "Latest" bo'lmaydi.
-Pubspec ham shunday: `version: 1.2.0-beta.1+3` → `git tag v1.2.0-beta.1`.
+**Sinov versiyasi (pre-release):** `version: 1.2.0-beta.1+5` — Release *Pre-release* belgisi bilan chiqadi va "Latest" bo'lmaydi.
 
-### 4. CI nima qiladi
+### 3. CI nima qiladi
 
-`release.yml` uch tizimda installerlarni yig'adi va **GitHub Release yaratadi** (`scripts/publish_release.sh`): sarlavha
-`v 1.1.0`, matni `CHANGELOG.md` dan. Bitta tizim yiqilsa, Release tayyor fayllar bilan chiqadi; qolgani *Re-run failed
-jobs* bilan qo'shiladi. Fayllar sahifada shunday ko'rinadi (sha256 ni GitHub o'zi ko'rsatadi):
+`release.yml` uch tizimda installerlarni yig'adi, `v1.1.0` tagini qo'yadi va **GitHub Release yaratadi**
+(`scripts/publish_release.sh`): sarlavha `v 1.1.0`, matni `CHANGELOG.md` dan. Bitta tizim yiqilsa ham Release chiqmaydi.
+Fayllar sahifada shunday ko'rinadi (sha256 ni GitHub o'zi ko'rsatadi):
 
 | Sahifadagi nomi | Fayl |
 |---|---|
@@ -146,30 +137,14 @@ jobs* bilan qo'shiladi. Fayllar sahifada shunday ko'rinadi (sha256 ni GitHub o'z
 
 Secret'larsiz ham Release chiqadi: installerlar imzosiz bo'ladi (Windows SmartScreen va macOS Gatekeeper ogohlantiradi).
 
-### 5. Kuzatish va tekshirish
+### 4. Muammo bo'lsa
 
-- **Actions** sahifasida *Release* workflow yashil bo'lishi kerak.
-- **Releases** sahifasida `v 1.1.0`: yuqoridagi oltita fayl.
-- Kamida bitta platformada o'rnatib, kirib ko'ring.
+- **Build yiqildi** — kod tuzatilib, yana `main` ga push qilinadi. Versiya hali chiqmagani uchun build qaytadan boshlanadi,
+  raqamlarni oshirish shart emas. Vaqtinchalik xato bo'lsa: Actions → *Re-run failed jobs*.
+- **Chiqqan versiyada xato bor** — tuzatib, yangi versiya chiqariladi.
+- **Release'siz sinov build** — Actions → Release → *Run workflow*. Installerlar artifact sifatida qoladi.
 
-### 6. Muammo bo'lsa
-
-**Build yiqildi, kod tuzatildi** — tag o'chirilib, tuzatilgan commit'ga qayta qo'yiladi:
-
-```sh
-git push origin :refs/tags/v1.1.0 && git tag -d v1.1.0
-# tuzatish, commit, push
-git tag v1.1.0 && git push origin v1.1.0
-```
-
-Release yaratilib ulgurgan bo'lsa, avval uni GitHub'da o'chiring (Releases → Delete).
-
-**Bitta workflow'ni qayta ishga tushirish** — Actions → workflow → *Re-run failed jobs*.
-
-**Tag'siz sinov build** — Actions → workflow → *Run workflow* (`workflow_dispatch`). Installerlar artifact sifatida
-qoladi; Release yaratilmaydi.
-
-### 7. Release'dan keyin
+### 5. Release'dan keyin
 
 Avtomatik yangilanish ishlatilsa — `appcast.xml` yangilanadi ([Avtomatik yangilanish](#avtomatik-yangilanish)).
 

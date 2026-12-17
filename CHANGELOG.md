@@ -1,9 +1,9 @@
 # Changelog
 
-## 1.1.0
+## 1.0.0
 
-- Attach images to tasks: choose files or paste them with Ctrl+V.
-- Add tasks in one line and drag them to reorder in Tasks and Backlog.
-- See changes in ports and tasks live, without refreshing.
-- Members see only their own tasks, the backlog is for owners and admins.
-- More compact toolbars.
+- First release of Portfly for Windows, macOS and Linux.
+- Run your ports: tasks, backlog, documents and team in one place.
+- Track time on tasks, attach images by choosing files or pasting with Ctrl+V.
+- Talk to your team in port chats.
+- 10 languages, light and dark themes.

@@ -1,8 +1,6 @@
-# Desktop release: `v*` tag push qilinganda Windows, macOS va Linux installerlari yig'iladi va GitHub Release'ga yuklanadi.
-#
-#   git tag v1.1.0 && git push origin v1.1.0
-#
-# Tag pubspec.yaml dagi versiyaga mos bo'lishi va CHANGELOG.md da shu versiya bo'limi bo'lishi shart.
+# Desktop release: `main` ga push qilinganda pubspec.yaml dagi versiya hali chiqmagan bo'lsa, Windows, macOS va Linux
+# installerlari yig'iladi, tag va GitHub Release yaratiladi. Versiya o'zgarmagan push'da hech narsa yig'ilmaydi.
+# Bitta tizim yiqilsa ham Release chiqmaydi. Qo'lda ishga tushirish (Run workflow) — release'siz sinov buildi.
 #
 # Sozlamalar (Settings -> Secrets and variables -> Actions):
 #   Variables: API_URL, APPCAST_URL, SPARKLE_PUBLIC_ED_KEY, MACOS_SIGN_IDENTITY, DEB_MAINTAINER
@@ -13,11 +11,14 @@ name: Release
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.event_name }}
 
 env:
   FLUTTER_VERSION: '3.47.5'
@@ -26,14 +27,21 @@ jobs:
   check:
     name: Versiya va CHANGELOG
     runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.version.outputs.release }}
     steps:
       - uses: actions/checkout@v4
-      - if: startsWith(github.ref, 'refs/tags/v')
+      - id: version
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: ./scripts/publish_release.sh check
 
   build:
     name: ${{ matrix.name }}
     needs: check
+    if: needs.check.outputs.release == 'true' || github.event_name == 'workflow_dispatch'
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -118,7 +126,7 @@ jobs:
   release:
     name: GitHub Release
     needs: [check, build]
-    if: ${{ !cancelled() && needs.check.result == 'success' && startsWith(github.ref, 'refs/tags/v') }}
+    if: needs.check.outputs.release == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -128,10 +136,6 @@ jobs:
           path: dist
           pattern: installers-*
           merge-multiple: true
-
-      - name: Yiqilgan platformalar
-        if: needs.build.result != 'success'
-        run: echo "::warning::Ba'zi platformalar yiqildi — Release faqat tayyor fayllar bilan chiqadi. Tuzatilgach, Re-run failed jobs"
 
       - name: Release
         env:
