@@ -3,11 +3,12 @@
 Ilova ikonkasi — yagona manba: assets/icon/icon.png (kvadrat, to'liq fonli, ≥ 1024 px).
 
 Platformalarga mos variantlar build/app_icons/ ga yoziladi (repo'ga kirmaydi):
-  rounded.png            — yumaloq burchakli (Windows .ico, Linux)
+  rounded.png            — yumaloq burchakli (Linux)
   macos.png              — Apple shabloni: chekka 10%, yumaloq (macOS .icns)
   linux/<N>x<N>.png      — hicolor o'lchamlari (.deb, AppImage)
 
-Keyin `dart run flutter_launcher_icons` Windows/macOS ikonkalarini yozadi.
+Windows ikonkasi (windows/runner/resources/app_icon.ico) shu yerda yoziladi: har o'lcham alohida, tizim kichraytirmaydi.
+Keyin `dart run flutter_launcher_icons` macOS ikonkalarini yozadi.
 Hammasi bitta buyruq: scripts/generate_icons.sh (yoki build skriptlari o'zi chaqiradi).
 
 Talab: Pillow (pip install pillow)
@@ -20,8 +21,11 @@ from PIL import Image, ImageDraw
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'assets' / 'icon' / 'icon.png'
 OUT = ROOT / 'build' / 'app_icons'
+WINDOWS_ICON = ROOT / 'windows' / 'runner' / 'resources' / 'app_icon.ico'
+WINDOWS_SIZES = [(n, n) for n in (16, 20, 24, 32, 40, 48, 64, 96, 128, 256)]
 LINUX_SIZES = [16, 24, 32, 48, 64, 128, 256, 512]
 CANVAS = 1024
+LOGO_RADIUS = 228 / 1024
 
 
 def rounded(image: Image.Image, radius_ratio: float) -> Image.Image:
@@ -47,8 +51,9 @@ def main() -> int:
     src = src.resize((CANVAS, CANVAS), Image.LANCZOS)
     OUT.mkdir(parents=True, exist_ok=True)
 
-    round_icon = rounded(src, 0.176)
+    round_icon = rounded(src, LOGO_RADIUS)
     round_icon.save(OUT / 'rounded.png')
+    round_icon.save(WINDOWS_ICON, sizes=WINDOWS_SIZES)
 
     plate = rounded(src.resize((824, 824), Image.LANCZOS), 0.225)
     mac = Image.new('RGBA', (CANVAS, CANVAS), (0, 0, 0, 0))

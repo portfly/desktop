@@ -11,7 +11,7 @@ Windows, macOS va Linux. Har platforma — bitta buyruq; natija `dist/` papkasig
 **Versiya** faqat `pubspec.yaml` dagi `version: 1.2.3+45` dan olinadi (`1.2.3` — versiya, `45` — build raqami).
 Skriptlarga versiya berilmaydi — yangi chiqarishda faqat `pubspec.yaml` o'zgartiriladi.
 
-**Ikonka** — yagona manba `assets/icon/icon.png` (kvadrat, ≥ 1024 px). Build skriptlari undan ikonkalarni qayta yaratadi (`tool/gen_app_icons.py` + `flutter_launcher_icons`). Faqat ikonkalarni yangilash:
+**Ikonka** — yagona manba `assets/icon/icon.png` (to'liq fonli kvadrat, shaffof joysiz, ≥ 1024 px). Build skriptlari undan ikonkalarni qayta yaratadi (`tool/gen_app_icons.py` + `flutter_launcher_icons`). Faqat ikonkalarni yangilash:
 `./scripts/generate_icons.sh`. Talab: Python 3 + Pillow (`pip install pillow`).
 
 ## Tuzilma

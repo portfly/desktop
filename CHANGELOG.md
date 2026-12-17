@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- The app icon has clean edges: the dark line around its corners is gone.
+- On Windows the icon is sharp at every size.
+
 ## 1.0.2
 
 - Add professions and skills to a port, when you create it or later in its settings.

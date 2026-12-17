@@ -14,7 +14,7 @@ import pathlib
 
 from PIL import Image, ImageChops, ImageDraw
 
-from gen_app_icons import SOURCE
+from gen_app_icons import LOGO_RADIUS, SOURCE, rounded
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'tray'
 CANVAS = 1024
@@ -58,7 +58,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     source = Image.open(SOURCE).convert('RGBA').resize((CANVAS, CANVAS), Image.LANCZOS)
     glyph = template(source)
-    for name, image in (('tray', source), ('tray_unread', with_dot(source, DOT))):
+    logo = rounded(source, LOGO_RADIUS)
+    for name, image in (('tray', logo), ('tray_unread', with_dot(logo, DOT))):
         image.resize((PNG_SIZE, PNG_SIZE), Image.LANCZOS).save(OUT / f'{name}.png')
         image.save(OUT / f'{name}.ico', sizes=ICO_SIZES)
     for name, image in (('tray_template', glyph), ('tray_template_unread', with_dot(glyph, (0, 0, 0, 255)))):
