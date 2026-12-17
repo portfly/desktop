@@ -1,0 +1,66 @@
+name: portfly_app
+description: "Portfly — ishlar, jamoa va portfolio: Windows, macOS va Linux ilovasi."
+publish_to: 'none'
+
+version: 1.1.0+3
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  flutter_svg: ^2.3.0
+  go_router: ^18.0.1
+  http: ^1.6.0
+  shared_preferences: ^2.5.6
+  url_launcher: ^6.3.3
+  window_manager: ^0.5.2
+  auto_updater: ^1.0.0
+  phone_numbers_parser: ^9.0.28
+  cached_network_image: ^4.0.4
+  file_selector: ^1.1.0
+  pasteboard: ^0.6.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  file: any
+  flutter_cache_manager: any
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/icons/
+    - assets/brand/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+
+flutter_launcher_icons:
+  image_path: assets/icon/icon.png
+  android: false
+  ios: false
+  windows:
+    generate: true
+    image_path: build/app_icons/rounded.png
+    icon_size: 256
+  macos:
+    generate: true
+    image_path: build/app_icons/macos.png

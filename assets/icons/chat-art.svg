@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="440" height="320"
+     role="img" aria-label="Messages linked to a task, with a meeting on the calendar">
+  <title>Messages linked to a task, with a meeting on the calendar</title>
+
+  <defs>
+    <filter id="chat-card-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#000000" flood-opacity="0.07" />
+    </filter>
+    <filter id="chat-chip-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .a-glow { fill: rgba(32, 78, 207, 0.06); }
+    .a-card { fill: #ffffff; stroke: #e4e4eb; stroke-width: 1.2; filter: url(#chat-card-shadow); }
+    .a-rule { stroke: #ededf3; stroke-width: 1.2; }
+    .a-thread { fill: #fbfbfd; }
+
+    .a-strong { fill: #1a1a2e; opacity: 0.8; }
+    .a-mid { fill: #8e8ea0; opacity: 0.5; }
+    .a-soft { fill: #e4e4eb; }
+
+    .a-avatar { fill: #0d9488; }
+    .a-avatar-me { fill: #204ecf; }
+    .a-online { fill: #16a34a; stroke: #ffffff; stroke-width: 1.8; }
+
+    /* Bog'langan vazifa */
+    .a-link { fill: #eef2ff; stroke: rgba(32, 78, 207, 0.18); stroke-width: 1; }
+    .a-link-disc { fill: #204ecf; }
+    .a-link-tick { fill: none; stroke: #ffffff; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .a-link-ink { fill: #204ecf; opacity: 0.65; }
+
+    /* Xabarlar */
+    .a-in { fill: #ffffff; stroke: #e4e4eb; stroke-width: 1.2; }
+    .a-out { fill: #204ecf; }
+    .a-out-ink { fill: #ffffff; opacity: 0.85; }
+    .a-file { fill: #f7f7f9; stroke: #e4e4eb; stroke-width: 1.2; }
+    .a-file-icon { fill: rgba(32, 78, 207, 0.18); }
+
+    /* Yozish maydoni */
+    .a-input { fill: #ffffff; stroke: #e4e4eb; stroke-width: 1.2; }
+    .a-send { fill: #204ecf; }
+    .a-send-ink { fill: #ffffff; }
+
+    /* Taqvim chipi */
+    .a-chip { fill: #ffffff; stroke: #e4e4eb; stroke-width: 1.2; filter: url(#chat-chip-shadow); }
+    .a-cal { fill: #ffffff; stroke: #204ecf; stroke-width: 1.6; }
+    .a-cal-top { fill: #204ecf; }
+    .a-cal-ink { fill: #204ecf; opacity: 0.5; }
+    .a-event { fill: rgba(13, 148, 136, 0.12); }
+    .a-event-bar { fill: #0d9488; }
+  </style>
+
+  <rect class="a-glow" x="40" y="20" width="384" height="286" rx="20" />
+
+  <rect class="a-card" x="16" y="40" width="330" height="262" rx="14" />
+
+  <!-- Suhbat sarlavhasi -->
+  <circle class="a-avatar" cx="44" cy="68" r="13" />
+  <circle class="a-online" cx="53" cy="77" r="4" />
+  <rect class="a-strong" x="66" y="60" width="84" height="7" rx="3.5" />
+  <rect class="a-mid" x="66" y="72" width="56" height="5" rx="2.5" />
+  <rect class="a-link" x="170" y="56" width="106" height="24" rx="12" />
+  <circle class="a-link-disc" cx="184" cy="68" r="7" />
+  <path class="a-link-tick" d="M180.8 68.2l2.2 2.2 4-4.4" />
+  <rect class="a-link-ink" x="196" y="65" width="66" height="6" rx="3" />
+  <line class="a-rule" x1="16" y1="96" x2="346" y2="96" />
+
+  <rect class="a-thread" x="17" y="97" width="328" height="150" />
+
+  <!-- Xabarlar -->
+  <rect class="a-in" x="34" y="110" width="170" height="34" rx="12" />
+  <rect class="a-mid" x="46" y="120" width="140" height="5" rx="2.5" />
+  <rect class="a-mid" x="46" y="130" width="96" height="5" rx="2.5" />
+
+  <rect class="a-out" x="170" y="154" width="160" height="30" rx="12" />
+  <rect class="a-out-ink" x="182" y="163" width="120" height="5" rx="2.5" />
+  <rect class="a-out-ink" x="182" y="172" width="80" height="5" rx="2.5" />
+
+  <rect class="a-file" x="34" y="194" width="150" height="40" rx="10" />
+  <rect class="a-file-icon" x="44" y="203" width="22" height="22" rx="5" />
+  <rect class="a-strong" x="74" y="206" width="80" height="6" rx="3" />
+  <rect class="a-mid" x="74" y="217" width="48" height="5" rx="2.5" />
+
+  <line class="a-rule" x1="16" y1="248" x2="346" y2="248" />
+
+  <!-- Yozish -->
+  <rect class="a-input" x="32" y="260" width="250" height="28" rx="9" />
+  <rect class="a-soft" x="44" y="271.5" width="90" height="5" rx="2.5" />
+  <rect class="a-send" x="290" y="260" width="40" height="28" rx="9" />
+  <path class="a-send-ink" d="M302 268l18 6-18 6 2.4-6Z" />
+
+  <!-- Taqvimdagi uchrashuv -->
+  <g>
+    <rect class="a-chip" x="292" y="6" width="142" height="74" rx="13" />
+    <rect class="a-cal" x="306" y="20" width="30" height="30" rx="7" />
+    <path class="a-cal-top" d="M306 27a7 7 0 0 1 7-7h16a7 7 0 0 1 7 7v3h-30Z" />
+    <rect class="a-cal-ink" x="312" y="36" width="6" height="5" rx="1.5" />
+    <rect class="a-cal-ink" x="322" y="36" width="6" height="5" rx="1.5" />
+    <rect class="a-strong" x="346" y="24" width="72" height="7" rx="3.5" />
+    <rect class="a-mid" x="346" y="37" width="50" height="5" rx="2.5" />
+    <rect class="a-event" x="306" y="58" width="114" height="12" rx="6" />
+    <rect class="a-event-bar" x="306" y="58" width="4" height="12" rx="2" />
+    <rect class="a-event-bar" x="316" y="62" width="50" height="4" rx="2" opacity="0.55" />
+  </g>
+</svg>

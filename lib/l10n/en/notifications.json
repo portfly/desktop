@@ -1,0 +1,9 @@
+{
+  "notifUnread": "Unread",
+  "notifMarkAllRead": "Mark all as read",
+  "notifShowOlder": "Show older",
+  "notifCaughtUp": "You're all caught up",
+  "notifCaughtUpHint": "No unread notifications.",
+  "notifEmpty": "No notifications yet",
+  "notifEmptyHint": "Invitations, requests, offers and task updates will show up here."
+}

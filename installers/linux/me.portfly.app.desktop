@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Portfly
+GenericName=Work and teams
+GenericName[uz]=Ish va jamoa
+GenericName[ru]=Работа и команда
+Comment=Find work, run ports with your team and show your portfolio
+Comment[uz]=Ish toping, jamoa bilan portlarni yuriting va portfolio ko'rsating
+Comment[ru]=Находите работу, ведите порты с командой и показывайте портфолио
+Exec=portfly_app %U
+Icon=me.portfly.app
+Terminal=false
+Categories=Office;ProjectManagement;
+Keywords=portfly;freelance;work;team;portfolio;
+StartupWMClass=me.portfly.app
+StartupNotify=true

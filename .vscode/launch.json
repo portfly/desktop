@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Lokal backend (docker: API — 8000, media — 8181).
+      "name": "Portfly desktop (local API)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define=API_URL=http://localhost:8000"],
+      "env": {
+        "GSETTINGS_SCHEMA_DIR": "",
+        "XDG_DATA_DIRS": "${env:XDG_DATA_DIRS_VSCODE_SNAP_ORIG}"
+      }
+    },
+    {
+      "name": "Portfly desktop (prod API)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      // VS Code installed as a snap leaks its own GSettings schemas into child
+      // processes, and GTK then aborts on the Linux desktop build with
+      // "xsettings does not contain a key named 'antialiasing'".
+      // Restore the host values; harmless on non-snap installs and other OSes.
+      "env": {
+        "GSETTINGS_SCHEMA_DIR": "",
+        "XDG_DATA_DIRS": "${env:XDG_DATA_DIRS_VSCODE_SNAP_ORIG}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" width="440" height="380"
+     role="img" aria-label="A Portfly page: profile, projects and certificates">
+  <title>A Portfly page: profile, projects and certificates</title>
+
+  <defs>
+    <filter id="page-card-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#000000" flood-opacity="0.07" />
+    </filter>
+    <filter id="page-chip-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    /* Orqa aksent va varaq */
+    .a-glow { fill: rgba(32, 78, 207, 0.06); }
+
+    .a-card {
+        fill: #ffffff;
+        stroke: #e4e4eb;
+        stroke-width: 1.2;
+        filter: url(#page-card-shadow);
+    }
+
+    .a-bar { fill: #f7f7f9; }
+    .a-rule { stroke: #ededf3; stroke-width: 1.2; }
+    .a-dot { fill: #d8d8e2; }
+
+    .a-url {
+        fill: #ffffff;
+        stroke: #ededf3;
+        stroke-width: 1.2;
+    }
+
+    .a-url-dot { fill: rgba(32, 78, 207, 0.4); }
+
+    /* Matn o'rniga turuvchi chiziqlar */
+    .a-strong { fill: #1a1a2e; opacity: 0.8; }
+    .a-mid { fill: #8e8ea0; opacity: 0.5; }
+    .a-soft { fill: #e4e4eb; }
+    .a-label { fill: #204ecf; opacity: 0.7; }
+
+    /* Avatar va tasdiq belgisi */
+    .a-avatar {
+        fill: #eef2ff;
+        stroke: rgba(32, 78, 207, 0.18);
+        stroke-width: 1.2;
+    }
+
+    .a-avatar-ink { fill: rgba(32, 78, 207, 0.32); }
+    .a-verified { fill: #204ecf; }
+
+    .a-verified-tick {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    /* Reyting */
+    .a-stars { fill: #f59e0b; opacity: 0.85; }
+
+    /* Bandlik holati */
+    .a-avail { fill: rgba(22, 163, 74, 0.1); }
+    .a-avail-dot { fill: #16a34a; }
+    .a-avail-line { fill: rgba(22, 163, 74, 0.45); }
+
+    /* Ko'nikma teglari */
+    .a-tags rect {
+        fill: #eef2ff;
+        stroke: rgba(32, 78, 207, 0.16);
+        stroke-width: 1;
+    }
+
+    /* Loyiha kartochkalari */
+    .a-tile > rect:first-child {
+        fill: #fbfbfd;
+        stroke: #ededf3;
+        stroke-width: 1.2;
+    }
+
+    .a-shot { fill: rgba(32, 78, 207, 0.08); }
+    .a-shot-line { fill: rgba(32, 78, 207, 0.26); }
+    .a-shot-dim { fill: rgba(32, 78, 207, 0.14); }
+    .a-pill { fill: #eef2ff; }
+
+    /* Sertifikat nishonlari */
+    .a-badge rect {
+        fill: #fbfbfd;
+        stroke: #ededf3;
+        stroke-width: 1.2;
+    }
+
+    .a-badge-disc {
+        fill: rgba(245, 158, 11, 0.12);
+        stroke: rgba(245, 158, 11, 0.5);
+        stroke-width: 1.3;
+    }
+
+    .a-badge-tick {
+        fill: none;
+        stroke: #f59e0b;
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .a-badge-ribbon {
+        fill: none;
+        stroke: rgba(245, 158, 11, 0.45);
+        stroke-width: 1.4;
+        stroke-linejoin: round;
+    }
+
+    /* Suzuvchi manzil chipi */
+    .a-chip > rect:first-child {
+        fill: #ffffff;
+        stroke: #e4e4eb;
+        stroke-width: 1.2;
+        filter: url(#page-chip-shadow);
+    }
+
+    .a-chip-disc { fill: #204ecf; }
+
+    .a-chip-glyph {
+        fill: none;
+        stroke: #ffffff;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+    }
+  </style>
+
+  <rect class="a-glow" x="48" y="14" width="378" height="336" rx="20" />
+
+  <!-- Varaq va brauzer paneli -->
+  <rect class="a-card" x="14" y="30" width="390" height="332" rx="14" />
+  <path class="a-bar" d="M14 44a14 14 0 0 1 14-14h362a14 14 0 0 1 14 14v18H14Z" />
+  <line class="a-rule" x1="14" y1="62" x2="404" y2="62" />
+  <circle class="a-dot" cx="34" cy="46" r="3.4" />
+  <circle class="a-dot" cx="46" cy="46" r="3.4" />
+  <circle class="a-dot" cx="58" cy="46" r="3.4" />
+  <rect class="a-url" x="76" y="39" width="164" height="14" rx="7" />
+  <circle class="a-url-dot" cx="86" cy="46" r="2.6" />
+  <rect class="a-soft" x="94" y="43" width="74" height="6" rx="3" />
+
+  <!-- Profil sarlavhasi: avatar, ism, tasdiq, reyting, bandlik -->
+  <circle class="a-avatar" cx="56" cy="102" r="22" />
+  <circle class="a-avatar-ink" cx="56" cy="95" r="6.6" />
+  <path class="a-avatar-ink" d="M44 118a12.8 12.8 0 0 1 24 0Z" />
+
+  <rect class="a-strong" x="92" y="88" width="110" height="11" rx="5.5" />
+  <circle class="a-verified" cx="214" cy="93.5" r="7.5" />
+  <path class="a-verified-tick" d="M210.6 93.7l2.4 2.4 4.4-4.8" />
+  <rect class="a-mid" x="92" y="107" width="88" height="7" rx="3.5" />
+
+  <g class="a-stars">
+    <polygon points="96.0 120.2 97.4 124.1 101.5 124.2 98.2 126.7 99.4 130.7 96.0 128.3 92.6 130.7 93.8 126.7 90.5 124.2 94.6 124.1" />
+    <polygon points="110.0 120.2 111.4 124.1 115.5 124.2 112.2 126.7 113.4 130.7 110.0 128.3 106.6 130.7 107.8 126.7 104.5 124.2 108.6 124.1" />
+    <polygon points="124.0 120.2 125.4 124.1 129.5 124.2 126.2 126.7 127.4 130.7 124.0 128.3 120.6 130.7 121.8 126.7 118.5 124.2 122.6 124.1" />
+    <polygon points="138.0 120.2 139.4 124.1 143.5 124.2 140.2 126.7 141.4 130.7 138.0 128.3 134.6 130.7 135.8 126.7 132.5 124.2 136.6 124.1" />
+    <polygon points="152.0 120.2 153.4 124.1 157.5 124.2 154.2 126.7 155.4 130.7 152.0 128.3 148.6 130.7 149.8 126.7 146.5 124.2 150.6 124.1" />
+  </g>
+  <rect class="a-mid" x="170" y="123" width="36" height="6" rx="3" />
+
+  <rect class="a-avail" x="300" y="86" width="88" height="22" rx="11" />
+  <circle class="a-avail-dot" cx="313" cy="97" r="3.5" />
+  <rect class="a-avail-line" x="322" y="94" width="52" height="6" rx="3" />
+
+  <!-- Ko'nikma teglari -->
+  <g class="a-tags">
+    <rect x="34" y="146" width="62" height="19" rx="9.5" />
+    <rect x="102" y="146" width="48" height="19" rx="9.5" />
+    <rect x="156" y="146" width="72" height="19" rx="9.5" />
+    <rect x="234" y="146" width="54" height="19" rx="9.5" />
+  </g>
+
+  <line class="a-rule" x1="34" y1="180" x2="384" y2="180" />
+
+  <!-- Loyihalar -->
+  <rect class="a-label" x="34" y="190" width="66" height="8" rx="4" />
+  <rect class="a-mid" x="346" y="190" width="38" height="8" rx="4" />
+
+  <g class="a-tile">
+    <rect x="34" y="206" width="168" height="88" rx="10" />
+    <rect class="a-shot" x="44" y="216" width="148" height="42" rx="6" />
+    <rect class="a-shot-line" x="54" y="226" width="56" height="7" rx="3.5" />
+    <rect class="a-shot-dim" x="54" y="239" width="38" height="6" rx="3" />
+    <rect class="a-shot-dim" x="150" y="224" width="32" height="26" rx="6" />
+    <rect class="a-strong" x="44" y="266" width="94" height="8" rx="4" />
+    <rect class="a-mid" x="44" y="279" width="62" height="6" rx="3" />
+    <rect class="a-pill" x="152" y="264" width="40" height="14" rx="7" />
+  </g>
+
+  <g class="a-tile">
+    <rect x="216" y="206" width="168" height="88" rx="10" />
+    <rect class="a-shot" x="226" y="216" width="148" height="42" rx="6" />
+    <rect class="a-shot-line" x="236" y="226" width="56" height="7" rx="3.5" />
+    <rect class="a-shot-dim" x="236" y="239" width="38" height="6" rx="3" />
+    <rect class="a-shot-dim" x="332" y="224" width="32" height="26" rx="6" />
+    <rect class="a-strong" x="226" y="266" width="80" height="8" rx="4" />
+    <rect class="a-mid" x="226" y="279" width="70" height="6" rx="3" />
+    <rect class="a-pill" x="334" y="264" width="40" height="14" rx="7" />
+  </g>
+
+  <!-- Sertifikatlar -->
+  <g class="a-badge">
+    <rect x="34" y="306" width="40" height="40" rx="10" />
+    <circle class="a-badge-disc" cx="54.0" cy="321.0" r="8" />
+    <path class="a-badge-tick" d="M50.8 320.6l2.2 2.2 4-4.4" />
+    <path class="a-badge-ribbon" d="M50.0 329.0l-1.6 9 5.6-3.4 5.6 3.4-1.6-9" />
+  </g>
+  <g class="a-badge">
+    <rect x="82" y="306" width="40" height="40" rx="10" />
+    <circle class="a-badge-disc" cx="102.0" cy="321.0" r="8" />
+    <path class="a-badge-tick" d="M98.8 320.6l2.2 2.2 4-4.4" />
+    <path class="a-badge-ribbon" d="M98.0 329.0l-1.6 9 5.6-3.4 5.6 3.4-1.6-9" />
+  </g>
+  <g class="a-badge">
+    <rect x="130" y="306" width="40" height="40" rx="10" />
+    <circle class="a-badge-disc" cx="150.0" cy="321.0" r="8" />
+    <path class="a-badge-tick" d="M146.8 320.6l2.2 2.2 4-4.4" />
+    <path class="a-badge-ribbon" d="M146.0 329.0l-1.6 9 5.6-3.4 5.6 3.4-1.6-9" />
+  </g>
+
+  <rect class="a-mid" x="190" y="312" width="150" height="8" rx="4" />
+  <rect class="a-soft" x="190" y="328" width="118" height="7" rx="3.5" />
+  <rect class="a-soft" x="190" y="340" width="136" height="7" rx="3.5" />
+
+  <!-- Bitta manzil chipi -->
+  <g class="a-chip">
+    <rect x="282" y="12" width="148" height="44" rx="12" />
+    <circle class="a-chip-disc" cx="307" cy="34" r="14" />
+    <g class="a-chip-glyph">
+      <circle cx="307" cy="34" r="6.4" />
+      <path d="M300.6 34h12.8" />
+      <path d="M307 27.6c3.5 3.6 3.5 9.2 0 12.8" />
+      <path d="M307 27.6c-3.5 3.6-3.5 9.2 0 12.8" />
+    </g>
+    <rect class="a-strong" x="330" y="26" width="78" height="7" rx="3.5" />
+    <rect class="a-soft" x="330" y="39" width="52" height="6" rx="3" />
+  </g>
+</svg>

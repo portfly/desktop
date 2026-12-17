@@ -1,0 +1,18 @@
+#include <stdlib.h>
+
+#include "my_application.h"
+
+static void drop_vscode_snap_env() {
+  const char* data_dirs = getenv("XDG_DATA_DIRS_VSCODE_SNAP_ORIG");
+  if (data_dirs == nullptr) return;
+  setenv("XDG_DATA_DIRS", data_dirs, 1);
+  const char* names[] = {"GSETTINGS_SCHEMA_DIR", "GTK_PATH", "GTK_EXE_PREFIX", "GTK_IM_MODULE_FILE", "GIO_MODULE_DIR",
+                         "GDK_PIXBUF_MODULE_FILE", "GDK_PIXBUF_MODULEDIR", "LOCPATH"};
+  for (const char* name : names) unsetenv(name);
+}
+
+int main(int argc, char** argv) {
+  drop_vscode_snap_env();
+  g_autoptr(MyApplication) app = my_application_new();
+  return g_application_run(G_APPLICATION(app), argc, argv);
+}

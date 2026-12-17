@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="440" height="320"
+     role="img" aria-label="Time tracker: a running timer and logged entries by project">
+  <title>Time tracker: a running timer and logged entries by project</title>
+
+  <defs>
+    <filter id="time-card-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="13" flood-color="#000000" flood-opacity="0.07" />
+    </filter>
+    <filter id="time-chip-shadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000000" flood-opacity="0.1" />
+    </filter>
+  </defs>
+
+  <style>
+    .a-glow { fill: rgba(32, 78, 207, 0.06); }
+    .a-card { fill: #ffffff; stroke: #e4e4eb; stroke-width: 1.2; filter: url(#time-card-shadow); }
+    .a-rule { stroke: #ededf3; stroke-width: 1.2; }
+    .a-band { fill: #f7f7f9; }
+
+    .a-strong { fill: #1a1a2e; opacity: 0.8; }
+    .a-mid { fill: #8e8ea0; opacity: 0.5; }
+    .a-soft { fill: #e4e4eb; }
+
+    /* Ishlab turgan taymer */
+    .a-timer { fill: #ffffff; stroke: #204ecf; stroke-width: 1.6; }
+    .a-live { fill: #ef4444; }
+    .a-live-ring { fill: rgba(239, 68, 68, 0.18); }
+    .a-select { fill: #fbfbfd; stroke: #e4e4eb; stroke-width: 1.2; }
+    .a-stop { fill: #ef4444; }
+    .a-stop-ink { fill: #ffffff; }
+    .a-clock { fill: #1a1a2e; opacity: 0.85; }
+
+    /* Loyiha belgilari */
+    .a-k1 { fill: #204ecf; }
+    .a-k2 { fill: #0d9488; }
+    .a-k3 { fill: #f59e0b; }
+    .a-k4 { fill: #7c3aed; }
+    .a-k-ink { fill: #ffffff; opacity: 0.9; }
+
+    .a-bill { fill: rgba(22, 163, 74, 0.12); }
+    .a-bill-ink { fill: #16a34a; opacity: 0.8; }
+    .a-play { fill: #eef2ff; stroke: rgba(32, 78, 207, 0.2); stroke-width: 1; }
+    .a-play-ink { fill: #204ecf; }
+
+    /* Soat chipi */
+    .a-chip { fill: #ffffff; stroke: #e4e4eb; stroke-width: 1.2; filter: url(#time-chip-shadow); }
+    .a-dial { fill: #eef2ff; stroke: #204ecf; stroke-width: 2; }
+    .a-hand { fill: none; stroke: #204ecf; stroke-width: 2.2; stroke-linecap: round; }
+    .a-track { fill: #eef2ff; }
+    .a-fill-1 { fill: #204ecf; }
+    .a-fill-2 { fill: #0d9488; }
+    .a-fill-3 { fill: #f59e0b; }
+  </style>
+
+  <rect class="a-glow" x="40" y="20" width="384" height="286" rx="20" />
+
+  <rect class="a-card" x="16" y="44" width="340" height="256" rx="14" />
+
+  <!-- Taymer qatori -->
+  <rect class="a-timer" x="32" y="60" width="252" height="46" rx="11" />
+  <circle class="a-live-ring" cx="52" cy="83" r="8" />
+  <circle class="a-live" cx="52" cy="83" r="4" />
+  <rect class="a-strong" x="66" y="74" width="72" height="7" rx="3.5" />
+  <rect class="a-mid" x="66" y="86" width="48" height="5" rx="2.5" />
+  <rect class="a-select" x="146" y="72" width="44" height="22" rx="6" />
+  <rect class="a-mid" x="153" y="80.5" width="24" height="5" rx="2.5" />
+  <!-- vaqt — raqam o'rniga bloklar -->
+  <rect class="a-clock" x="198" y="77" width="11" height="12" rx="3" />
+  <rect class="a-clock" x="212" y="77" width="11" height="12" rx="3" />
+  <circle class="a-clock" cx="227.5" cy="80" r="1.4" />
+  <circle class="a-clock" cx="227.5" cy="86" r="1.4" />
+  <rect class="a-clock" x="232" y="77" width="11" height="12" rx="3" />
+  <rect class="a-stop" x="250" y="71" width="26" height="24" rx="7" />
+  <rect class="a-stop-ink" x="258" y="78" width="10" height="10" rx="2" />
+
+  <!-- Kun sarlavhasi -->
+  <rect class="a-band" x="17" y="120" width="338" height="24" />
+  <rect class="a-mid" x="32" y="129" width="36" height="6" rx="3" />
+  <rect class="a-strong" x="316" y="129" width="22" height="6" rx="3" />
+
+  <!-- Yozuvlar -->
+  <g>
+    <rect class="a-k1" x="32" y="154" width="26" height="26" rx="7" />
+    <rect class="a-k-ink" x="38" y="164.5" width="14" height="5" rx="2.5" />
+    <rect class="a-strong" x="68" y="157" width="96" height="7" rx="3.5" />
+    <rect class="a-bill" x="170" y="155" width="34" height="11" rx="5.5" />
+    <rect class="a-bill-ink" x="177" y="159" width="20" height="3" rx="1.5" />
+    <rect class="a-mid" x="68" y="170" width="70" height="5" rx="2.5" />
+    <rect class="a-strong" x="262" y="162" width="26" height="8" rx="4" />
+    <rect class="a-play" x="304" y="155" width="24" height="24" rx="6" />
+    <path class="a-play-ink" d="M313.4 162.4v9.2l7.2-4.6Z" />
+  </g>
+  <line class="a-rule" x1="32" y1="190" x2="340" y2="190" />
+
+  <g>
+    <rect class="a-k2" x="32" y="200" width="26" height="26" rx="7" />
+    <rect class="a-k-ink" x="38" y="210.5" width="14" height="5" rx="2.5" />
+    <rect class="a-strong" x="68" y="203" width="80" height="7" rx="3.5" />
+    <rect class="a-bill" x="154" y="201" width="34" height="11" rx="5.5" />
+    <rect class="a-bill-ink" x="161" y="205" width="20" height="3" rx="1.5" />
+    <rect class="a-mid" x="68" y="216" width="58" height="5" rx="2.5" />
+    <rect class="a-strong" x="256" y="208" width="32" height="8" rx="4" />
+    <rect class="a-play" x="304" y="201" width="24" height="24" rx="6" />
+    <path class="a-play-ink" d="M313.4 208.4v9.2l7.2-4.6Z" />
+  </g>
+  <line class="a-rule" x1="32" y1="236" x2="340" y2="236" />
+
+  <g>
+    <rect class="a-k3" x="32" y="246" width="26" height="26" rx="7" />
+    <rect class="a-k-ink" x="38" y="256.5" width="14" height="5" rx="2.5" />
+    <rect class="a-strong" x="68" y="249" width="104" height="7" rx="3.5" />
+    <rect class="a-mid" x="68" y="262" width="64" height="5" rx="2.5" />
+    <rect class="a-strong" x="262" y="254" width="26" height="8" rx="4" />
+    <rect class="a-play" x="304" y="247" width="24" height="24" rx="6" />
+    <path class="a-play-ink" d="M313.4 254.4v9.2l7.2-4.6Z" />
+  </g>
+
+  <!-- Hafta bo'yicha loyihalar -->
+  <g>
+    <rect class="a-chip" x="296" y="8" width="138" height="96" rx="13" />
+    <circle class="a-dial" cx="320" cy="32" r="11" />
+    <path class="a-hand" d="M320 25v7l5 3" />
+    <rect class="a-strong" x="338" y="28" width="62" height="7" rx="3.5" />
+    <rect class="a-track" x="312" y="54" width="106" height="8" rx="4" />
+    <rect class="a-fill-1" x="312" y="54" width="78" height="8" rx="4" />
+    <rect class="a-track" x="312" y="68" width="106" height="8" rx="4" />
+    <rect class="a-fill-2" x="312" y="68" width="54" height="8" rx="4" />
+    <rect class="a-track" x="312" y="82" width="106" height="8" rx="4" />
+    <rect class="a-fill-3" x="312" y="82" width="32" height="8" rx="4" />
+  </g>
+</svg>

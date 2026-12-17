@@ -1,0 +1,11 @@
+Package: portfly
+Version: @VERSION@
+Section: misc
+Priority: optional
+Architecture: @ARCH@
+Installed-Size: @INSTALLED_SIZE@
+Maintainer: @MAINTAINER@
+Homepage: https://portfly.me
+Depends: libgtk-3-0 | libgtk-3-0t64, libglib2.0-0 | libglib2.0-0t64, libstdc++6, libc6
+Description: Portfly
+ Find work, run ports with your team and show your portfolio.
