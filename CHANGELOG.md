@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.9
+
+- Right-click menus open exactly where you clicked, not lower down the screen.
+- A softer, slightly blue background in the light theme.
+- On Ubuntu, App Center now shows Portfly with its icon, publisher and an Open button.
+
 ## 1.0.8
 
 - The program is now called `portfly`: `portfly.exe` on Windows, `/usr/bin/portfly` on Linux. The old `portfly_app` command still works on Linux.

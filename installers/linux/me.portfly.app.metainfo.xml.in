@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>me.portfly.app</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Portfly</name>
+  <summary>Tasks, team and portfolio in one place</summary>
+  <description>
+    <p>Portfly makes work easier: plan tasks on a board, track time, chat with your team in each port and show your portfolio.</p>
+  </description>
+  <developer id="me.portfly">
+    <name>Portfly</name>
+  </developer>
+  <launchable type="desktop-id">me.portfly.app.desktop</launchable>
+  <icon type="stock">me.portfly.app</icon>
+  <url type="homepage">https://portfly.me</url>
+  <categories>
+    <category>Office</category>
+    <category>ProjectManagement</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

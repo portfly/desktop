@@ -47,7 +47,7 @@ Future<T?> showAppMenu<T>(BuildContext context, {required List<AppMenuItem<T>> i
   final point = at ?? _lastPointer;
   final size = MediaQuery.sizeOf(context);
   final target = anchor ?? (point == null ? Rect.fromCenter(center: size.center(Offset.zero), width: 0, height: 0) : Rect.fromLTWH(point.dx, point.dy, 0, 0));
-  return Navigator.of(context).push(
+  return Navigator.of(context, rootNavigator: true).push(
     _MenuRoute<T>(
       anchor: target,
       direction: Directionality.of(context),
