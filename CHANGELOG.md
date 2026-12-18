@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.17
+
+- Your sign-in is now kept encrypted in the system keychain: Windows protected storage, macOS Keychain, or the GNOME/KDE keyring on Linux. You stay signed in after the update.
+- A copied sign-in no longer works on another computer: every request is signed with a key that stays on this device.
+- The first time `portfly` runs on macOS, the system asks to let it use the Portfly keychain item. Choose "Always Allow".
+
 ## 1.0.16
 
 - `portfly upgrade` installs the latest version from the terminal, and `portfly version` tells you when a new one is out.
