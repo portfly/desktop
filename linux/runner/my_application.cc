@@ -104,7 +104,7 @@ static void my_application_activate(GApplication* application) {
   g_autoptr(GtkCssProvider) css = gtk_css_provider_new();
   gtk_css_provider_load_from_data(css,
                                   "window.background { background-color: transparent; }"
-                                  "decoration { border-radius: 12px; }"
+                                  "decoration { border-radius: 8px; }"
                                   ".maximized decoration, .fullscreen decoration, .tiled decoration { border-radius: 0; }",
                                   -1, nullptr);
   gtk_style_context_add_provider_for_screen(gtk_widget_get_screen(GTK_WIDGET(window)), GTK_STYLE_PROVIDER(css),

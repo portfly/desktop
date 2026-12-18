@@ -12,12 +12,17 @@ const _interval = Duration(hours: 6);
 const _retryAfter = Duration(minutes: 15);
 
 class AppRelease {
-  const AppRelease({required this.version, required this.url});
+  const AppRelease({required this.version, required this.url, this.kind, this.size});
 
   final String version;
 
   /// Shu kompyuterga mos fayl; topilmasa — yuklab olish sahifasi.
   final Uri url;
+
+  /// O'rnatish turi (linuxDeb, linuxAppImage, windowsSetup, windowsPortable, macDmg); fayl topilmasa null.
+  final String? kind;
+
+  final int? size;
 }
 
 /// Saytdagi oxirgi versiyani tekshiradi. Yangisi chiqqan bo'lsa [value] to'ladi va ilovada xabar ko'rinadi.
@@ -58,7 +63,8 @@ class UpdateChecker extends ValueNotifier<AppRelease?> {
       final files = release['files'];
       final file = files is Map<String, Object?> ? files[fileKey ?? _installedKind()] : null;
       final url = file is Map<String, Object?> ? file['url'] as String? : null;
-      value = AppRelease(version: latest, url: site.resolve(url ?? '/download'));
+      final size = file is Map<String, Object?> ? file['size'] as int? : null;
+      value = AppRelease(version: latest, url: site.resolve(url ?? '/download'), kind: url == null ? null : fileKey ?? _installedKind(), size: size);
       return true;
     } catch (e) {
       debugPrint('UpdateChecker: $e');

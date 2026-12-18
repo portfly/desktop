@@ -1,19 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:portfly/app/shell/update_banner.dart';
+import 'package:portfly/app/shell/top_bar_tools.dart';
 import 'package:portfly/core/platform/update_checker.dart';
 
 import 'support/shell_harness.dart';
 
-Map<String, Object?> releaseJson(String version, {String url = '/releases/portfly_1.2.0-5_amd64.deb'}) => {
+Map<String, Object?> releaseJson(String version, {String url = '/releases/portfly_1.2.0-5_amd64.deb', Map<String, Object?>? files}) => {
   'release': {
     'version': version,
     'published_at': '2030-01-01T10:00:00Z',
-    'files': {
-      'linuxDeb': {'url': url, 'size': 1},
-    },
+    'files':
+        files ??
+        {
+          'linuxDeb': {'url': url, 'size': 1},
+        },
   },
 };
 
@@ -39,8 +41,29 @@ void main() {
       expect((await run(releaseJson('1.2.0', url: 'https://example.com/a.deb'))).value!.url.toString(), 'https://example.com/a.deb');
     });
 
+    test('reads the install kind and size of the file', () async {
+      final files = {
+        'linuxDeb': {'url': '/releases/portfly_1.2.0_amd64.deb', 'size': 41000000},
+        'linuxAppImage': {'url': '/releases/Portfly-1.2.0.AppImage', 'size': 52000000},
+        'windowsSetup': {'url': '/releases/portfly-1.2.0-setup.exe', 'size': 30000000},
+        'windowsPortable': {'url': '/releases/portfly-1.2.0-portable.zip'},
+      };
+      for (final kind in ['linuxDeb', 'linuxAppImage', 'windowsSetup']) {
+        final release = (await run(releaseJson('1.2.0', files: files), kind: kind)).value!;
+        expect(release.kind, kind);
+        expect(release.size, (files[kind]!['size'] as int));
+        expect(release.url.toString(), 'https://portfly.me${files[kind]!['url']}');
+      }
+      final portable = (await run(releaseJson('1.2.0', files: files), kind: 'windowsPortable')).value!;
+      expect(portable.kind, 'windowsPortable');
+      expect(portable.size, isNull);
+    });
+
     test('falls back to the download page', () async {
-      expect((await run(releaseJson('1.2.0'), kind: 'macDmg')).value!.url.toString(), 'https://portfly.me/download');
+      final release = (await run(releaseJson('1.2.0'), kind: 'macDmg')).value!;
+      expect(release.url.toString(), 'https://portfly.me/download');
+      expect(release.kind, isNull);
+      expect(release.size, isNull);
     });
 
     test('is quiet when up to date, dismissed or unreachable', () async {
@@ -56,21 +79,79 @@ void main() {
     });
   });
 
-  for (final size in const [Size(1280, 800), Size(390, 844)]) {
-    testWidgets('the banner shows the version and can be closed at ${size.width}', (tester) async {
+  group('update button', () {
+    const launcher = MethodChannel('plugins.flutter.io/url_launcher');
+    final page = AppRelease(version: '1.2.0', url: Uri.parse('https://portfly.me/download'));
+
+    List<String> fakeLauncher(WidgetTester tester, {bool opens = true}) {
+      final launched = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(launcher, (call) async {
+        launched.add((call.arguments as Map)['url'] as String);
+        return opens;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(launcher, null));
+      return launched;
+    }
+
+    Future<ShellHarness> open(WidgetTester tester, Size size, {AppRelease? release}) async {
       final harness = ShellHarness((r) => r.url.path.endsWith('/unread-count/') ? {'unread': 0} : null);
       await harness.pumpApp(tester, size: size);
-      expect(find.text('Update'), findsNothing);
+      if (release != null) {
+        harness.services.updates.value = release;
+        await tester.pumpAndSettle();
+      }
+      return harness;
+    }
 
-      harness.services.updates.value = AppRelease(version: '1.2.0', url: Uri.parse('https://portfly.me/download'));
-      await tester.pumpAndSettle();
-      expect(find.text('Portfly 1.2.0 is available'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-
-      await tester.tap(find.descendant(of: find.byType(UpdateBanner), matching: find.byTooltip('Later')));
-      await tester.pumpAndSettle();
-      expect(find.text('Update'), findsNothing);
+    testWidgets('is hidden when there is no new version', (tester) async {
+      final harness = await open(tester, const Size(1280, 800));
+      expect(find.text('Install 1.2.0'), findsNothing);
+      expect(find.byTooltip('Install 1.2.0'), findsNothing);
+      expect(find.byTooltip('Portfly 1.2.0 is available'), findsNothing);
       await harness.dispose(tester);
     });
-  }
+
+    testWidgets('shows its label in a wide window', (tester) async {
+      final harness = await open(tester, const Size(1280, 800), release: page);
+      expect(find.byType(UpdateButton), findsOneWidget);
+      expect(find.text('Install 1.2.0'), findsOneWidget);
+      expect(find.byTooltip('Portfly 1.2.0 is available'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      harness.services.updates.value = null;
+      await tester.pumpAndSettle();
+      expect(find.text('Install 1.2.0'), findsNothing);
+      await harness.dispose(tester);
+    });
+
+    testWidgets('is only an icon with a tooltip in a narrow window', (tester) async {
+      final harness = await open(tester, const Size(900, 700), release: page);
+      expect(find.byType(UpdateButton), findsOneWidget);
+      expect(find.text('Install 1.2.0'), findsNothing);
+      expect(find.byTooltip('Install 1.2.0'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await harness.dispose(tester);
+    });
+
+    testWidgets('a tap hands the release to the installer', (tester) async {
+      final launched = fakeLauncher(tester);
+      final harness = await open(tester, const Size(1280, 800), release: page);
+      await tester.tap(find.text('Install 1.2.0'));
+      await tester.pumpAndSettle();
+      expect(launched, ['https://portfly.me/download']);
+      expect(find.textContaining("Couldn't install the update"), findsNothing);
+      await harness.dispose(tester);
+    });
+
+    testWidgets('a failed install shows a toast', (tester) async {
+      final launched = fakeLauncher(tester, opens: false);
+      final harness = await open(tester, const Size(900, 700), release: page);
+      await tester.tap(find.byTooltip('Install 1.2.0'));
+      await tester.pump();
+      expect(launched, ['https://portfly.me/download']);
+      expect(find.textContaining("Couldn't install the update"), findsOneWidget);
+      await tester.pumpAndSettle(const Duration(seconds: 10));
+      await harness.dispose(tester);
+    });
+  });
 }

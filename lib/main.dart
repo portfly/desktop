@@ -13,7 +13,8 @@ Future<void> main(List<String> args) async {
   if (args.contains(timerPanelArgument)) return runTimerPanel();
   WidgetsFlutterBinding.ensureInitialized();
   final hidden = args.contains(kHiddenArgument);
-  final services = AppServices.create(storage: await PrefsKeyValueStore.create());
+  final storage = await PrefsKeyValueStore.create();
+  final services = AppServices.create(storage: storage);
   services.auth.restore();
   services.followLiveUpdates();
   await services.initWindow(hidden: hidden);
@@ -25,6 +26,6 @@ Future<void> main(List<String> args) async {
     ),
   );
   AppUpdater.init();
-  const Autostart().refresh();
+  const Autostart().setUp(storage);
   services.updates.start();
 }

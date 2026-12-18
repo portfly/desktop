@@ -48,6 +48,9 @@ for png in "$ICONS"/*.png; do
   mkdir -p "$PKG/usr/share/icons/hicolor/$size/apps"
   cp "$png" "$PKG/usr/share/icons/hicolor/$size/apps/$APP_ID.png"
 done
+mkdir -p "$PKG/usr/share/icons/hicolor/symbolic/apps"
+cp assets/tray/tray-symbolic.svg "$PKG/usr/share/icons/hicolor/symbolic/apps/$APP_ID-symbolic.svg"
+cp assets/tray/tray-unread-symbolic.svg "$PKG/usr/share/icons/hicolor/symbolic/apps/$APP_ID-unread-symbolic.svg"
 # Debian me'yori: papkalar 755, fayllar 644 (bajariladiganlar 755)
 chmod -R u=rwX,go=rX "$PKG"
 INSTALLED_SIZE="$(du -sk --exclude=DEBIAN "$PKG" | cut -f1)"

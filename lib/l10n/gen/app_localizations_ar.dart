@@ -544,10 +544,20 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get updateNow => 'تحديث';
+  String updateInstall(String version) {
+    return 'تثبيت $version';
+  }
 
   @override
-  String get updateLater => 'لاحقًا';
+  String updateDownloading(String percent) {
+    return 'جارٍ التنزيل $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'جارٍ التثبيت…';
+
+  @override
+  String get updateFailed => 'تعذّر تثبيت التحديث. حاول مرة أخرى أو نزّله من portfly.me/download.';
 
   @override
   String get chatSearchHint => 'ابحث في البورتات والأعضاء';

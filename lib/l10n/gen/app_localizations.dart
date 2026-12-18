@@ -1011,17 +1011,29 @@ abstract class AppLocalizations {
   /// **'Portfly {version} is available'**
   String updateAvailable(String version);
 
-  /// No description provided for @updateNow.
+  /// No description provided for @updateInstall.
   ///
   /// In en, this message translates to:
-  /// **'Update'**
-  String get updateNow;
+  /// **'Install {version}'**
+  String updateInstall(String version);
 
-  /// No description provided for @updateLater.
+  /// No description provided for @updateDownloading.
   ///
   /// In en, this message translates to:
-  /// **'Later'**
-  String get updateLater;
+  /// **'Downloading {percent}%'**
+  String updateDownloading(String percent);
+
+  /// No description provided for @updateInstalling.
+  ///
+  /// In en, this message translates to:
+  /// **'Installing…'**
+  String get updateInstalling;
+
+  /// No description provided for @updateFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t install the update. Try again or download it from portfly.me/download.'**
+  String get updateFailed;
 
   /// No description provided for @chatSearchHint.
   ///

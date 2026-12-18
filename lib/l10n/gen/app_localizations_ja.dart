@@ -490,10 +490,20 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get updateNow => '更新';
+  String updateInstall(String version) {
+    return '$version をインストール';
+  }
 
   @override
-  String get updateLater => 'あとで';
+  String updateDownloading(String percent) {
+    return 'ダウンロード中 $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'インストール中…';
+
+  @override
+  String get updateFailed => 'アップデートをインストールできませんでした。もう一度試すか、portfly.me/download からダウンロードしてください。';
 
   @override
   String get chatSearchHint => 'ポートとメンバーを検索';

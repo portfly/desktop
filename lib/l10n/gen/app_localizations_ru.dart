@@ -525,10 +525,20 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get updateNow => 'Обновить';
+  String updateInstall(String version) {
+    return 'Установить $version';
+  }
 
   @override
-  String get updateLater => 'Позже';
+  String updateDownloading(String percent) {
+    return 'Загрузка $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'Установка…';
+
+  @override
+  String get updateFailed => 'Не удалось установить обновление. Попробуйте ещё раз или скачайте его на portfly.me/download.';
 
   @override
   String get chatSearchHint => 'Поиск по портам и участникам';

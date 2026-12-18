@@ -19,4 +19,16 @@ abstract final class AppUpdater {
       debugPrint('AppUpdater: $e');
     }
   }
+
+  /// Yangilanishni hozir tekshiradi va topilsa o'rnatish oynasini ko'rsatadi.
+  static Future<bool> checkNow() async {
+    if (!supported) return false;
+    try {
+      await autoUpdater.checkForUpdates(inBackground: false);
+      return true;
+    } catch (e) {
+      debugPrint('AppUpdater: $e');
+      return false;
+    }
+  }
 }

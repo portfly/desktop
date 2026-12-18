@@ -225,7 +225,7 @@ class WindowResizeFrame extends StatelessWidget {
 
   static const double _edge = 5;
   static const double _corner = 12;
-  static const double radius = 12;
+  static const double radius = 8;
 
   @override
   Widget build(BuildContext context) {

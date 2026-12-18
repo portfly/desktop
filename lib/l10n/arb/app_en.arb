@@ -150,8 +150,10 @@
   "desktopStillRunning": "Portfly is still running",
   "desktopStillRunningHint": "New messages will show up here. To close it completely, use the icon near the clock.",
   "updateAvailable": "Portfly {version} is available",
-  "updateNow": "Update",
-  "updateLater": "Later",
+  "updateInstall": "Install {version}",
+  "updateDownloading": "Downloading {percent}%",
+  "updateInstalling": "Installing…",
+  "updateFailed": "Couldn't install the update. Try again or download it from portfly.me/download.",
   "chatSearchHint": "Search ports and members",
   "chatNoConversations": "No conversations yet.",
   "chatNoMatches": "No conversations match “{query}”.",
@@ -828,6 +830,20 @@
   "@updateAvailable": {
     "placeholders": {
       "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateInstall": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {
         "type": "String"
       }
     }

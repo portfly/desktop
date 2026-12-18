@@ -491,10 +491,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get updateNow => 'Aktualisieren';
+  String updateInstall(String version) {
+    return '$version installieren';
+  }
 
   @override
-  String get updateLater => 'Später';
+  String updateDownloading(String percent) {
+    return 'Wird heruntergeladen $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'Wird installiert…';
+
+  @override
+  String get updateFailed => 'Das Update konnte nicht installiert werden. Versuche es erneut oder lade es von portfly.me/download herunter.';
 
   @override
   String get chatSearchHint => 'Ports und Mitglieder suchen';

@@ -491,10 +491,20 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get updateNow => 'Güncelle';
+  String updateInstall(String version) {
+    return '$version sürümünü yükle';
+  }
 
   @override
-  String get updateLater => 'Daha sonra';
+  String updateDownloading(String percent) {
+    return 'İndiriliyor $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'Yükleniyor…';
+
+  @override
+  String get updateFailed => 'Güncelleme yüklenemedi. Tekrar deneyin veya portfly.me/download adresinden indirin.';
 
   @override
   String get chatSearchHint => 'Port ve üye ara';

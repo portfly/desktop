@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.10
+
+- When a new version is out, an Install button appears next to the full-screen button. One click downloads and installs it, and Portfly opens again. In a narrow window only the icon shows.
+- Portfly now opens by itself when the computer starts, quietly in the tray. You can turn this off in Settings → On this computer.
+- The tray icon is now a single-color briefcase, like other apps in the panel: white on a dark panel, dark on a light one.
+- Smaller rounded corners on the window on Linux.
+
 ## 1.0.9
 
 - Right-click menus open exactly where you clicked, not lower down the screen.

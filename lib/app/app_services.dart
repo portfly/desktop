@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../core/network/api_client.dart';
 import '../core/network/live_client.dart';
 import '../core/platform/update_checker.dart';
+import '../core/platform/update_installer.dart';
 import '../core/platform/window_mode.dart';
 import '../core/storage/key_value_store.dart';
 import '../features/auth/application/auth_controller.dart';
@@ -20,7 +21,15 @@ import 'desktop_integration.dart';
 const _portSettleDelay = Duration(milliseconds: 400);
 
 class AppServices {
-  AppServices._({required this.api, required this.storage, required this.auth, required this.settings, required this.window, required this.updates});
+  AppServices._({
+    required this.api,
+    required this.storage,
+    required this.auth,
+    required this.settings,
+    required this.window,
+    required this.updates,
+    required this.installer,
+  });
 
   factory AppServices.create({required KeyValueStore storage, http.Client? httpClient, String? baseUrl, WindowMode? window, String? deviceLanguage}) {
     final settings = AppSettings.restore(storage, deviceLanguage: deviceLanguage);
@@ -34,6 +43,7 @@ class AppServices {
       settings: settings,
       window: window ?? WindowMode.forPlatform(),
       updates: UpdateChecker(client: httpClient),
+      installer: UpdateInstaller(client: httpClient),
     );
     var language = settings.locale.languageCode;
     settings.addListener(() async {
@@ -54,6 +64,7 @@ class AppServices {
   final AppSettings settings;
   final WindowMode window;
   final UpdateChecker updates;
+  final UpdateInstaller installer;
 
   /// main.dart'dan beriladi; testlarda bo'lmaydi.
   DesktopIntegration? desktop;
@@ -189,6 +200,7 @@ class AppServices {
     unreadNotifications.dispose();
     unreadMessages.dispose();
     updates.dispose();
+    installer.dispose();
     runningTimers.dispose();
     auth.dispose();
     settings.dispose();

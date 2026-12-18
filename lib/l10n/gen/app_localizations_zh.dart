@@ -490,10 +490,20 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get updateNow => '更新';
+  String updateInstall(String version) {
+    return '安装 $version';
+  }
 
   @override
-  String get updateLater => '稍后';
+  String updateDownloading(String percent) {
+    return '正在下载 $percent%';
+  }
+
+  @override
+  String get updateInstalling => '正在安装…';
+
+  @override
+  String get updateFailed => '无法安装更新。请重试，或从 portfly.me/download 下载。';
 
   @override
   String get chatSearchHint => '搜索 Port 和成员';

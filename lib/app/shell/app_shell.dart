@@ -16,7 +16,6 @@ import '../../l10n/l10n.dart';
 import '../app_services.dart';
 import 'app_scaffold.dart';
 import 'top_bar_tools.dart';
-import 'update_banner.dart';
 import 'window_caption.dart';
 
 const _unreadInterval = Duration(seconds: 60);
@@ -125,7 +124,6 @@ class _AppShellState extends State<AppShell> {
             maxScaleFactor: _navMaxTextScale,
             child: _TopNav(tabs: top, current: current, onTap: _open),
           ),
-          const UpdateBanner(),
           Expanded(child: ShellScope(child: widget.shell)),
         ],
       ),

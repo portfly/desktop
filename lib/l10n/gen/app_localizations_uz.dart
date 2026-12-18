@@ -490,10 +490,20 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get updateNow => 'Yangilash';
+  String updateInstall(String version) {
+    return '$version ni o\'rnatish';
+  }
 
   @override
-  String get updateLater => 'Keyinroq';
+  String updateDownloading(String percent) {
+    return 'Yuklanmoqda $percent%';
+  }
+
+  @override
+  String get updateInstalling => 'O\'rnatilmoqda…';
+
+  @override
+  String get updateFailed => 'Yangilanishni o\'rnatib bo\'lmadi. Qayta urinib ko\'ring yoki portfly.me/download sahifasidan yuklab oling.';
 
   @override
   String get chatSearchHint => 'Portlar va a\'zolarni qidirish';

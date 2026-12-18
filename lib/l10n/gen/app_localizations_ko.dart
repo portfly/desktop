@@ -490,10 +490,20 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get updateNow => '업데이트';
+  String updateInstall(String version) {
+    return '$version 설치';
+  }
 
   @override
-  String get updateLater => '나중에';
+  String updateDownloading(String percent) {
+    return '다운로드 중 $percent%';
+  }
+
+  @override
+  String get updateInstalling => '설치 중…';
+
+  @override
+  String get updateFailed => '업데이트를 설치하지 못했습니다. 다시 시도하거나 portfly.me/download에서 다운로드하세요.';
 
   @override
   String get chatSearchHint => '포트와 멤버 검색';

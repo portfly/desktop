@@ -4,12 +4,15 @@ import 'package:go_router/go_router.dart';
 import '../../core/icons/app_icon.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/toolbar_density.dart';
+import '../../core/platform/update_checker.dart';
+import '../../core/platform/update_installer.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/widgets/app_icon_button.dart';
 import '../../core/widgets/confirm_dialog.dart';
 import '../../core/widgets/display.dart';
 import '../../core/widgets/pressable.dart';
+import '../../core/widgets/toast.dart';
 import '../../l10n/l10n.dart';
 import '../app_services.dart';
 import '../app_settings.dart';
@@ -30,6 +33,7 @@ class TopBarTools extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (!compact) UpdateButton(size: size, gap: gap + 4),
         if (!compact && services.window.supported) ...[
           AppIconButton(
             icon: AppIcons.fullscreen,
@@ -43,6 +47,87 @@ class TopBarTools extends StatelessWidget {
         if (!compact) ...[ThemeToggleButton(size: size), SizedBox(width: gap + 4)],
         const _ProfileButton(),
       ],
+    );
+  }
+}
+
+const _updateLabelWidth = 1100.0;
+
+/// Yangi versiya chiqqanda yuqori panelda turadi: keng oynada yozuvi bilan, torida faqat ikonka. Bosilganda yangilanish ilova ichida yuklanib o'rnatiladi.
+class UpdateButton extends StatelessWidget {
+  const UpdateButton({super.key, this.size = 36, this.gap = 8});
+
+  final double size;
+  final double gap;
+
+  Future<void> _install(BuildContext context, AppRelease release) async {
+    final services = AppServicesScope.of(context);
+    final failed = context.l10n.updateFailed;
+    final done = await services.installer.install(release, quit: services.window.quit);
+    if (!done && context.mounted) showToast(context, failed, tone: ToastTone.error);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final services = AppServicesScope.of(context);
+    final installer = services.installer;
+    return ListenableBuilder(
+      listenable: Listenable.merge([services.updates, installer]),
+      builder: (context, _) {
+        final release = services.updates.value;
+        if (release == null) return const SizedBox.shrink();
+        final c = context.colors;
+        final l10n = context.l10n;
+        final stage = installer.stage;
+        final busy = stage != UpdateStage.idle;
+        final label = switch (stage) {
+          UpdateStage.downloading => l10n.updateDownloading('${((installer.progress ?? 0) * 100).round()}'),
+          UpdateStage.installing => l10n.updateInstalling,
+          UpdateStage.idle => l10n.updateInstall(release.version),
+        };
+        final wide = MediaQuery.sizeOf(context).width >= _updateLabelWidth;
+        final height = ToolbarDensity.of(context)?.height ?? context.tap(size);
+        final icon = busy
+            ? SizedBox.square(
+                dimension: 16,
+                child: CircularProgressIndicator(strokeWidth: 2, value: stage == UpdateStage.downloading ? installer.progress : null, color: c.link),
+              )
+            : AppIcon(AppIcons.download, size: 18, strokeWidth: 2, color: c.link);
+        return Padding(
+          padding: EdgeInsetsDirectional.only(end: gap),
+          child: Pressable(
+            onTap: busy ? null : () => _install(context, release),
+            tooltip: wide ? l10n.updateAvailable(release.version) : label,
+            semanticLabel: label,
+            builder: (context, s) => AnimatedContainer(
+              duration: AppDurations.fast,
+              height: height,
+              width: wide ? null : height,
+              padding: wide ? const EdgeInsets.symmetric(horizontal: 12) : null,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: c.accentTint,
+                borderRadius: AppRadius.all(AppRadius.md),
+                border: Border.all(color: s.active ? c.accentLine : Colors.transparent),
+              ),
+              child: wide
+                  ? Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        icon,
+                        const SizedBox(width: 8),
+                        Text(
+                          label,
+                          maxLines: 1,
+                          style: AppText.body.copyWith(fontWeight: FontWeight.w600, color: c.link),
+                        ),
+                      ],
+                    )
+                  : icon,
+            ),
+          ),
+        );
+      },
     );
   }
 }

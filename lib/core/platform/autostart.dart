@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as path;
 
+import '../storage/key_value_store.dart';
+
 /// Kompyuter yonganda ochilish: oyna ko'rsatilmaydi, faqat soat yonidagi belgi chiqadi.
 const kHiddenArgument = '--hidden';
 
@@ -11,6 +13,7 @@ const _desktopFile = 'me.portfly.app.desktop';
 const _registryKey = r'HKCU\Software\Microsoft\Windows\CurrentVersion\Run';
 const _registryName = 'Portfly';
 const _channel = MethodChannel('portfly/autostart');
+const _setUpKey = 'portfly.autostart.setUp';
 
 /// Ilovani kompyuter bilan birga ishga tushirish. Holat tizimning o'zidan o'qiladi.
 class Autostart {
@@ -51,6 +54,16 @@ class Autostart {
     } catch (e) {
       debugPrint('Autostart: $e');
     }
+  }
+
+  /// Birinchi ochilishda kompyuter bilan birga ishga tushish yoqiladi; keyin foydalanuvchi tanlovi o'zgartirilmaydi.
+  Future<void> setUp(KeyValueStore storage) async {
+    if (!kReleaseMode) return;
+    if (storage.readString(_setUpKey) != null) return refresh();
+    final enabled = await isEnabled();
+    if (enabled == null) return;
+    if (!enabled) await setEnabled(true);
+    await storage.writeString(_setUpKey, '1');
   }
 
   /// Yoqilgan yozuvni joriy dastur yo'li bilan qayta yozadi: dastur nomi yoki joyi o'zgarsa ham kompyuter yonganda ochilaveradi.

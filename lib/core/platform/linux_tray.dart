@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:dbus/dbus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
 import 'system_tray.dart';
 
@@ -12,8 +13,10 @@ const _watcher = 'org.kde.StatusNotifierWatcher';
 const _itemInterface = 'org.kde.StatusNotifierItem';
 const _menuInterface = 'com.canonical.dbusmenu';
 const _propertiesInterface = 'org.freedesktop.DBus.Properties';
-const _icon = 'assets/tray/tray.png';
-const _unreadIcon = 'assets/tray/tray_unread.png';
+const _appId = 'me.portfly.app';
+const _symbolicIcon = '$_appId-symbolic';
+const _symbolicUnreadIcon = '$_appId-unread-symbolic';
+const _symbolicDir = 'icons/hicolor/symbolic/apps';
 const _iconSizes = [22, 32, 48, 64];
 const _openId = 1;
 const _separatorId = 2;
@@ -24,10 +27,20 @@ final _menuPath = DBusObjectPath('/MenuBar');
 final _pixmapSignature = DBusSignature('(iiay)');
 
 /// Linux'dagi belgi: StatusNotifierItem va dbusmenu, D-Bus orqali — qo'shimcha tizim kutubxonasi kerak emas.
-class LinuxTray implements SystemTray {
-  LinuxTray({DBusClient? client}) : _injected = client;
+/// Telegram kabi bir rangli: .deb o'rnatgan symbolic ikonni panel o'z rangiga bo'yaydi, bo'lmasa oq yoki qora rasm beriladi.
+class LinuxTray with WidgetsBindingObserver implements SystemTray {
+  LinuxTray({DBusClient? client, bool? symbolic, Brightness Function()? brightness, Map<String, String>? environment})
+    : _injected = client,
+      _symbolicOverride = symbolic,
+      _brightness = brightness ?? (() => WidgetsBinding.instance.platformDispatcher.platformBrightness),
+      _environment = environment ?? Platform.environment;
 
   final DBusClient? _injected;
+  final bool? _symbolicOverride;
+  final Brightness Function() _brightness;
+  final Map<String, String> _environment;
+  late final bool _symbolic = _symbolicOverride ?? _hasSymbolicIcon();
+  bool _unread = false;
   final _available = ValueNotifier<bool>(false);
   final _pixmaps = <String, DBusArray>{};
   DBusClient? _client;
@@ -45,8 +58,9 @@ class LinuxTray implements SystemTray {
       final client = _client = _injected ?? DBusClient.session();
       final item = _item = _TrayItem(onOpen);
       final menu = _menu = _TrayMenu(onOpen: () => onOpen(item.takeToken()), onQuit: onQuit);
-      await item.setIcon(await _pixmap(_icon));
+      await _showIcon(item);
       await client.registerObject(item);
+      WidgetsBinding.instance.addObserver(this);
       await client.registerObject(menu);
       final name = _busName = '$_itemInterface-$pid-1';
       await client.requestName(name);
@@ -96,11 +110,37 @@ class LinuxTray implements SystemTray {
   @override
   Future<void> update({required bool unread, required TrayLabels labels}) async {
     try {
-      await _item?.setIcon(await _pixmap(unread ? _unreadIcon : _icon));
+      _unread = unread;
+      final item = _item;
+      if (item != null) await _showIcon(item);
       await _menu?.setLabels(labels);
     } catch (e) {
       debugPrint('LinuxTray: $e');
     }
+  }
+
+  @override
+  void didChangePlatformBrightness() {
+    final item = _item;
+    if (item != null) unawaited(_showIcon(item).catchError((Object e) => debugPrint('LinuxTray: $e')));
+  }
+
+  bool get _onDark => _brightness() == Brightness.dark || (_environment['XDG_CURRENT_DESKTOP'] ?? '').toUpperCase().contains('GNOME');
+
+  Future<void> _showIcon(_TrayItem item) async {
+    final name = _symbolic ? (_unread ? _symbolicUnreadIcon : _symbolicIcon) : '';
+    final asset = 'assets/tray/tray_on_${_onDark ? 'dark' : 'light'}${_unread ? '_unread' : ''}.png';
+    await item.setIcon(name, await _pixmap(asset));
+  }
+
+  bool _hasSymbolicIcon() {
+    final home = _environment['HOME'];
+    final dirs = [
+      _environment['XDG_DATA_HOME'] ?? (home == null ? null : '$home/.local/share'),
+      '/usr/local/share',
+      '/usr/share',
+    ];
+    return dirs.nonNulls.any((dir) => File('$dir/$_symbolicDir/$_symbolicIcon.svg').existsSync());
   }
 
   Future<DBusArray> _pixmap(String asset) async {
@@ -129,6 +169,7 @@ class LinuxTray implements SystemTray {
 
   @override
   Future<void> dispose() async {
+    WidgetsBinding.instance.removeObserver(this);
     _available.value = false;
     await _owners?.cancel();
     await _client?.close();
@@ -166,6 +207,7 @@ class _TrayItem extends _ReadOnlyObject {
 
   final void Function(String? token) _onOpen;
   DBusArray _icon = DBusArray(_pixmapSignature);
+  String _iconName = '';
   String? _token;
 
   String? takeToken() {
@@ -174,8 +216,9 @@ class _TrayItem extends _ReadOnlyObject {
     return token;
   }
 
-  Future<void> setIcon(DBusArray icon) async {
-    if (identical(icon, _icon)) return;
+  Future<void> setIcon(String name, DBusArray icon) async {
+    if (name == _iconName && identical(icon, _icon)) return;
+    _iconName = name;
     _icon = icon;
     await emitSignal(_itemInterface, 'NewIcon');
   }
@@ -190,7 +233,7 @@ class _TrayItem extends _ReadOnlyObject {
     'Title': const DBusString('Portfly'),
     'Status': const DBusString('Active'),
     'WindowId': const DBusInt32(0),
-    'IconName': const DBusString(''),
+    'IconName': DBusString(_iconName),
     'IconThemePath': const DBusString(''),
     'IconPixmap': _icon,
     'OverlayIconName': const DBusString(''),
