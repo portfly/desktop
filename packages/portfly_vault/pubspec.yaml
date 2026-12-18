@@ -1,0 +1,16 @@
+name: portfly_vault
+description: Portfly session storage in the OS secret store and device signatures, shared by the app and the terminal command.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  crypto: ^3.0.7
+  dbus: ^0.8.1
+  ed25519_edwards: ^0.3.2
+  ffi: ^2.2.0
+  path: ^1.9.1
+dev_dependencies:
+  test: ^1.34.0

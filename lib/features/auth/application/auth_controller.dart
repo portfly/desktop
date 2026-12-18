@@ -1,21 +1,20 @@
 import 'package:flutter/foundation.dart';
+import 'package:portfly_vault/portfly_vault.dart';
 
 import '../../../core/network/api_client.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/json.dart';
-import '../../../core/storage/key_value_store.dart';
+import '../../../core/storage/session_store.dart';
 import '../data/auth_api.dart';
 import '../data/auth_models.dart';
 
 enum AuthStatus { restoring, signedOut, signedIn }
 
 class AuthController extends ChangeNotifier implements TokenStore {
-  AuthController(this.api, this._storage);
-
-  static const _key = 'portfly.session';
+  AuthController(this.api, this._session);
 
   final AuthApi api;
-  final KeyValueStore _storage;
+  final SessionStore _session;
 
   Future<void> Function()? onSignedIn;
 
@@ -23,6 +22,8 @@ class AuthController extends ChangeNotifier implements TokenStore {
   String? _access;
   String? _refresh;
   Account? _account;
+  DeviceKey? _device;
+  bool _bound = false;
 
   AuthStatus get status => _status;
   Account? get account => _account;
@@ -34,20 +35,44 @@ class AuthController extends ChangeNotifier implements TokenStore {
   @override
   String? get refreshToken => _refresh;
 
+  @override
+  String? proof(String token, DateTime now) => _device?.proof(token, now);
+
   void restore() {
-    final saved = _storage.readJson(_key);
-    final access = saved?['access'] as String?;
-    final account = saved?['account'] as Map?;
-    if (access != null && account != null) {
+    final saved = _session.current;
+    final access = saved?.access;
+    if (saved != null && access != null && saved.account.isNotEmpty) {
       _access = access;
-      _refresh = saved?['refresh'] as String?;
-      _account = Account(account.cast<String, Object?>());
+      _refresh = saved.refresh;
+      _account = Account(saved.account);
+      _device = saved.device;
+      _bound = saved.bound;
       _status = AuthStatus.signedIn;
-      reload();
+      _restored();
     } else {
       _status = AuthStatus.signedOut;
     }
     notifyListeners();
+  }
+
+  Future<void> _restored() async {
+    await _bind();
+    if (isSignedIn) await reload();
+  }
+
+  /// Sessiyani shu qurilma kalitiga bog'laydi (bir marta). Tarmoq xatosida keyingi ochilishda qayta urinadi.
+  /// Sessiya boshqa kalitga bog'langan bo'lsa (token boshqa joyda ishlatilgan) — chiqib ketiladi.
+  Future<void> _bind() async {
+    if (_bound || _access == null) return;
+    final device = _device ??= DeviceKey.generate();
+    await _persist();
+    try {
+      await api.bindDevice(device.publicKey);
+      _bound = true;
+      await _persist();
+    } on ApiException catch (e) {
+      if (e.code == 'device_bound' || e.status == 401) await _clear();
+    }
   }
 
   Future<void> reload() async {
@@ -85,6 +110,9 @@ class AuthController extends ChangeNotifier implements TokenStore {
   Future<void> _signIn(Json json) async {
     _access = json.string('access');
     _refresh = json.stringOrNull('refresh');
+    _device = DeviceKey.generate();
+    _bound = false;
+    await _bind();
     _account = await api.me();
     _status = AuthStatus.signedIn;
     await _persist();
@@ -132,10 +160,16 @@ class AuthController extends ChangeNotifier implements TokenStore {
     _access = null;
     _refresh = null;
     _account = null;
+    _device = null;
+    _bound = false;
     _status = AuthStatus.signedOut;
-    await _storage.writeJson(_key, null);
+    await _session.save(null);
     notifyListeners();
   }
 
-  Future<void> _persist() => _storage.writeJson(_key, {'access': _access, 'refresh': _refresh, 'account': _account?.json});
+  Future<void> _persist() async {
+    await _session.save(
+      SessionRecord(access: _access, refresh: _refresh, account: _account?.json ?? const {}, device: _device, bound: _bound),
+    );
+  }
 }

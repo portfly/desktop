@@ -134,7 +134,8 @@ Future<ApiException> failure(Future<Object?> call) async {
   fail('Expected an API error');
 }
 
-Future<http.Response> fetch(String url, {String? token}) => http.get(Uri.parse(url), headers: {'Authorization': ?(token == null ? null : 'Bearer $token')});
+Future<http.Response> fetch(String url, {String? token, Map<String, String> headers = const {}}) =>
+    http.get(Uri.parse(url), headers: {'Authorization': ?(token == null ? null : 'Bearer $token'), ...headers});
 
 /// Media manzili sayt domenida (`SITE_URL/media/...`), sayt uni API'dan proksilaydi: fayl API xostida ham borligi tekshiriladi.
 Future<void> expectMediaFile(String? url) async {
@@ -871,8 +872,11 @@ void main() {
       expect(picture.imageWidth, 1);
       expect(picture.imageHeight, 1);
 
-      final image = await fetch(absoluteUrl(picture.imageUrl!), token: a.token);
+      final image = await fetch(absoluteUrl(picture.imageUrl!), headers: a.services.api.authorization());
       expect(image.statusCode, 200);
+      final stolen = await fetch(absoluteUrl(picture.imageUrl!), token: a.token);
+      expect(stolen.statusCode, 401, reason: 'a bound token without the device signature must not work');
+      expect(jsonDecode(stolen.body)['code'], 'device_proof_required');
       expect(image.headers['content-type'], 'image/webp');
       expect(image.bodyBytes, isNotEmpty);
       expect((await fetch(absoluteUrl(picture.imageUrl!))).statusCode, 401);

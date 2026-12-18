@@ -5,6 +5,7 @@ import 'package:portfly_cli/src/api.dart';
 import 'package:portfly_cli/src/args.dart';
 import 'package:portfly_cli/src/context.dart';
 import 'package:portfly_cli/src/term.dart';
+import 'package:portfly_vault/portfly_vault.dart';
 import 'package:test/test.dart';
 
 typedef Handler = Object? Function(HttpRequest request, String body);
@@ -47,6 +48,36 @@ void main() {
     final client = api();
     expect(await client.one('/auth/me/'), {'ok': true});
     expect(calls, ['GET /auth/me/ Bearer old', 'POST /auth/refresh/', 'GET /auth/me/ Bearer new']);
+    client.close();
+  });
+
+  test('signs every request and the refresh with the device key', () async {
+    final device = DeviceKey.generate();
+    final proofs = <String, String?>{};
+    handler = (request, body) {
+      proofs['${request.method} ${request.headers.value('authorization') ?? 'refresh'}'] = request.headers.value(proofHeader);
+      if (request.uri.path == '/auth/refresh/') return {'access': 'new'};
+      return request.headers.value('authorization') == 'Bearer new' ? {'ok': true} : (401, {'detail': 'expired'});
+    };
+    final client = Api(Session('old', 'refresh-token', {'id': 7}, device), baseUrl: 'http://${server.address.host}:${server.port}');
+    expect(await client.one('/auth/me/'), {'ok': true});
+    for (final (key, token) in [('GET Bearer old', 'old'), ('POST refresh', 'refresh-token'), ('GET Bearer new', 'new')]) {
+      final proof = proofs[key]!;
+      final at = DateTime.fromMillisecondsSinceEpoch(int.parse(proof.split('.').first) * 1000);
+      expect(proof, device.proof(token, at), reason: key);
+    }
+    client.close();
+  });
+
+  test('without a device key no proof is sent', () async {
+    String? proof = 'unset';
+    handler = (request, body) {
+      proof = request.headers.value(proofHeader);
+      return {'ok': true};
+    };
+    final client = api();
+    await client.one('/auth/me/');
+    expect(proof, isNull);
     client.close();
   });
 
@@ -150,19 +181,37 @@ void main() {
     setUp(() => home = Directory.systemTemp.createTempSync('portfly_cli'));
     tearDown(() => home.deleteSync(recursive: true));
 
-    test('reads the app session', () async {
+    test('reads the app session from the vault', () async {
+      final key = DeviceKey.generate();
+      final vault = MemoryVault(SessionRecord(access: 'a', refresh: 'r', account: {'id': 42}, device: key, bound: true).encode());
+      final loaded = await Session.load(const {}, vault);
+      expect(loaded.userId, 42);
+      expect(loaded.refresh, 'r');
+      expect(loaded.device!.publicKey, key.publicKey);
+    });
+
+    test('without a session asks to sign in', () async {
+      await expectLater(Session.load(const {}, MemoryVault()), throwsA(isA<CliError>().having((e) => e.code, 'code', 77)));
+    });
+
+    test('ignores the old plain session file', () async {
       if (Platform.isMacOS || Platform.isWindows) return;
       final folder = Directory('${home.path}/me.portfly.app')..createSync();
       final session = jsonEncode({'access': 'a', 'refresh': 'r', 'account': {'id': 42}});
       File('${folder.path}/shared_preferences.json').writeAsStringSync(jsonEncode({'flutter.portfly.session': session}));
-      final loaded = await Session.load({'XDG_DATA_HOME': home.path});
-      expect(loaded.userId, 42);
-      expect(loaded.refresh, 'r');
+      await expectLater(Session.load(const {}, MemoryVault()), throwsA(isA<CliError>().having((e) => e.code, 'code', 77)));
     });
 
-    test('without a session asks to sign in', () async {
-      if (Platform.isMacOS || Platform.isWindows) return;
-      await expectLater(Session.load({'XDG_DATA_HOME': home.path}), throwsA(isA<CliError>().having((e) => e.code, 'code', 77)));
+    test('a vault error asks to open the app', () async {
+      await expectLater(Session.load(const {}, _BrokenVault()), throwsA(isA<CliError>().having((e) => e.code, 'code', 77)));
     });
   });
+}
+
+class _BrokenVault implements Vault {
+  @override
+  Future<String?> read() async => throw const VaultException('denied');
+
+  @override
+  Future<void> write(String? value) async {}
 }

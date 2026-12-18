@@ -9,5 +9,7 @@ environment:
 dependencies:
   http: ^1.6.0
   path: ^1.9.1
+  portfly_vault:
+    path: ../packages/portfly_vault
 dev_dependencies:
   test: ^1.34.0

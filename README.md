@@ -51,12 +51,17 @@ lib/
 - **Kompyuter yonganda ochilish** (`autostart.dart`). Windows va Linux'da `--hidden` bilan: oyna ko'rinmaydi.
 - **Terminal buyrug'i** (`cli/`). Alohida konsol dasturi (`dart compile exe`), ilova bilan birga o'rnatiladi:
   `portfly help`, `portfly tasks`, `portfly start UXC`, `portfly send <port> "..."`, `portfly upgrade`, `--json`. Buyruqsiz yoki
-  `--hidden` bilan ilovani ochadi. Ilova saqlagan sessiyani o'qiydi, tokenni faqat xotirada yangilaydi.
+  `--hidden` bilan ilovani ochadi. Ilova saqlagan sessiyani OS omboridan o'qiydi, tokenni faqat xotirada yangilaydi.
 - **Bitta nusxa.** Ilova qayta ochilsa, ishlab turgan oyna oldinga chiqadi (debug buildda o'chiq).
 
 ## Qoidalar
 
 - **Auth.** `X-Portfly-Client: app` — tokenlar javob tanasida, keyin `Authorization: Bearer`. Cookie ishlatilmaydi.
+- **Sessiya ombori** (`packages/portfly_vault`, ilova va CLI uchun bitta). Windows — DPAPI bilan shifrlangan
+  `%APPDATA%\Portfly\session.dat`, macOS — Keychain (CLI birinchi o'qishda ruxsat so'raydi), Linux — Secret Service
+  (GNOME Keyring, KWallet), u bo'lmasa `0600` fayl. Kirgandan keyin sessiya qurilma kalitiga bog'lanadi (`POST /auth/device/`),
+  har bir so'rov `X-Portfly-Proof` bilan imzolanadi: tokenni kalitsiz ishlatib bo'lmaydi. 1.0.16 gacha sessiya shifrlanmagan
+  sozlamalarda edi — birinchi ochilishda omborga ko'chiriladi.
 - **Til.** 10 til. Birinchi ochilishda qurilma tili (qo'llansa), aks holda inglizcha; kirgach `User.language`.
   Har bir so'rovda `Accept-Language`. Server xabarlari foydalanuvchi tilida keladi va qayta tarjima qilinmaydi: kodda matn
   solishtirilmaydi, faqat `code` maydoni (`ApiException.code`).

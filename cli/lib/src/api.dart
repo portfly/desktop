@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:path/path.dart' as path;
+import 'package:portfly_vault/portfly_vault.dart';
 
 import 'args.dart';
 
@@ -11,63 +11,32 @@ const version = String.fromEnvironment('APP_VERSION', defaultValue: 'dev');
 const apiUrl = String.fromEnvironment('API_URL', defaultValue: 'https://api.portfly.me');
 const siteUrl = String.fromEnvironment('APP_URL', defaultValue: 'https://portfly.me');
 
-const _sessionKey = 'flutter.portfly.session';
 const _timeout = Duration(seconds: 30);
 
 typedef Json = Map<String, Object?>;
 
 class Session {
-  Session(this.access, this.refresh, this.account);
+  Session(this.access, this.refresh, this.account, [this.device]);
 
   String? access;
   final String? refresh;
   final Json account;
+  final DeviceKey? device;
 
   int get userId => (account['id'] as num).toInt();
 
-  static Future<Session> load([Map<String, String>? environment]) async {
-    final raw = await _sessionText(environment ?? Platform.environment);
-    Object? json;
+  /// Ilova sessiyasi OS omboridan (portfly_vault): ilova bilan bitta token va bitta qurilma kaliti.
+  static Future<Session> load([Map<String, String>? environment, Vault? vault]) async {
+    SessionRecord? record;
     try {
-      json = raw == null || raw.isEmpty ? null : jsonDecode(raw);
-    } on FormatException {
-      json = null;
+      record = SessionRecord.decode(await (vault ?? openVault(environment ?? Platform.environment)).read());
+    } on Object {
+      throw const CliError("Couldn't read your Portfly sign-in from the system keychain. Open the Portfly app and try again.", 77);
     }
-    final account = json is Map ? json['account'] : null;
-    if (json is! Map || account is! Map || account['id'] is! num || json['refresh'] is! String) {
+    if (record == null || record.account['id'] is! num || record.refresh == null) {
       throw const CliError('You are not signed in. Open the Portfly app and sign in first.', 77);
     }
-    return Session(json['access'] as String?, json['refresh'] as String?, Json.from(account));
-  }
-
-  static Future<String?> _sessionText(Map<String, String> env) async {
-    if (Platform.isMacOS) {
-      final home = env['HOME'] ?? '';
-      for (final domain in [
-        '$home/Library/Containers/me.portfly.app/Data/Library/Preferences/me.portfly.app',
-        '$home/Library/Preferences/me.portfly.app',
-      ]) {
-        final result = await Process.run('defaults', ['read', domain, _sessionKey]);
-        if (result.exitCode == 0) return (result.stdout as String).trim();
-      }
-      return null;
-    }
-    final String file;
-    if (Platform.isWindows) {
-      file = path.join(env['APPDATA'] ?? '', 'Portfly', 'shared_preferences.json');
-    } else {
-      final data = env['XDG_DATA_HOME'];
-      final base = data == null || data.isEmpty ? path.join(env['HOME'] ?? '', '.local', 'share') : data;
-      file = path.join(base, 'me.portfly.app', 'shared_preferences.json');
-    }
-    try {
-      final prefs = jsonDecode(await File(file).readAsString());
-      return prefs is Map ? prefs[_sessionKey] as String? : null;
-    } on FileSystemException {
-      return null;
-    } on FormatException {
-      return null;
-    }
+    return Session(record.access, record.refresh, Json.from(record.account), record.device);
   }
 }
 
@@ -77,6 +46,7 @@ class Api {
   final Session session;
   final String baseUrl;
   final _client = http.Client();
+  final _clock = ServerClock();
 
   int get me => session.userId;
 
@@ -113,8 +83,13 @@ class Api {
     'X-Portfly-Client': 'app',
     'User-Agent': 'Portfly-CLI/$version (${Platform.operatingSystem})',
     if (body) 'Content-Type': 'application/json',
-    if (auth && session.access != null) 'Authorization': 'Bearer ${session.access}',
+    if (auth && session.access != null) ...{'Authorization': 'Bearer ${session.access}', ..._proof(session.access!)},
   };
+
+  Map<String, String> _proof(String token) {
+    final device = session.device;
+    return device == null ? const {} : {proofHeader: device.proof(token, _clock.now())};
+  }
 
   Future<Object?> _send(String method, String endpoint, {Map<String, String> query = const {}, Object? body}) async {
     final uri = Uri.parse('$baseUrl$endpoint').replace(queryParameters: query.isEmpty ? null : query);
@@ -138,7 +113,9 @@ class Api {
     final request = http.Request(method, uri)..headers.addAll(_headers(body: body != null));
     if (body != null) request.body = jsonEncode(body);
     try {
-      return await http.Response.fromStream(await _client.send(request).timeout(_timeout));
+      final response = await http.Response.fromStream(await _client.send(request).timeout(_timeout));
+      _clock.observe(response.headers['date']);
+      return response;
     } on TimeoutException {
       throw const CliError('Portfly took too long to answer. Try again.');
     } on SocketException {
@@ -152,10 +129,11 @@ class Api {
     final refresh = session.refresh;
     if (refresh == null) return false;
     final request = http.Request('POST', Uri.parse('$baseUrl/auth/refresh/'))
-      ..headers.addAll(_headers(auth: false, body: true))
+      ..headers.addAll({..._headers(auth: false, body: true), ..._proof(refresh)})
       ..body = jsonEncode({'refresh': refresh});
     try {
       final response = await http.Response.fromStream(await _client.send(request).timeout(_timeout));
+      _clock.observe(response.headers['date']);
       if (response.statusCode != 200) return false;
       final json = jsonDecode(utf8.decode(response.bodyBytes));
       session.access = json is Map ? json['access'] as String? : null;

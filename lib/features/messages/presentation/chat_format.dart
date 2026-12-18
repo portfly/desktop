@@ -44,7 +44,4 @@ bool sameDay(DateTime a, DateTime b) {
 
 String absoluteUrl(String path) => path.startsWith('http') ? path : '${AppConfig.apiUrl}$path';
 
-Map<String, String> authHeaders(BuildContext context) {
-  final token = AppServicesScope.of(context).auth.accessToken;
-  return token == null ? const {} : {'Authorization': 'Bearer $token'};
-}
+Map<String, String> authHeaders(BuildContext context) => AppServicesScope.of(context).api.authorization();

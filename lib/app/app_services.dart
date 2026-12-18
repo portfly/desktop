@@ -9,6 +9,7 @@ import '../core/platform/update_checker.dart';
 import '../core/platform/update_installer.dart';
 import '../core/platform/window_mode.dart';
 import '../core/storage/key_value_store.dart';
+import '../core/storage/session_store.dart';
 import '../features/auth/application/auth_controller.dart';
 import '../features/auth/data/auth_api.dart';
 import '../features/messages/data/messages_api.dart';
@@ -31,10 +32,17 @@ class AppServices {
     required this.installer,
   });
 
-  factory AppServices.create({required KeyValueStore storage, http.Client? httpClient, String? baseUrl, WindowMode? window, String? deviceLanguage}) {
+  factory AppServices.create({
+    required KeyValueStore storage,
+    SessionStore? session,
+    http.Client? httpClient,
+    String? baseUrl,
+    WindowMode? window,
+    String? deviceLanguage,
+  }) {
     final settings = AppSettings.restore(storage, deviceLanguage: deviceLanguage);
     final api = ApiClient(client: httpClient, baseUrl: baseUrl, language: () => settings.locale.languageCode);
-    final auth = AuthController(AuthApi(api), storage);
+    final auth = AuthController(AuthApi(api), session ?? SessionStore.memory(storage));
     api.tokens = auth;
     final services = AppServices._(
       api: api,

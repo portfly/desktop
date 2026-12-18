@@ -30,6 +30,8 @@ dependencies:
   tray_manager:
     path: packages/tray_manager
   shared_preferences_platform_interface: ^2.4.2
+  portfly_vault:
+    path: packages/portfly_vault
 dev_dependencies:
   flutter_test:
     sdk: flutter

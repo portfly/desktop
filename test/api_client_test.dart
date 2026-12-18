@@ -1,13 +1,20 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:portfly/core/network/api_client.dart';
 import 'package:portfly/core/network/api_exception.dart';
+import 'package:portfly_vault/portfly_vault.dart';
 
 class Tokens implements TokenStore {
-  Tokens({this.accessToken, this.refreshToken});
+  Tokens({this.accessToken, this.refreshToken, this.device});
+
+  final DeviceKey? device;
+
+  @override
+  String? proof(String token, DateTime now) => device?.proof(token, now);
 
   @override
   String? accessToken;
@@ -49,6 +56,60 @@ void main() {
     expect(seen.headers['Accept-Language'], 'ru');
     expect(seen.headers['Authorization'], 'Bearer a');
     expect(seen.headers.keys.map((k) => k.toLowerCase()), isNot(contains('x-timezone')));
+  });
+
+  test('signs requests and the refresh with the device key', () async {
+    final device = DeviceKey.generate();
+    final tokens = Tokens(accessToken: 'old', refreshToken: 'r', device: device);
+    final seen = <http.Request>[];
+    final api = ApiClient(
+      baseUrl: 'http://x',
+      tokens: tokens,
+      client: MockClient((r) async {
+        seen.add(r);
+        if (r.url.path == '/auth/refresh/') return reply(200, {'access': 'new'});
+        return r.headers['Authorization'] == 'Bearer new' ? reply(200, {}) : reply(401, {'code': 'token_not_valid'});
+      }),
+    );
+    await api.get<Object?>('/auth/me/');
+    expect(seen.map((r) => r.url.path), ['/auth/me/', '/auth/refresh/', '/auth/me/']);
+    for (final (request, token) in [(seen[0], 'old'), (seen[1], 'r'), (seen[2], 'new')]) {
+      final proof = request.headers[proofHeader]!;
+      expect(proof, device.proof(token, DateTime.fromMillisecondsSinceEpoch(int.parse(proof.split('.').first) * 1000)));
+    }
+    expect(api.authorization()[proofHeader], isNotNull);
+  });
+
+  test('proofs use the server clock', () async {
+    final device = DeviceKey.generate();
+    final server = DateTime.now().add(const Duration(hours: 3));
+    final seen = <http.Request>[];
+    final api = ApiClient(
+      baseUrl: 'http://x',
+      tokens: Tokens(accessToken: 'a', device: device),
+      client: MockClient((r) async {
+        seen.add(r);
+        return http.Response('{}', 200, headers: {'date': HttpDate.format(server)});
+      }),
+    );
+    await api.get<Object?>('/a/');
+    await api.get<Object?>('/b/');
+    final stamp = int.parse(seen[1].headers[proofHeader]!.split('.').first);
+    expect((stamp - server.millisecondsSinceEpoch ~/ 1000).abs(), lessThan(5));
+  });
+
+  test('no proof without a device key', () async {
+    late http.Request seen;
+    final api = ApiClient(
+      baseUrl: 'http://x',
+      tokens: Tokens(accessToken: 'a'),
+      client: MockClient((r) async {
+        seen = r;
+        return reply(200, {});
+      }),
+    );
+    await api.get<Object?>('/auth/me/');
+    expect(seen.headers.containsKey(proofHeader), isFalse);
   });
 
   test('bytes keeps the query and refreshes an expired token', () async {

@@ -36,5 +36,7 @@ class AuthApi {
 
   Future<void> setLanguage(String code) => _api.patch<Object?>('/auth/me/', {'language': code});
 
+  Future<void> bindDevice(String key) => _api.post<Object?>('/auth/device/', {'key': key});
+
   Future<void> logout() => _api.post<Object?>('/auth/logout/');
 }
