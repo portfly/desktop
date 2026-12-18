@@ -4,16 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/icons/app_icon.dart';
-import '../../core/layout/breakpoints.dart';
 import '../../core/layout/toolbar_density.dart';
 import '../../core/network/live_client.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
-import '../../core/widgets/board.dart';
 import '../../core/widgets/brand_logo.dart';
 import '../../core/widgets/pressable.dart';
-import '../../features/ports/presentation/create_port_screen.dart';
 import '../../features/tasks/data/tasks_api.dart';
 import '../../features/tasks/presentation/board_screen.dart';
 import '../../l10n/l10n.dart';
@@ -33,7 +29,7 @@ typedef _Tab = ({int branch, AppIcons icon, String label, bool dot});
 
 const _boardBranch = 4;
 
-/// Asosiy oyna: telefonda suzuvchi pastki menyu, planshet va desktop'da to'liq kenglikdagi yuqori menyu.
+/// Asosiy oyna: har doim yuqori menyu; oyna kichrayganda ham mobil ko'rinishga o'tmaydi.
 class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.shell});
 
@@ -119,67 +115,19 @@ class _AppShellState extends State<AppShell> {
       (branch: 2, icon: AppIcons.message, label: l10n.navMessages, dot: _services.unreadMessages.value > 0),
       (branch: 3, icon: AppIcons.bell, label: l10n.navNotifications, dot: _services.unreadNotifications.value > 0),
     ];
-    final size = context.screenSize;
-    final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
     final current = widget.shell.currentIndex;
-    final board = _canBoard && context.boardWide;
-    if (current == _boardBranch && !board) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _open(0) : null);
-    final top = [tabs.first, if (board) (branch: _boardBranch, icon: AppIcons.columns, label: l10n.taskViewBoard, dot: false), ...tabs.skip(1)];
+    if (current == _boardBranch && !_canBoard) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? _open(0) : null);
+    final top = [tabs.first, if (_canBoard) (branch: _boardBranch, icon: AppIcons.columns, label: l10n.taskViewBoard, dot: false), ...tabs.skip(1)];
     return Scaffold(
       body: Column(
         children: [
-          if (!size.isCompact)
-            MediaQuery.withClampedTextScaling(
-              maxScaleFactor: _navMaxTextScale,
-              child: _TopNav(tabs: top, current: current, onTap: _open),
-            ),
-          if (!size.isCompact) const UpdateBanner(),
-          Expanded(child: ShellScope(child: widget.shell)),
-          if (size.isCompact && !keyboard) const UpdateBanner(),
-        ],
-      ),
-      bottomNavigationBar: size.isCompact && !keyboard
-          ? MediaQuery.withClampedTextScaling(
-              maxScaleFactor: _navMaxTextScale,
-              child: _TabBar(tabs: tabs, current: current, onTap: _open),
-            )
-          : null,
-    );
-  }
-}
-
-class _CreateButton extends StatelessWidget {
-  const _CreateButton({required this.size, this.raised = false});
-
-  final double size;
-  final bool raised;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Pressable(
-      onTap: () => openCreatePort(context),
-      semanticLabel: context.l10n.commonNewPort,
-      tooltip: context.l10n.commonNewPort,
-      builder: (context, s) => SizedBox.square(
-        dimension: size < kTouchTarget ? kTouchTarget : size,
-        child: Center(
-          child: AnimatedScale(
-            duration: AppDurations.fast,
-            scale: s.active ? 0.94 : 1,
-            child: Container(
-              width: size,
-              height: size,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: c.accent,
-                borderRadius: AppRadius.all(size * 0.3),
-                boxShadow: raised ? [BoxShadow(color: c.accent.withValues(alpha: 0.28), blurRadius: 12, offset: const Offset(0, 4))] : null,
-              ),
-              child: AppIcon(AppIcons.plus, size: size * 0.5, strokeWidth: 2.2, color: AppColors.white),
-            ),
+          MediaQuery.withClampedTextScaling(
+            maxScaleFactor: _navMaxTextScale,
+            child: _TopNav(tabs: top, current: current, onTap: _open),
           ),
-        ),
+          const UpdateBanner(),
+          Expanded(child: ShellScope(child: widget.shell)),
+        ],
       ),
     );
   }
@@ -287,83 +235,6 @@ class _TopTab extends StatelessWidget {
         );
         return compact ? TapArea(child: box) : box;
       },
-    );
-  }
-}
-
-class _TabBar extends StatelessWidget {
-  const _TabBar({required this.tabs, required this.current, required this.onTap});
-
-  final List<_Tab> tabs;
-  final int current;
-  final ValueChanged<int> onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    Widget item(int i) => Expanded(
-      child: _TabItem(tab: tabs[i], active: tabs[i].branch == current, onTap: () => onTap(tabs[i].branch)),
-    );
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: c.surface,
-        boxShadow: [BoxShadow(color: c.shadow.withValues(alpha: 0.10), blurRadius: 16, offset: const Offset(0, -4))],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Container(
-          height: 64,
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          child: Row(
-            children: [
-              item(0),
-              item(1),
-              const Padding(padding: EdgeInsets.symmetric(horizontal: 10), child: _CreateButton(size: 46, raised: true)),
-              item(2),
-              item(3),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _TabItem extends StatelessWidget {
-  const _TabItem({required this.tab, required this.active, required this.onTap});
-
-  final _Tab tab;
-  final bool active;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    final color = active ? c.link : c.textMuted;
-    return Pressable(
-      onTap: onTap,
-      semanticLabel: tab.label,
-      builder: (context, _) => Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          AnimatedContainer(
-            duration: AppDurations.medium,
-            curve: Curves.easeOut,
-            width: 48,
-            height: 30,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: active ? c.accentTint : Colors.transparent, borderRadius: AppRadius.all(15)),
-            child: _TabIcon(tab: tab, color: color),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            tab.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppText.micro.copyWith(color: color),
-          ),
-        ],
-      ),
     );
   }
 }

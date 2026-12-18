@@ -59,24 +59,19 @@ void main() {
     await harness.dispose(tester);
   });
 
-  testWidgets('phone uses the bottom bar and switches tabs', (tester) async {
+  testWidgets('a small window keeps the top nav and never switches to a bottom bar', (tester) async {
     final harness = ShellHarness(api);
     await harness.pumpApp(tester, size: const Size(390, 844));
 
-    final bar = bottomBar(tester);
-    expect(bar, isNotNull);
-    Finder inBar(String text) => find.descendant(of: find.byWidget(bar!), matching: find.text(text));
+    expect(bottomBar(tester), isNull);
     for (final tab in tabs) {
-      expect(inBar(tab), findsOneWidget, reason: tab);
+      expect(find.byTooltip(tab), findsOneWidget, reason: tab);
     }
-    expect(find.descendant(of: find.byWidget(bar!), matching: find.bySemanticsLabel('New port')), findsOneWidget);
-    expect(find.byType(TasksScreen), findsOneWidget);
 
-    await tester.tap(inBar('Notifications'));
+    await tester.tap(find.byTooltip('Notifications'));
     await tester.pumpAndSettle();
     expect(find.byType(NotificationsScreen), findsOneWidget);
     expect(find.byType(TasksScreen), findsNothing);
-    expect(find.descendant(of: find.byType(AppTopBar), matching: find.text('Notifications')), findsOneWidget);
     await harness.dispose(tester);
   });
 

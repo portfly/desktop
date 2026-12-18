@@ -124,12 +124,12 @@ static void my_application_activate(GApplication* application) {
   fl_view_set_background_color(view, &background_color);
   gtk_widget_show(GTK_WIDGET(view));
   gtk_container_add(GTK_CONTAINER(window), GTK_WIDGET(view));
-  // Minimum window size, same as WindowOptions.minimumSize in
-  // lib/core/platform/window_mode.dart. GTK recomputes the geometry hints
+  // Minimum window size, same as kMinWindowWidth/kMinWindowHeight in
+  // lib/core/layout/breakpoints.dart. GTK recomputes the geometry hints
   // itself, so window_manager's setMinimumSize does not stick on Linux (and
   // the undecorated window is resized by Flutter's own edges); a size request
   // on the view does.
-  gtk_widget_set_size_request(GTK_WIDGET(view), 400, 560);
+  gtk_widget_set_size_request(GTK_WIDGET(view), 760, 560);
 
   // Show the window when Flutter renders.
   // Requires the view to be realized so we can start rendering.

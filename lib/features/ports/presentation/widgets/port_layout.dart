@@ -9,6 +9,7 @@ import '../../../../core/widgets/display.dart';
 import '../../../../core/layout/page_width.dart';
 
 const double _sideWidth = 360;
+const double _twoColumnWidth = 900;
 
 List<Widget> _gapped(List<Widget> children) => [
   for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 14), children[i]],
@@ -72,7 +73,7 @@ class PortGrid extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final width = box.maxWidth >= boardWideWidth ? (box.maxWidth - 14) / 2 : box.maxWidth;
+      final width = box.maxWidth >= _twoColumnWidth ? (box.maxWidth - 14) / 2 : box.maxWidth;
       return Wrap(
         spacing: 14,
         runSpacing: 14,

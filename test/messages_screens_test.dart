@@ -19,6 +19,7 @@ import 'package:portfly_app/features/messages/presentation/chat_image.dart';
 import 'package:portfly_app/features/messages/presentation/messages_screen.dart';
 import 'package:portfly_app/l10n/l10n.dart';
 
+import 'support/app_menu.dart';
 import 'support/fake_images.dart';
 import 'support/memory_store.dart';
 
@@ -296,8 +297,6 @@ void main() {
 
     TextEditingController composer(WidgetTester tester) => tester.widget<TextField>(find.byType(TextField).last).controller!;
 
-    Finder inModal(String text) => find.descendant(of: find.byType(AppModal), matching: find.text(text));
-
     final variant = TargetPlatformVariant.only(TargetPlatform.linux);
 
     testWidgets('Copy text writes the message to the clipboard', (tester) async {
@@ -307,7 +306,7 @@ void main() {
 
       await tester.longPress(find.text('Hello there', findRichText: true));
       await tester.pumpAndSettle();
-      await tester.tap(inModal('Copy text'));
+      await tester.tap(inMenu('Copy text'));
       await tester.pumpAndSettle();
 
       final set = platform.singleWhere((c) => c.method == 'Clipboard.setData');
@@ -330,9 +329,9 @@ void main() {
       await tester.longPress(find.text('Old news', findRichText: true));
       await tester.pumpAndSettle();
 
-      expect(inModal('Copy text'), findsOneWidget);
-      expect(inModal('Edit'), findsNothing);
-      expect(inModal('Delete'), findsNothing);
+      expect(inMenu('Copy text'), findsOneWidget);
+      expect(inMenu('Edit'), findsNothing);
+      expect(inMenu('Delete'), findsNothing);
       await unmount(tester);
     });
 
@@ -447,10 +446,10 @@ void main() {
       final bubble = tester.getCenter(find.text('Look at #ABC Fix login now', findRichText: true));
       await tester.tapAt(bubble, buttons: kSecondaryButton, kind: PointerDeviceKind.mouse);
       await tester.pumpAndSettle();
-      expect(inModal('Copy text'), findsOneWidget);
+      expect(inMenu('Copy text'), findsOneWidget);
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
-      expect(find.byType(AppModal), findsNothing);
+      expect(appMenu, findsNothing);
 
       final range = find.textRange.ofSubstring('#ABC Fix login').evaluate().single;
       final paragraph = range.renderObject;

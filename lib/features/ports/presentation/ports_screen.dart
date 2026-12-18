@@ -44,6 +44,7 @@ const _cellDue = 130.0;
 const _cellTasks = 110.0;
 const _cellStatusCompact = 96.0;
 const _allColumnsWidth = 1180.0;
+const _statusFilterWidth = 900.0;
 
 class PortsScreen extends StatefulWidget {
   const PortsScreen({super.key});
@@ -247,7 +248,7 @@ class _PortsScreenState extends State<PortsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final wide = context.boardWide;
+    final filters = context.boardWide && MediaQuery.sizeOf(context).width >= _statusFilterWidth;
     final compact = context.screenSize.isCompact;
     final search = AppTextField(
       controller: _search,
@@ -295,10 +296,10 @@ class _PortsScreenState extends State<PortsScreen> {
             padding: const EdgeInsetsDirectional.symmetric(horizontal: 16),
             child: Row(
               children: [
-                if (wide) SizedBox(width: _split ? 240 : 300, child: search) else Expanded(child: search),
+                if (filters) SizedBox(width: _split ? 240 : 300, child: search) else Expanded(child: search),
                 const SizedBox(width: 12),
                 roles,
-                if (wide) ...[const SizedBox(width: 12), Expanded(child: filter)],
+                if (filters) ...[const SizedBox(width: 12), Expanded(child: filter)],
                 const SizedBox(width: 12),
                 AppButton.primary(label: l10n.commonNewPort, icon: AppIcons.plus, onPressed: () => openCreatePort(context)),
               ],

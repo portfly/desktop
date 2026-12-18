@@ -22,6 +22,9 @@ enum ScreenSize {
 
 const double kSheetBreakpoint = 640;
 
+const double kMinWindowWidth = 760;
+const double kMinWindowHeight = 560;
+
 const double kTouchTarget = 44;
 
 extension ScreenSizeContext on BuildContext {

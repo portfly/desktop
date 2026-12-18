@@ -1,10 +1,12 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:window_manager/window_manager.dart';
 
+import '../layout/breakpoints.dart';
 import '../storage/key_value_store.dart';
 import 'window_controls.dart';
 
@@ -103,7 +105,12 @@ class _DesktopWindowMode with WindowListener, ChangeNotifier implements WindowMo
     _store = store;
     await windowManager.ensureInitialized();
     windowManager.addListener(this);
-    const options = WindowOptions(title: 'Portfly', minimumSize: Size(400, 560), titleBarStyle: TitleBarStyle.hidden, windowButtonVisibility: true);
+    const options = WindowOptions(
+      title: 'Portfly',
+      minimumSize: Size(kMinWindowWidth, kMinWindowHeight),
+      titleBarStyle: TitleBarStyle.hidden,
+      windowButtonVisibility: true,
+    );
     final saved = store.readJson(_boundsKey);
     _prepare = () => fullscreen ? windowManager.setFullScreen(true) : _restore(saved);
     await windowManager.waitUntilReadyToShow(options);
@@ -117,9 +124,9 @@ class _DesktopWindowMode with WindowListener, ChangeNotifier implements WindowMo
 
   /// Oxirgi oyna holati: kattalashtirilgan bo'lsa yana kattalashadi, aks holda saqlangan o'lcham va joy tiklanadi.
   Future<void> _restore(Map<String, Object?>? saved) async {
-    final width = (saved?['width'] as num?)?.toDouble();
-    final height = (saved?['height'] as num?)?.toDouble();
-    if (width != null && height != null) {
+    final width = math.max((saved?['width'] as num?)?.toDouble() ?? 0, kMinWindowWidth);
+    final height = math.max((saved?['height'] as num?)?.toDouble() ?? 0, kMinWindowHeight);
+    if (saved?['width'] != null && saved?['height'] != null) {
       final x = (saved?['x'] as num?)?.toDouble();
       final y = (saved?['y'] as num?)?.toDouble();
       if (x != null && y != null && x >= 0 && y >= 0) {

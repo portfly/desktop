@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../icons/app_icon.dart';
+import '../layout/breakpoints.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../theme/app_tokens.dart';
 import 'display.dart';
 import 'pressable.dart';
 
-const double boardWideWidth = 900;
+const double boardWideWidth = kMinWindowWidth;
 
 extension BoardContext on BuildContext {
   bool get boardWide => MediaQuery.sizeOf(this).width >= boardWideWidth;

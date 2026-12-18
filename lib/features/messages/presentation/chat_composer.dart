@@ -8,6 +8,7 @@ import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_icon_button.dart';
+import '../../../core/widgets/app_menu.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/display.dart';
 import '../../../core/widgets/pressable.dart';
@@ -40,7 +41,7 @@ class ChatComposer extends StatelessWidget {
   final List<MentionOption> suggestions;
   final ValueChanged<MentionOption> onPick;
   final VoidCallback onSend;
-  final VoidCallback onAttach;
+  final ValueChanged<Rect> onAttach;
   final VoidCallback onPaste;
   final ValueChanged<String> onChanged;
   final bool sending;
@@ -169,7 +170,11 @@ class ChatComposer extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                if (!editing) AppIconButton(icon: AppIcons.paperclip, label: l10n.chatAttach, onPressed: sending ? null : onAttach),
+                if (!editing)
+                  Builder(
+                    builder: (button) =>
+                        AppIconButton(icon: AppIcons.paperclip, label: l10n.chatAttach, onPressed: sending ? null : () => onAttach(anchorOf(button))),
+                  ),
                 Expanded(
                   child: CallbackShortcuts(
                     bindings: {

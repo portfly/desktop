@@ -5,7 +5,6 @@ import '../../../core/icons/app_icon.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_tokens.dart';
-import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/display.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../l10n/l10n.dart';
@@ -91,7 +90,9 @@ class EventLine extends StatelessWidget {
 }
 
 const _actionSize = 44.0;
-const _actionChrome = 10.0;
+const _actionChrome = 8.0;
+const _actionPill = 36.0;
+const _actionDot = 30.0;
 
 class MessageBubble extends StatefulWidget {
   const MessageBubble({super.key, required this.message, required this.meId, required this.first, required this.handlers, this.flash = false});
@@ -258,20 +259,73 @@ class _MessageBubbleState extends State<MessageBubble> {
     final delete = handlers.onDelete != null && message.canDelete(meId);
     final count = (reply ? 1 : 0) + (delete ? 1 : 0);
     if (count == 0) return const SizedBox.shrink();
-    if (!_hover) return SizedBox(width: count * _actionSize + _actionChrome);
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 4),
-      decoration: BoxDecoration(
-        color: c.surface,
-        borderRadius: AppRadius.all(AppRadius.sm),
-        border: Border.all(color: c.borderSoft),
+    final width = count * _actionSize + _actionChrome;
+    if (!_hover) return SizedBox(width: width);
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: AppDurations.fast,
+      builder: (context, t, child) => Opacity(opacity: t, child: child),
+      child: SizedBox(
+        width: width,
+        height: _actionSize,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Container(
+              width: count * _actionSize - 4,
+              height: _actionPill,
+              decoration: BoxDecoration(
+                color: c.surface,
+                borderRadius: AppRadius.all(_actionPill / 2),
+                border: Border.all(color: c.borderSoft),
+                boxShadow: [BoxShadow(color: c.shadow.withValues(alpha: 0.12), blurRadius: 10, offset: const Offset(0, 2))],
+              ),
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (reply) _ActionButton(icon: AppIcons.reply, label: l10n.chatReply, onTap: () => handlers.onReply!(message)),
+                if (delete) _ActionButton(icon: AppIcons.trash, label: l10n.delete, danger: true, onTap: () => handlers.onDelete!(message)),
+              ],
+            ),
+          ],
+        ),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (reply) AppIconButton(icon: AppIcons.reply, label: l10n.chatReply, size: _actionSize, iconSize: 17, onPressed: () => handlers.onReply!(message)),
-          if (delete) AppIconButton(icon: AppIcons.trash, label: l10n.delete, size: _actionSize, iconSize: 17, color: c.dangerText, onPressed: () => handlers.onDelete!(message)),
-        ],
+    );
+  }
+}
+
+class _ActionButton extends StatelessWidget {
+  const _ActionButton({required this.icon, required this.label, required this.onTap, this.danger = false});
+
+  final AppIcons icon;
+  final String label;
+  final VoidCallback onTap;
+  final bool danger;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Pressable(
+      onTap: onTap,
+      tooltip: label,
+      semanticLabel: label,
+      builder: (context, s) => SizedBox.square(
+        dimension: _actionSize,
+        child: Center(
+          child: AnimatedContainer(
+            duration: AppDurations.fast,
+            width: _actionDot,
+            height: _actionDot,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: s.active ? (danger ? c.dangerTint : c.surface2) : null,
+              shape: BoxShape.circle,
+              border: s.focused ? Border.all(color: c.accentLine, width: 2) : null,
+            ),
+            child: AppIcon(icon, size: 16, strokeWidth: 1.8, color: s.active ? (danger ? c.dangerText : c.link) : c.textMuted),
+          ),
+        ),
       ),
     );
   }

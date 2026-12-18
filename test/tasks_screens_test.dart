@@ -26,6 +26,7 @@ import 'package:portfly_app/features/tasks/presentation/task_row.dart';
 import 'package:portfly_app/features/tasks/presentation/tasks_screen.dart';
 import 'package:portfly_app/l10n/l10n.dart';
 
+import 'support/app_menu.dart';
 import 'support/fake_images.dart';
 import 'support/memory_store.dart';
 
@@ -199,7 +200,7 @@ void main() {
     await harness.pump(tester, const TasksScreen());
 
     Finder status(String label) => find.byWidgetPredicate((w) => w is StatusCell && w.label == label);
-    Finder option(String label) => find.descendant(of: find.byType(AppModal), matching: find.text(label));
+    Finder option(String label) => inMenu(label);
 
     await tester.tap(status('To do'));
     await tester.pumpAndSettle();
@@ -521,7 +522,7 @@ void main() {
     await harness.pump(tester, const PortTasksTab(portUid: 'abcdefghijk', readOnly: false));
 
     Finder status(String label) => find.widgetWithText(StatusCell, label);
-    Finder option(String label) => find.descendant(of: find.byType(AppModal), matching: find.text(label));
+    Finder option(String label) => inMenu(label);
     Finder group(String title) => find.byWidgetPredicate((w) => w is BoardGroup && w.title == title);
 
     expect(find.text('Old win'), findsNothing);
@@ -606,7 +607,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Move to…').first);
     await tester.pumpAndSettle();
-    await tester.tap(find.descendant(of: find.byType(AppModal), matching: find.text('In review')));
+    await tester.tap(inMenu('In review'));
     await tester.pumpAndSettle();
 
     final patch = harness.where('PATCH', '/ports/tasks/1/').single;
@@ -766,7 +767,7 @@ void main() {
 
       await tester.tap(find.byTooltip('Move to…'));
       await tester.pumpAndSettle();
-      await tester.tap(find.descendant(of: find.byType(AppModal), matching: find.text('In review')));
+      await tester.tap(inMenu('In review'));
       await tester.pumpAndSettle();
 
       expect(bodyOf(harness, 1), {'group': 'review'});

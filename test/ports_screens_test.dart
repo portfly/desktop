@@ -7,7 +7,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:portfly_app/core/icons/app_icon.dart';
-import 'package:portfly_app/core/widgets/app_modal.dart';
 import 'package:portfly_app/core/widgets/board.dart';
 import 'package:portfly_app/core/widgets/display.dart';
 import 'package:portfly_app/core/widgets/pressable.dart';
@@ -16,6 +15,7 @@ import 'package:portfly_app/features/ports/presentation/port_screen.dart';
 import 'package:portfly_app/features/ports/presentation/ports_screen.dart';
 import 'package:portfly_app/features/tasks/presentation/port_tasks_tab.dart';
 
+import 'support/app_menu.dart';
 import 'support/fake_images.dart';
 import 'support/ports_harness.dart';
 import 'support/shell_harness.dart';
@@ -24,7 +24,6 @@ Finder statusCell(String label) => find.widgetWithText(StatusCell, label);
 
 Finder boardGroup(String title) => find.byWidgetPredicate((w) => w is BoardGroup && w.title == title);
 
-Finder inModal(String text) => find.descendant(of: find.byType(AppModal), matching: find.text(text));
 
 Map<String, Object?> invitationJson(int id, int userId, String portName) => {
   'id': id,
@@ -106,11 +105,11 @@ void main() {
     expect(boardGroup('On track'), findsOneWidget);
     await tester.tap(statusCell('On track'));
     await tester.pumpAndSettle();
-    expect(inModal('On track'), findsOneWidget);
-    expect(inModal('In review'), findsOneWidget);
-    expect(inModal('Completed'), findsNothing);
+    expect(inMenu('On track'), findsOneWidget);
+    expect(inMenu('In review'), findsOneWidget);
+    expect(inMenu('Completed'), findsNothing);
 
-    await tester.tap(inModal('At risk'));
+    await tester.tap(inMenu('At risk'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
@@ -139,7 +138,7 @@ void main() {
 
     await tester.tap(statusCell('On track'));
     await tester.pumpAndSettle();
-    await tester.tap(inModal('At risk'));
+    await tester.tap(inMenu('At risk'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(statusCell('At risk'), findsOneWidget);
@@ -170,7 +169,7 @@ void main() {
       await tester.tap(statusCell(label));
       await tester.pumpAndSettle();
 
-      expect(find.byType(AppModal), findsNothing);
+      expect(appMenu, findsNothing);
       expect(harness.requests.where((r) => r.method == 'PATCH'), isEmpty);
       expect(find.text('port page'), findsOneWidget);
     });
@@ -306,8 +305,8 @@ void main() {
 
     await tester.tap(statusCell('On track'));
     await tester.pumpAndSettle();
-    expect(inModal('Completed'), findsNothing);
-    await tester.tap(inModal('At risk'));
+    expect(inMenu('Completed'), findsNothing);
+    await tester.tap(inMenu('At risk'));
     await tester.pumpAndSettle();
 
     final patch = harness.requests.singleWhere((r) => r.method == 'PATCH');

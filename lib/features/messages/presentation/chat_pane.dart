@@ -17,11 +17,10 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/api_action.dart';
 import '../../../core/widgets/app_button.dart';
 import '../../../core/widgets/app_icon_button.dart';
-import '../../../core/widgets/app_modal.dart';
+import '../../../core/widgets/app_menu.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../../../core/widgets/display.dart';
 import '../../../core/widgets/pressable.dart';
-import '../../../core/widgets/selection.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../../core/widgets/toast.dart';
 import '../../../l10n/l10n.dart';
@@ -281,24 +280,16 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
     _focus.requestFocus();
   }
 
-  Future<void> _attach() async {
+  Future<void> _attach(Rect anchor) async {
     final l10n = context.l10n;
-    final choice = await showAppModal<String>(
+    final choice = await showAppMenu<String>(
       context,
-      size: ModalSize.sm,
-      builder: (ctx) => AppModal(
-        title: l10n.chatAttach,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SelectTile(title: l10n.chatAttachImage, icon: AppIcons.image, onTap: () => Navigator.pop(ctx, 'image')),
-            const SizedBox(height: 8),
-            SelectTile(title: l10n.chatAttachFile, icon: AppIcons.file, onTap: () => Navigator.pop(ctx, 'file')),
-            const SizedBox(height: 8),
-            SelectTile(title: l10n.chatPaste, icon: AppIcons.copy, onTap: () => Navigator.pop(ctx, 'paste')),
-          ],
-        ),
-      ),
+      anchor: anchor,
+      items: [
+        AppMenuItem(value: 'image', label: l10n.chatAttachImage, icon: AppIcons.image),
+        AppMenuItem(value: 'file', label: l10n.chatAttachFile, icon: AppIcons.file),
+        AppMenuItem(value: 'paste', label: l10n.chatPaste, icon: AppIcons.copy),
+      ],
     );
     if (!mounted) return;
     switch (choice) {
@@ -486,20 +477,9 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
       if (canDelete) ('delete', AppIcons.trash, l10n.delete),
     ];
     if (items.isEmpty) return;
-    final choice = await showAppModal<String>(
+    final choice = await showAppMenu<String>(
       context,
-      size: ModalSize.sm,
-      builder: (ctx) => AppModal(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final (i, (value, icon, title)) in items.indexed) ...[
-              if (i > 0) const SizedBox(height: 8),
-              SelectTile(title: title, icon: icon, onTap: () => Navigator.pop(ctx, value)),
-            ],
-          ],
-        ),
-      ),
+      items: [for (final (value, icon, title) in items) AppMenuItem(value: value, label: title, icon: icon, danger: value == 'delete')],
     );
     if (!mounted) return;
     if (choice == 'reply') _startReply(m);
@@ -528,12 +508,7 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
     setState(() {
       _messages = [
         for (final x in _messages)
-          if (x.id == m.id)
-            x.deleted()
-          else if (x.reply?.id == m.id)
-            x.withReplyDeleted()
-          else
-            x,
+          if (x.id == m.id) x.deleted() else if (x.reply?.id == m.id) x.withReplyDeleted() else x,
       ];
       if (_replyingTo?.id == m.id) _replyingTo = null;
     });
@@ -604,7 +579,9 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
             sending: _sending,
             editing: _editing != null,
             onCancelEdit: _cancelEdit,
-            reply: _replyingTo == null ? null : (name: quoteName(context, MessageReply.of(_replyingTo!), widget.meId), text: quoteText(context, MessageReply.of(_replyingTo!))),
+            reply: _replyingTo == null
+                ? null
+                : (name: quoteName(context, MessageReply.of(_replyingTo!), widget.meId), text: quoteText(context, MessageReply.of(_replyingTo!))),
             onCancelReply: _cancelReply,
             attachmentPath: _attachment,
             onRemoveAttachment: () => setState(() => _attachment = null),

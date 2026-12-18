@@ -6,6 +6,7 @@ import '../../../app/app_services.dart';
 import '../../../core/network/live_client.dart';
 import '../../../app/shell/app_scaffold.dart';
 import '../../../core/icons/app_icon.dart';
+import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/display.dart';
 import '../../../core/widgets/state_views.dart';
@@ -15,7 +16,7 @@ import '../data/messages_api.dart';
 import 'chat_pane.dart';
 import 'thread_list.dart';
 
-const _wideBreakpoint = 840.0;
+const _wideBreakpoint = kMinWindowWidth;
 const _listRefresh = Duration(seconds: 30);
 
 class MessagesScreen extends StatefulWidget {

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.7
+
+- Reply to a chat message: the quote shows above your message, and clicking it jumps to the original.
+- Point at a message to see Reply and Delete next to it.
+- Attach, message and status menus now open as small menus next to where you clicked, not as a large window in the middle of the screen.
+- Portfly stays a desktop app at every window size: the top bar, the Board and the chat list next to the conversation never switch to a phone layout. The window can be made as small as 760×560.
+
 ## 1.0.6
 
 - The timer panel now looks like frosted glass: the time and task stay easy to read while you can still see what is behind it.

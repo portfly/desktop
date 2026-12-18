@@ -4,6 +4,7 @@ import '../../../core/icons/app_icon.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/app_button.dart';
+import '../../../core/widgets/app_menu.dart';
 import '../../../core/widgets/app_modal.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../core/widgets/selection.dart';
@@ -82,22 +83,12 @@ class PickerButton extends StatelessWidget {
   }
 }
 
-Future<T?> pickOne<T>(BuildContext context, {required String title, required List<PickOption<T>> options, T? selected}) {
-  return showAppModal<T>(
+Future<T?> pickOne<T>(BuildContext context, {required String title, required List<PickOption<T>> options, T? selected, Rect? anchor}) {
+  return showAppMenu<T>(
     context,
-    size: ModalSize.sm,
-    builder: (ctx) => AppModal(
-      title: title,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final o in options) ...[
-            SelectTile(title: o.label, hint: o.hint, selected: o.value == selected, trailing: o.leading, onTap: () => Navigator.pop(ctx, o.value)),
-            const SizedBox(height: 8),
-          ],
-        ],
-      ),
-    ),
+    title: title,
+    anchor: anchor,
+    items: [for (final o in options) AppMenuItem(value: o.value, label: o.label, hint: o.hint, leading: o.leading, selected: o.value == selected)],
   );
 }
 

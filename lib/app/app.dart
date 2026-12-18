@@ -4,6 +4,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/theme/app_theme.dart';
+import '../core/widgets/app_menu.dart';
 import '../l10n/l10n.dart';
 import 'app_services.dart';
 import 'app_settings.dart';
@@ -59,10 +60,12 @@ class _PortflyAppState extends State<PortflyApp> {
               GlobalCupertinoLocalizations.delegate,
             ],
             routerConfig: _router,
-            builder: (context, child) => WindowResizeFrame(
-              child: widget.services.window.supported
-                  ? CallbackShortcuts(bindings: {const SingleActivator(LogicalKeyboardKey.f11): settings.toggleFullscreen}, child: child!)
-                  : child!,
+            builder: (context, child) => PointerTracker(
+              child: WindowResizeFrame(
+                child: widget.services.window.supported
+                    ? CallbackShortcuts(bindings: {const SingleActivator(LogicalKeyboardKey.f11): settings.toggleFullscreen}, child: child!)
+                    : child!,
+              ),
             ),
           ),
         ),
