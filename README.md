@@ -43,7 +43,9 @@ lib/
 - **Timer panelchasi** (`timer_panel.dart`, `timer_panel_app.dart`). O'z timerim yursa hamma oynalar ustida kichik soat
   chiqadi; ostida ochiq vazifalarim, ▶ bilan timer o'sha vazifaga o'tadi. Panelcha alohida Flutter dvigatelida ishlaydi
   (`--mini-panel`), ishni asosiy ilova qiladi, xabarlar `portfly/mini` kanalida. Oyna: `windows/runner/mini_panel.cpp`,
-  `linux/runner/mini_panel.cc`, `macos/Runner/MiniPanel.swift`. Wayland'da doim ustida turmasligi mumkin.
+  `linux/runner/mini_panel.cc`, `macos/Runner/MiniPanel.swift`. Fon shisha: Windows'da DWM blur, macOS'da
+  NSVisualEffectView, Linux'da faqat yarim shaffof. Linux'da panelcha alohida jarayon (`portfly_app --mini-panel`, X11
+  orqali, 3-fd'dagi socket'da JSON qatorlar): Wayland oynaga "doim ustida" turishga ruxsat bermaydi, XWayland beradi.
 - **Yangi versiya** (`update_checker.dart`). Ochilganda va har 6 soatda `https://portfly.me/releases/desktop.json`;
   yangisi bo'lsa tepada xabar chiqadi, tugma shu kompyuterga mos faylni yuklab oladi.
 - **Kompyuter yonganda ochilish** (`autostart.dart`). Windows va Linux'da `--hidden` bilan: oyna ko'rinmaydi.

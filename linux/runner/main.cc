@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+#include <string.h>
+
+#include "mini_panel.h"
 #include "my_application.h"
 
 static void drop_vscode_snap_env() {
@@ -15,6 +18,9 @@ static void drop_vscode_snap_env() {
 
 int main(int argc, char** argv) {
   drop_vscode_snap_env();
+  if (argc > 1 && strcmp(argv[1], kMiniPanelArgument) == 0) {
+    return mini_panel_run(argc, argv);
+  }
   MyApplication* app = my_application_new();
   int status = g_application_run(G_APPLICATION(app), argc, argv);
   g_object_unref(app);

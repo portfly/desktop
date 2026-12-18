@@ -16,8 +16,8 @@ import '../application/task_time.dart';
 import '../application/timer_panel_state.dart';
 import 'task_marks.dart';
 
-const _rest = 0.15;
-const _awake = 0.9;
+const _rest = 0.0;
+const _awake = 1.0;
 const _intro = Duration(milliseconds: 2500);
 const _long = Duration(hours: 8);
 const _compactHeight = 80.0;
@@ -104,10 +104,10 @@ class TimerPanelView extends StatefulWidget {
 }
 
 class _TimerPanelViewState extends State<TimerPanelView> with SingleTickerProviderStateMixin {
-  static final _windowsOpacity = defaultTargetPlatform == TargetPlatform.windows;
   static final _manualResize = defaultTargetPlatform == TargetPlatform.macOS;
+  static final _windows = defaultTargetPlatform == TargetPlatform.windows;
 
-  late final _fade = AnimationController(vsync: this, duration: AppDurations.fast, value: _awake)..addListener(_onFade);
+  late final _fade = AnimationController(vsync: this, duration: AppDurations.fast, value: _awake);
   bool _hover = false;
   bool _waking = true;
   Timer? _wake;
@@ -116,15 +116,10 @@ class _TimerPanelViewState extends State<TimerPanelView> with SingleTickerProvid
   @override
   void initState() {
     super.initState();
-    _onFade();
     _wake = Timer(_intro, () {
       _waking = false;
       _settle();
     });
-  }
-
-  void _onFade() {
-    if (_windowsOpacity) unawaited(widget.onWindow('opacity', _fade.value));
   }
 
   void _settle() => _fade.animateTo(_hover || _waking ? _awake : _rest);
@@ -148,49 +143,53 @@ class _TimerPanelViewState extends State<TimerPanelView> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final radius = _windowsOpacity ? BorderRadius.zero : AppRadius.all(AppRadius.lg);
-    final panel = MouseRegion(
-      onEnter: (_) => _setHover(true),
-      onExit: (_) => _setHover(false),
-      child: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onPanStart: (_) => unawaited(widget.onWindow('drag')),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: c.surface,
-            borderRadius: radius,
-            border: _windowsOpacity ? null : Border.all(color: c.border),
-          ),
-          child: ClipRRect(
-            borderRadius: radius,
-            child: Stack(
-              children: [
-                Positioned.fill(
-                  child: LayoutBuilder(
-                    builder: (context, box) => LiveClock(
-                      active: widget.state.running,
-                      builder: (context, now) => _Body(state: widget.state, now: now, size: box.biggest, hover: _hover, onPost: _post),
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final radius = AppRadius.all(_windows ? 8 : AppRadius.lg);
+    final tint = dark ? const Color(0xFF15141B) : AppColors.white;
+    final edge = AppColors.white.withValues(alpha: dark ? 0.14 : 0.7);
+    return Material(
+      type: MaterialType.transparency,
+      child: MouseRegion(
+        onEnter: (_) => _setHover(true),
+        onExit: (_) => _setHover(false),
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onPanStart: (_) => unawaited(widget.onWindow('drag')),
+          child: AnimatedBuilder(
+            animation: _fade,
+            builder: (context, child) => DecoratedBox(
+              decoration: BoxDecoration(
+                color: tint.withValues(alpha: _glass(dark) + (_solid(dark) - _glass(dark)) * _fade.value),
+                borderRadius: radius,
+                border: Border.all(color: edge),
+              ),
+              child: child,
+            ),
+            child: ClipRRect(
+              borderRadius: radius,
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: LayoutBuilder(
+                      builder: (context, box) => LiveClock(
+                        active: widget.state.running,
+                        builder: (context, now) => _Body(state: widget.state, now: now, size: box.biggest, hover: _hover, onPost: _post),
+                      ),
                     ),
                   ),
-                ),
-                if (_hover) PositionedDirectional(end: 0, bottom: 0, child: _grip(c.textMuted)),
-              ],
+                  if (_hover) PositionedDirectional(end: 0, bottom: 0, child: _grip(c.textMuted)),
+                ],
+              ),
             ),
           ),
         ),
       ),
     );
-    return Material(
-      type: MaterialType.transparency,
-      child: _windowsOpacity
-          ? panel
-          : AnimatedBuilder(
-              animation: _fade,
-              builder: (context, child) => Opacity(opacity: _fade.value, child: child),
-              child: panel,
-            ),
-    );
   }
+
+  static double _glass(bool dark) => dark ? 0.6 : 0.45;
+
+  static double _solid(bool dark) => dark ? 0.94 : 0.92;
 
   Widget _grip(Color color) => MouseRegion(
     cursor: _rtl ? SystemMouseCursors.resizeDownLeft : SystemMouseCursors.resizeDownRight,

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.6
+
+- The timer panel now looks like frosted glass: the time and task stay easy to read while you can still see what is behind it.
+- On Linux with Wayland the timer panel now really stays on top of other windows.
+
 ## 1.0.5
 
 - While your timer runs, a small clock stays on top of other windows. It is faint until you point at it, can be moved anywhere and resized, and lists your open tasks so you can switch with one click. Turn it off in Settings → On this computer.

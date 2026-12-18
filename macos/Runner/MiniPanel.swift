@@ -3,6 +3,25 @@ import FlutterMacOS
 
 private let margin: CGFloat = 24
 private let panelArgument = "--mini-panel"
+private let cornerRadius: CGFloat = 16
+
+private func glass(_ size: NSSize) -> NSVisualEffectView {
+  let view = NSVisualEffectView(frame: NSRect(origin: .zero, size: size))
+  view.material = .popover
+  view.blendingMode = .behindWindow
+  view.state = .active
+  view.autoresizingMask = [.width, .height]
+  let side = cornerRadius * 2 + 1
+  let mask = NSImage(size: NSSize(width: side, height: side), flipped: false) { rect in
+    NSColor.black.setFill()
+    NSBezierPath(roundedRect: rect, xRadius: cornerRadius, yRadius: cornerRadius).fill()
+    return true
+  }
+  mask.capInsets = NSEdgeInsets(top: cornerRadius, left: cornerRadius, bottom: cornerRadius, right: cornerRadius)
+  mask.resizingMode = .stretch
+  view.maskImage = mask
+  return view
+}
 
 private final class MiniWindow: NSPanel {
   override var canBecomeKey: Bool { false }
@@ -14,6 +33,7 @@ final class MiniPanel: NSObject, NSWindowDelegate {
   private var panelChannel: FlutterMethodChannel?
   private var window: MiniWindow?
   private var engine: FlutterEngine?
+  private var controller: FlutterViewController?
   private var minSize = NSSize(width: 200, height: 56)
   private var maxSize = NSSize(width: 380, height: 460)
   private var resizeOrigin: NSRect?
@@ -100,7 +120,11 @@ final class MiniPanel: NSObject, NSWindowDelegate {
 
     let window = MiniWindow(
       contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
-    window.contentViewController = controller
+    let effect = glass(frame.size)
+    controller.view.frame = effect.bounds
+    controller.view.autoresizingMask = [.width, .height]
+    effect.addSubview(controller.view)
+    window.contentView = effect
     window.setFrame(frame, display: false)
     window.isReleasedWhenClosed = false
     window.isOpaque = false
@@ -118,6 +142,7 @@ final class MiniPanel: NSObject, NSWindowDelegate {
       self?.handlePanel(call, result)
     }
     self.engine = engine
+    self.controller = controller
     self.window = window
     panelChannel = channel
     window.orderFrontRegardless()
@@ -158,8 +183,9 @@ final class MiniPanel: NSObject, NSWindowDelegate {
       self.window = nil
       window.delegate = nil
       window.orderOut(nil)
-      window.contentViewController = nil
+      window.contentView = nil
     }
+    controller = nil
     engine?.shutDownEngine()
     engine = nil
     if notify { main.invokeMethod("closed", arguments: nil) }

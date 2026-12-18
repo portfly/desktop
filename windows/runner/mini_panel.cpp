@@ -4,7 +4,6 @@
 #include <flutter/standard_method_codec.h>
 #include <flutter_windows.h>
 
-#include <algorithm>
 #include <string>
 #include <utility>
 #include <vector>
@@ -19,10 +18,41 @@ constexpr wchar_t kClassName[] = L"PORTFLY_MINI_PANEL";
 constexpr char kChannel[] = "portfly/mini";
 constexpr char kPanelArgument[] = "--mini-panel";
 constexpr int kMargin = 24;
-constexpr int kCornerRadius = 16;
+constexpr int kCornerRadius = 8;
 constexpr double kBaseDpi = 96.0;
 constexpr DWORD kRoundCorners = 2;
 constexpr DWORD kCornerAttribute = 33;
+constexpr int kAccentBlurBehind = 3;
+constexpr int kAccentPolicy = 19;
+
+struct AccentPolicy {
+  int state;
+  int flags;
+  DWORD color;
+  int animation;
+};
+
+struct CompositionData {
+  int attribute;
+  void* data;
+  SIZE_T size;
+};
+
+using SetComposition = BOOL(WINAPI*)(HWND, CompositionData*);
+
+void BlurBehind(HWND window) {
+  const MARGINS margins = {-1, -1, -1, -1};
+  ::DwmExtendFrameIntoClientArea(window, &margins);
+  HMODULE user32 = ::GetModuleHandle(L"user32.dll");
+  if (!user32) return;
+  void* address = reinterpret_cast<void*>(
+      ::GetProcAddress(user32, "SetWindowCompositionAttribute"));
+  if (!address) return;
+  auto set = reinterpret_cast<SetComposition>(address);
+  AccentPolicy accent = {kAccentBlurBehind, 0, 0, 0};
+  CompositionData data = {kAccentPolicy, &accent, sizeof(accent)};
+  set(window, &data);
+}
 
 const EncodableValue* Lookup(const EncodableValue* value, const char* key) {
   const auto* map = value ? std::get_if<EncodableMap>(value) : nullptr;
@@ -99,13 +129,6 @@ void MiniPanel::HandlePanel(const flutter::MethodCall<Value>& call,
       main_.InvokeMethod("post", std::make_unique<Value>(*call.arguments()));
     }
     result.Success();
-  } else if (method == "opacity") {
-    const double opacity =
-        std::clamp(ReadNumber(call.arguments(), 1.0), 0.05, 1.0);
-    ::SetLayeredWindowAttributes(window_, 0,
-                                 static_cast<BYTE>(opacity * 255.0 + 0.5),
-                                 LWA_ALPHA);
-    result.Success();
   } else if (method == "drag" || method == "resize") {
     result.Success(Value(true));
     const bool rtl = call.arguments() && std::get_if<bool>(call.arguments()) &&
@@ -161,12 +184,12 @@ void MiniPanel::Open(const Value* arguments) {
   }
 
   window_ = ::CreateWindowEx(
-      WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_LAYERED | WS_EX_NOACTIVATE,
+      WS_EX_TOOLWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE,
       kClassName, L"Portfly timer", WS_POPUP | WS_CLIPCHILDREN, bounds.left,
       bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top,
       nullptr, nullptr, ::GetModuleHandle(nullptr), this);
   if (!window_) return;
-  ::SetLayeredWindowAttributes(window_, 0, 255, LWA_ALPHA);
+  BlurBehind(window_);
   const DWORD corners = kRoundCorners;
   region_ = FAILED(::DwmSetWindowAttribute(window_, kCornerAttribute, &corners,
                                            sizeof(corners)));
