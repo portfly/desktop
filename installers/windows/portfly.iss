@@ -56,6 +56,7 @@ SolidCompression=yes
 ; Yangilashda ishlab turgan ilova yopiladi
 CloseApplications=force
 RestartApplications=no
+ChangesEnvironment=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -67,7 +68,6 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; Eski versiyaning Flutter resurslari qolib ketmasin (yangilashda toza almashtirish)
 Type: filesandordirs; Name: "{app}\data"
-Type: files; Name: "{app}\portfly_app.exe"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -81,6 +81,71 @@ Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBa
 function IsPinned: Boolean;
 begin
   Result := FileExists(ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\{#AppName}.lnk'));
+end;
+
+function EnvRoot: Integer;
+begin
+  if IsAdminInstallMode then
+    Result := HKEY_LOCAL_MACHINE
+  else
+    Result := HKEY_CURRENT_USER;
+end;
+
+function EnvKey: String;
+begin
+  if IsAdminInstallMode then
+    Result := 'SYSTEM\CurrentControlSet\Control\Session Manager\Environment'
+  else
+    Result := 'Environment';
+end;
+
+function PathEntryPos(Paths, Dir: String): Integer;
+begin
+  Result := Pos(';' + Uppercase(Dir) + ';', ';' + Uppercase(Paths) + ';');
+end;
+
+procedure AddAppToPath;
+var
+  Paths, Dir: String;
+begin
+  Dir := ExpandConstant('{app}');
+  if not RegQueryStringValue(EnvRoot, EnvKey, 'Path', Paths) then
+    Paths := '';
+  if PathEntryPos(Paths, Dir) > 0 then
+    exit;
+  if (Paths <> '') and (Copy(Paths, Length(Paths), 1) <> ';') then
+    Paths := Paths + ';';
+  RegWriteExpandStringValue(EnvRoot, EnvKey, 'Path', Paths + Dir);
+end;
+
+procedure RemoveAppFromPath;
+var
+  Paths, Dir: String;
+  At: Integer;
+begin
+  Dir := ExpandConstant('{app}');
+  if not RegQueryStringValue(EnvRoot, EnvKey, 'Path', Paths) then
+    exit;
+  At := PathEntryPos(Paths, Dir);
+  if At = 0 then
+    exit;
+  if At > 1 then
+    Delete(Paths, At - 1, Length(Dir) + 1)
+  else
+    Delete(Paths, 1, Length(Dir) + 1);
+  RegWriteExpandStringValue(EnvRoot, EnvKey, 'Path', Paths);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssPostInstall then
+    AddAppToPath;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+    RemoveAppFromPath;
 end;
 
 [Registry]

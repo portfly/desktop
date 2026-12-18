@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.14
+
+- On Windows, typing `portfly` in CMD or PowerShell opens Portfly. Open a new terminal window after installing.
+- The program has one name everywhere: `portfly`. The old `portfly_app` command and folder are gone.
+
 ## 1.0.13
 
 - The update button is now a small icon next to full screen. Point at it to see "Upgrade", click to install.
