@@ -538,6 +538,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updateInstalling => 'Установка…';
 
   @override
+  String get updateDownloadingPlain => 'Загрузка…';
+
+  @override
   String get updateFailed => 'Не удалось установить обновление. Попробуйте ещё раз или скачайте его на portfly.me/download.';
 
   @override

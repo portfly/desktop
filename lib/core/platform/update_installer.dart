@@ -15,6 +15,7 @@ typedef ProcessStarter = Future<Process> Function(String executable, List<String
 typedef UrlOpener = Future<bool> Function(Uri url);
 
 const _relaunchDelay = '1';
+const _tempPrefix = 'portfly-update';
 const _windowsSilent = ['/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'];
 
 Future<Process> _start(String executable, List<String> arguments, {ProcessStartMode mode = ProcessStartMode.normal}) =>
@@ -32,6 +33,7 @@ class UpdateInstaller extends ChangeNotifier {
     UrlOpener? open,
     this.environment,
     this.executable,
+    this.tempRoot,
     Future<bool> Function()? hasPkexec,
   }) : _injected = client,
        _startProcess = start ?? _start,
@@ -43,6 +45,7 @@ class UpdateInstaller extends ChangeNotifier {
   final UrlOpener _openUrl;
   final Map<String, String>? environment;
   final String? executable;
+  final Directory? tempRoot;
   final Future<bool> Function() _hasPkexec;
 
   UpdateStage stage = UpdateStage.idle;
@@ -51,6 +54,7 @@ class UpdateInstaller extends ChangeNotifier {
   double? progress;
 
   Map<String, String> get _env => environment ?? Platform.environment;
+  Directory get _tempRoot => tempRoot ?? Directory.systemTemp;
   String get _executable => executable ?? Platform.resolvedExecutable;
 
   void _set(UpdateStage next, [double? share]) {
@@ -75,6 +79,19 @@ class UpdateInstaller extends ChangeNotifier {
       debugPrint('UpdateInstaller: $e');
       _set(UpdateStage.idle);
       return false;
+    }
+  }
+
+  /// Oldingi yangilanishdan qolgan yuklangan fayllarni o'chiradi. Hali ishlayotgan o'rnatuvchining fayli keyingi safar o'chadi.
+  Future<void> cleanUp() async {
+    try {
+      await for (final entry in _tempRoot.list()) {
+        if (entry is Directory && path.basename(entry.path).startsWith(_tempPrefix)) {
+          await entry.delete(recursive: true).then<void>((_) {}, onError: (Object _) {});
+        }
+      }
+    } catch (e) {
+      debugPrint('UpdateInstaller: $e');
     }
   }
 
@@ -108,12 +125,30 @@ class UpdateInstaller extends ChangeNotifier {
   }
 
   Future<File> _tempFile(AppRelease release) async {
-    final folder = await Directory.systemTemp.createTemp('portfly-update');
+    final folder = await _tempRoot.createTemp(_tempPrefix);
     return File(path.join(folder.path, path.basename(release.url.path)));
   }
 
+  Future<File> _downloadToTemp(AppRelease release) async {
+    final file = await _tempFile(release);
+    try {
+      return await _download(release, file);
+    } catch (_) {
+      await _removeFolder(file);
+      rethrow;
+    }
+  }
+
+  Future<void> _removeFolder(File file) async {
+    try {
+      await file.parent.delete(recursive: true);
+    } catch (e) {
+      debugPrint('UpdateInstaller: $e');
+    }
+  }
+
   Future<bool> _installDeb(AppRelease release, AsyncCallback quit) async {
-    final file = await _download(release, await _tempFile(release));
+    final file = await _downloadToTemp(release);
     if (!await _hasPkexec()) {
       _set(UpdateStage.idle);
       return _openUrl(Uri.file(file.path));
@@ -126,6 +161,7 @@ class UpdateInstaller extends ChangeNotifier {
       _executable,
     ]);
     final code = await process.exitCode;
+    await _removeFolder(file);
     if (code == 0) {
       await quit();
       return true;
@@ -138,15 +174,21 @@ class UpdateInstaller extends ChangeNotifier {
     final target = _env['APPIMAGE'];
     if (target == null || target.isEmpty) return _openUrl(release.url);
     final part = await _download(release, File('$target.part'));
-    await Process.run('chmod', ['755', part.path]);
-    await part.rename(target);
+    try {
+      final chmod = await Process.run('chmod', ['755', part.path]);
+      if (chmod.exitCode != 0) throw FileSystemException('chmod failed', part.path);
+      await part.rename(target);
+    } catch (_) {
+      if (part.existsSync()) await part.delete();
+      rethrow;
+    }
     await _startProcess('sh', ['-c', 'sleep $_relaunchDelay && exec "\$1"', 'portfly-update', target], mode: ProcessStartMode.detached);
     await quit();
     return true;
   }
 
   Future<bool> _runSetup(AppRelease release, AsyncCallback quit) async {
-    final file = await _download(release, await _tempFile(release));
+    final file = await _downloadToTemp(release);
     await _startProcess(file.path, _windowsSilent, mode: ProcessStartMode.detached);
     await quit();
     return true;

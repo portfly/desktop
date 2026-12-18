@@ -557,6 +557,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get updateInstalling => 'جارٍ التثبيت…';
 
   @override
+  String get updateDownloadingPlain => 'جارٍ التنزيل…';
+
+  @override
   String get updateFailed => 'تعذّر تثبيت التحديث. حاول مرة أخرى أو نزّله من portfly.me/download.';
 
   @override

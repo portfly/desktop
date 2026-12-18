@@ -503,6 +503,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get updateInstalling => 'Installing…';
 
   @override
+  String get updateDownloadingPlain => 'Downloading…';
+
+  @override
   String get updateFailed => 'Couldn\'t install the update. Try again or download it from portfly.me/download.';
 
   @override

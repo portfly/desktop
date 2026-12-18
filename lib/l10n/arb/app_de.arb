@@ -153,6 +153,7 @@
   "updateInstall": "{version} installieren",
   "updateDownloading": "Wird heruntergeladen {percent}%",
   "updateInstalling": "Wird installiert…",
+  "updateDownloadingPlain": "Wird heruntergeladen…",
   "updateFailed": "Das Update konnte nicht installiert werden. Versuche es erneut oder lade es von portfly.me/download herunter.",
   "chatSearchHint": "Ports und Mitglieder suchen",
   "chatNoConversations": "Noch keine Unterhaltungen.",

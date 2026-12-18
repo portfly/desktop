@@ -503,6 +503,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get updateInstalling => 'インストール中…';
 
   @override
+  String get updateDownloadingPlain => 'ダウンロード中…';
+
+  @override
   String get updateFailed => 'アップデートをインストールできませんでした。もう一度試すか、portfly.me/download からダウンロードしてください。';
 
   @override

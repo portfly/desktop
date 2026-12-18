@@ -503,6 +503,9 @@ class AppLocalizationsUz extends AppLocalizations {
   String get updateInstalling => 'O\'rnatilmoqda…';
 
   @override
+  String get updateDownloadingPlain => 'Yuklanmoqda…';
+
+  @override
   String get updateFailed => 'Yangilanishni o\'rnatib bo\'lmadi. Qayta urinib ko\'ring yoki portfly.me/download sahifasidan yuklab oling.';
 
   @override

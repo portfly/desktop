@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.11
+
+- Updates now come only through the Install button at the top. On Windows the separate update window no longer pops up, and on macOS updates are no longer checked in the background with their own window.
+- Downloaded update files are removed after installing.
+- While an update downloads without a known size, the button says "Downloading…" instead of staying at 0%.
+
 ## 1.0.10
 
 - When a new version is out, an Install button appears next to the full-screen button. One click downloads and installs it, and Portfly opens again. In a narrow window only the icon shows.

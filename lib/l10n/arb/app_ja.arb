@@ -153,6 +153,7 @@
   "updateInstall": "{version} をインストール",
   "updateDownloading": "ダウンロード中 {percent}%",
   "updateInstalling": "インストール中…",
+  "updateDownloadingPlain": "ダウンロード中…",
   "updateFailed": "アップデートをインストールできませんでした。もう一度試すか、portfly.me/download からダウンロードしてください。",
   "chatSearchHint": "ポートとメンバーを検索",
   "chatNoConversations": "会話はまだありません。",

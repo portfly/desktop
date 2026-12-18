@@ -81,7 +81,10 @@ class UpdateButton extends StatelessWidget {
         final stage = installer.stage;
         final busy = stage != UpdateStage.idle;
         final label = switch (stage) {
-          UpdateStage.downloading => l10n.updateDownloading('${((installer.progress ?? 0) * 100).round()}'),
+          UpdateStage.downloading => switch (installer.progress) {
+            final share? => l10n.updateDownloading('${(share * 100).round()}'),
+            null => l10n.updateDownloadingPlain,
+          },
           UpdateStage.installing => l10n.updateInstalling,
           UpdateStage.idle => l10n.updateInstall(release.version),
         };

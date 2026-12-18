@@ -1029,6 +1029,12 @@ abstract class AppLocalizations {
   /// **'Installing…'**
   String get updateInstalling;
 
+  /// No description provided for @updateDownloadingPlain.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get updateDownloadingPlain;
+
   /// No description provided for @updateFailed.
   ///
   /// In en, this message translates to:

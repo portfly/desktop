@@ -503,6 +503,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateInstalling => '설치 중…';
 
   @override
+  String get updateDownloadingPlain => '다운로드 중…';
+
+  @override
   String get updateFailed => '업데이트를 설치하지 못했습니다. 다시 시도하거나 portfly.me/download에서 다운로드하세요.';
 
   @override

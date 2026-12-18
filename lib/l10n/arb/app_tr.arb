@@ -153,6 +153,7 @@
   "updateInstall": "{version} sürümünü yükle",
   "updateDownloading": "İndiriliyor {percent}%",
   "updateInstalling": "Yükleniyor…",
+  "updateDownloadingPlain": "İndiriliyor…",
   "updateFailed": "Güncelleme yüklenemedi. Tekrar deneyin veya portfly.me/download adresinden indirin.",
   "chatSearchHint": "Port ve üye ara",
   "chatNoConversations": "Henüz sohbet yok.",

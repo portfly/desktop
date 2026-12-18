@@ -504,6 +504,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get updateInstalling => 'Wird installiert…';
 
   @override
+  String get updateDownloadingPlain => 'Wird heruntergeladen…';
+
+  @override
   String get updateFailed => 'Das Update konnte nicht installiert werden. Versuche es erneut oder lade es von portfly.me/download herunter.';
 
   @override

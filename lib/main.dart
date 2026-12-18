@@ -28,4 +28,5 @@ Future<void> main(List<String> args) async {
   AppUpdater.init();
   const Autostart().setUp(storage);
   services.updates.start();
+  services.installer.cleanUp();
 }

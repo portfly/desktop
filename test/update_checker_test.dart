@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:portfly/app/shell/top_bar_tools.dart';
 import 'package:portfly/core/platform/update_checker.dart';
+import 'package:portfly/core/platform/update_installer.dart';
 
 import 'support/shell_harness.dart';
 
@@ -140,6 +143,40 @@ void main() {
       await tester.pumpAndSettle();
       expect(launched, ['https://portfly.me/download']);
       expect(find.textContaining("Couldn't install the update"), findsNothing);
+      await harness.dispose(tester);
+    });
+
+    Future<void> settleUntil(WidgetTester tester, bool Function() done) async {
+      for (var i = 0; i < 200 && !done(); i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 10)));
+        await tester.pump();
+      }
+      expect(done(), isTrue);
+    }
+
+    testWidgets('shows a plain downloading label while the size is unknown', (tester) async {
+      final gate = Completer<http.Response>();
+      final harness = ShellHarness((r) {
+        if (r.url.path.endsWith('.deb')) return gate.future;
+        return r.url.path.endsWith('/unread-count/') ? {'unread': 0} : null;
+      });
+      await harness.pumpApp(tester, size: const Size(1280, 800));
+      harness.services.updates.value = AppRelease(version: '1.2.0', url: Uri.parse('https://portfly.me/releases/portfly_1.2.0_amd64.deb'), kind: 'linuxDeb');
+      await tester.pumpAndSettle();
+      final installer = harness.services.installer;
+
+      await tester.tap(find.text('Install 1.2.0'));
+      await settleUntil(tester, () => installer.stage == UpdateStage.downloading);
+      expect(installer.progress, isNull);
+      expect(find.text('Downloading…'), findsOneWidget);
+      expect(find.descendant(of: find.byType(UpdateButton), matching: find.textContaining('%')), findsNothing);
+      expect(find.text('Install 1.2.0'), findsNothing);
+
+      gate.complete(http.Response('', 404));
+      await settleUntil(tester, () => installer.stage == UpdateStage.idle);
+      expect(find.text('Install 1.2.0'), findsOneWidget);
+      expect(find.textContaining("Couldn't install the update"), findsOneWidget);
+      await tester.pumpAndSettle(const Duration(seconds: 10));
       await harness.dispose(tester);
     });
 

@@ -503,6 +503,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get updateInstalling => '正在安装…';
 
   @override
+  String get updateDownloadingPlain => '正在下载…';
+
+  @override
   String get updateFailed => '无法安装更新。请重试，或从 portfly.me/download 下载。';
 
   @override

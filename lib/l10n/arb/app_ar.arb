@@ -153,6 +153,7 @@
   "updateInstall": "تثبيت {version}",
   "updateDownloading": "جارٍ التنزيل {percent}%",
   "updateInstalling": "جارٍ التثبيت…",
+  "updateDownloadingPlain": "جارٍ التنزيل…",
   "updateFailed": "تعذّر تثبيت التحديث. حاول مرة أخرى أو نزّله من portfly.me/download.",
   "chatSearchHint": "ابحث في البورتات والأعضاء",
   "chatNoConversations": "لا توجد محادثات بعد.",

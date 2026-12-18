@@ -504,6 +504,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get updateInstalling => 'Installation…';
 
   @override
+  String get updateDownloadingPlain => 'Téléchargement…';
+
+  @override
   String get updateFailed => 'Impossible d\'installer la mise à jour. Réessayez ou téléchargez-la sur portfly.me/download.';
 
   @override

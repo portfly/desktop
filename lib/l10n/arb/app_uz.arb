@@ -153,6 +153,7 @@
   "updateInstall": "{version} ni o'rnatish",
   "updateDownloading": "Yuklanmoqda {percent}%",
   "updateInstalling": "O'rnatilmoqda…",
+  "updateDownloadingPlain": "Yuklanmoqda…",
   "updateFailed": "Yangilanishni o'rnatib bo'lmadi. Qayta urinib ko'ring yoki portfly.me/download sahifasidan yuklab oling.",
   "chatSearchHint": "Portlar va a'zolarni qidirish",
   "chatNoConversations": "Hozircha chatlar yo'q.",

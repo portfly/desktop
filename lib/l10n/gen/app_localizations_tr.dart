@@ -504,6 +504,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get updateInstalling => 'Yükleniyor…';
 
   @override
+  String get updateDownloadingPlain => 'İndiriliyor…';
+
+  @override
   String get updateFailed => 'Güncelleme yüklenemedi. Tekrar deneyin veya portfly.me/download adresinden indirin.';
 
   @override

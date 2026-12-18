@@ -153,6 +153,7 @@
   "updateInstall": "Установить {version}",
   "updateDownloading": "Загрузка {percent}%",
   "updateInstalling": "Установка…",
+  "updateDownloadingPlain": "Загрузка…",
   "updateFailed": "Не удалось установить обновление. Попробуйте ещё раз или скачайте его на portfly.me/download.",
   "chatSearchHint": "Поиск по портам и участникам",
   "chatNoConversations": "Чатов пока нет.",
