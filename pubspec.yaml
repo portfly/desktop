@@ -1,5 +1,5 @@
 name: portfly_app
-description: "Portfly — ishlar, jamoa va portfolio: Windows, macOS va Linux ilovasi."
+description: "Portfly for Windows, macOS and Linux: tasks, team and portfolio."
 publish_to: 'none'
 
 version: 1.0.7+10
