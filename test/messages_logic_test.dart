@@ -79,6 +79,22 @@ void main() {
       expect(Message.fromJson(messageJson(1, 'x', kind: 'event', updated: '2026-11-04T10:05:00Z')).edited, isFalse);
     });
 
+    test('parses a reply and marks it deleted', () {
+      final m = Message.fromJson({
+        ...messageJson(2, 'yes'),
+        'reply': {'id': 1, 'user': userJson(2, 'bob', 'Bob'), 'content': 'ok?', 'has_image': true},
+        'reply_deleted': false,
+      });
+      expect(m.reply!.id, 1);
+      expect(m.reply!.hasImage, isTrue);
+      expect(m.reply!.isMine(2), isTrue);
+      final gone = m.withReplyDeleted();
+      expect(gone.reply, isNull);
+      expect(gone.replyDeleted, isTrue);
+      expect(gone.content, 'yes');
+      expect(Message.fromJson(messageJson(3, 'x')).reply, isNull);
+    });
+
     test('a deleted author is allowed', () {
       final m = Message.fromJson({...messageJson(1, 'x'), 'user': null});
       expect(m.user, isNull);
@@ -245,13 +261,15 @@ void main() {
         ),
       );
       await api.send(7, 'hello');
+      await api.send(7, 'yes', replyTo: 3);
       await api.edit(4, 'hello!');
       await api.delete(4);
       final unread = await api.markRead(7);
       expect(calls[0], 'POST /ports/messages/ {"port":7,"content":"hello"}');
-      expect(calls[1], 'PATCH /ports/messages/4/ {"content":"hello!"}');
-      expect(calls[2], startsWith('DELETE /ports/messages/4/'));
-      expect(calls[3], 'POST /ports/messages/read/ {"port":7}');
+      expect(calls[1], 'POST /ports/messages/ {"port":7,"content":"yes","reply_to":3}');
+      expect(calls[2], 'PATCH /ports/messages/4/ {"content":"hello!"}');
+      expect(calls[3], startsWith('DELETE /ports/messages/4/'));
+      expect(calls[4], 'POST /ports/messages/read/ {"port":7}');
       expect(unread, isEmpty);
     });
   });

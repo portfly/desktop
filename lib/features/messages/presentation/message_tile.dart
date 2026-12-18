@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../core/format/dates.dart';
 import '../../../core/icons/app_icon.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../core/layout/breakpoints.dart';
 import '../../../core/theme/app_tokens.dart';
+import '../../../core/widgets/app_icon_button.dart';
 import '../../../core/widgets/display.dart';
 import '../../../core/widgets/pressable.dart';
 import '../../../l10n/l10n.dart';
@@ -15,13 +17,31 @@ import 'chat_image.dart';
 import 'mention_text.dart';
 
 class MessageHandlers {
-  const MessageHandlers({this.onUser, required this.onTask, required this.onDoc, required this.onActions});
+  const MessageHandlers({
+    this.onUser,
+    required this.onTask,
+    required this.onDoc,
+    required this.onActions,
+    this.onReply,
+    this.onDelete,
+    this.onQuote,
+  });
 
   final ValueChanged<Person>? onUser;
   final ValueChanged<MentionedTask> onTask;
   final ValueChanged<MentionedDocument> onDoc;
   final ValueChanged<Message>? onActions;
+  final ValueChanged<Message>? onReply;
+  final ValueChanged<Message>? onDelete;
+  final ValueChanged<int>? onQuote;
 }
+
+String quoteName(BuildContext context, MessageReply reply, int meId) {
+  final l10n = context.l10n;
+  return reply.isMine(meId) ? l10n.commonYou : (reply.user?.name ?? l10n.chatDeletedUser);
+}
+
+String quoteText(BuildContext context, MessageReply reply) => reply.content.isNotEmpty ? reply.content : (reply.hasImage ? context.l10n.chatPhoto : '');
 
 AppIcons documentIcon(String kind) => switch (kind) {
   'sheet' => AppIcons.fileSheet,
@@ -70,13 +90,33 @@ class EventLine extends StatelessWidget {
   }
 }
 
-class MessageBubble extends StatelessWidget {
-  const MessageBubble({super.key, required this.message, required this.meId, required this.first, required this.handlers});
+const _actionSize = 44.0;
+const _actionChrome = 10.0;
+
+class MessageBubble extends StatefulWidget {
+  const MessageBubble({super.key, required this.message, required this.meId, required this.first, required this.handlers, this.flash = false});
 
   final Message message;
   final int meId;
   final bool first;
   final MessageHandlers handlers;
+  final bool flash;
+
+  @override
+  State<MessageBubble> createState() => _MessageBubbleState();
+}
+
+class _MessageBubbleState extends State<MessageBubble> {
+  bool _hover = false;
+
+  Message get message => widget.message;
+  int get meId => widget.meId;
+  bool get first => widget.first;
+  MessageHandlers get handlers => widget.handlers;
+
+  void _setHover(bool value) {
+    if (_hover != value) setState(() => _hover = value);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +134,7 @@ class MessageBubble extends StatelessWidget {
       padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 12, vertical: compact ? 4 : 8),
       decoration: BoxDecoration(
         color: mine ? c.accentTint : c.surface2,
+        border: widget.flash ? Border.all(color: c.accent, width: 2) : null,
         borderRadius: BorderRadiusDirectional.only(
           topStart: Radius.circular(first && !mine ? 4 : 16),
           topEnd: Radius.circular(first && mine ? 4 : 16),
@@ -105,6 +146,10 @@ class MessageBubble extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (!deleted && message.reply != null)
+            _Quote(reply: message.reply!, meId: meId, compact: compact, onTap: handlers.onQuote == null ? null : () => handlers.onQuote!(message.reply!.id))
+          else if (!deleted && message.replyDeleted)
+            _DeletedQuote(compact: compact),
           if (deleted)
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -147,8 +192,19 @@ class MessageBubble extends StatelessWidget {
     final tappable = actionable
         ? GestureDetector(onLongPress: () => handlers.onActions!(message), onSecondaryTap: () => handlers.onActions!(message), child: bubble)
         : bubble;
+    final hoverActions = context.hasPrecisePointer && !deleted && (handlers.onReply != null || handlers.onDelete != null);
+    final content = hoverActions
+        ? Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (mine) _actions(),
+              Flexible(child: tappable),
+              if (!mine) _actions(),
+            ],
+          )
+        : tappable;
 
-    return Padding(
+    final row = Padding(
       padding: EdgeInsets.only(top: first ? 10 : 2, left: 12, right: 12),
       child: Row(
         mainAxisAlignment: mine ? MainAxisAlignment.end : MainAxisAlignment.start,
@@ -184,12 +240,108 @@ class MessageBubble extends StatelessWidget {
                       style: AppText.small.copyWith(fontWeight: FontWeight.w600, color: c.textMuted),
                     ),
                   ),
-                tappable,
+                content,
               ],
             ),
           ),
         ],
       ),
+    );
+    if (!hoverActions) return row;
+    return MouseRegion(onEnter: (_) => _setHover(true), onExit: (_) => _setHover(false), child: row);
+  }
+
+  Widget _actions() {
+    final c = context.colors;
+    final l10n = context.l10n;
+    final reply = handlers.onReply != null;
+    final delete = handlers.onDelete != null && message.canDelete(meId);
+    final count = (reply ? 1 : 0) + (delete ? 1 : 0);
+    if (count == 0) return const SizedBox.shrink();
+    if (!_hover) return SizedBox(width: count * _actionSize + _actionChrome);
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 4),
+      decoration: BoxDecoration(
+        color: c.surface,
+        borderRadius: AppRadius.all(AppRadius.sm),
+        border: Border.all(color: c.borderSoft),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (reply) AppIconButton(icon: AppIcons.reply, label: l10n.chatReply, size: _actionSize, iconSize: 17, onPressed: () => handlers.onReply!(message)),
+          if (delete) AppIconButton(icon: AppIcons.trash, label: l10n.delete, size: _actionSize, iconSize: 17, color: c.dangerText, onPressed: () => handlers.onDelete!(message)),
+        ],
+      ),
+    );
+  }
+}
+
+class _Quote extends StatelessWidget {
+  const _Quote({required this.reply, required this.meId, required this.compact, required this.onTap});
+
+  final MessageReply reply;
+  final int meId;
+  final bool compact;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    final name = quoteName(context, reply, meId);
+    return Padding(
+      padding: EdgeInsets.only(bottom: 6, left: compact ? 4 : 0, right: compact ? 4 : 0, top: compact ? 4 : 0),
+      child: Pressable(
+        onTap: onTap,
+        semanticLabel: context.l10n.chatReplyingTo(name),
+        builder: (context, s) => Container(
+          constraints: const BoxConstraints(minHeight: 44, minWidth: 160),
+          padding: const EdgeInsetsDirectional.fromSTEB(10, 5, 10, 5),
+          decoration: BoxDecoration(
+            color: s.active ? c.surface3 : c.surface,
+            borderRadius: AppRadius.all(AppRadius.sm),
+            border: BorderDirectional(start: BorderSide(color: c.accent, width: 3)),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                name,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.small.copyWith(fontWeight: FontWeight.w600, color: c.accentSoft),
+              ),
+              Text(
+                quoteText(context, reply),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.caption.copyWith(color: c.textMuted),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DeletedQuote extends StatelessWidget {
+  const _DeletedQuote({required this.compact});
+
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Container(
+      margin: EdgeInsets.only(bottom: 6, left: compact ? 4 : 0, right: compact ? 4 : 0, top: compact ? 4 : 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 10, 4),
+      decoration: BoxDecoration(
+        borderRadius: AppRadius.all(AppRadius.sm),
+        border: BorderDirectional(start: BorderSide(color: c.border, width: 3)),
+      ),
+      child: Text(context.l10n.chatMessageDeleted, style: AppText.caption.copyWith(color: c.textMuted, fontStyle: FontStyle.italic)),
     );
   }
 }

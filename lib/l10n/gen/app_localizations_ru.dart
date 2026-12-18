@@ -583,6 +583,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chatEditing => 'Редактирование сообщения';
 
   @override
+  String get chatReply => 'Ответить';
+
+  @override
+  String chatReplyingTo(String name) {
+    return 'Ответ для $name';
+  }
+
+  @override
+  String get chatCancelReply => 'Отменить ответ';
+
+  @override
   String get chatWriteHint => 'Напишите сообщение…';
 
   @override

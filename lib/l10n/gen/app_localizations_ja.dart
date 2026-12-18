@@ -548,6 +548,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get chatEditing => 'メッセージを編集中';
 
   @override
+  String get chatReply => '返信';
+
+  @override
+  String chatReplyingTo(String name) {
+    return '$name に返信';
+  }
+
+  @override
+  String get chatCancelReply => '返信をキャンセル';
+
+  @override
   String get chatWriteHint => 'メッセージを入力…';
 
   @override

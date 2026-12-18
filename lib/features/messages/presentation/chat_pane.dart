@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/services.dart';
@@ -37,6 +38,8 @@ import 'chat_info.dart';
 import 'message_tile.dart';
 
 const _pollEvery = Duration(seconds: 12);
+const _flashFor = Duration(milliseconds: 1200);
+const _jumpSteps = 60;
 
 class ChatPage extends StatelessWidget {
   const ChatPage({super.key, required this.thread, required this.api, required this.meId, required this.onLast, required this.onRead});
@@ -82,6 +85,10 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
   List<MentionSource> _sources = const [];
   MentionQuery? _query;
   Message? _editing;
+  Message? _replyingTo;
+  int? _flashId;
+  Timer? _flashTimer;
+  final _keys = <int, GlobalKey>{};
   String? _attachment;
   Timer? _poll;
   Object? _error;
@@ -130,6 +137,7 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
     _leaveChat();
     WidgetsBinding.instance.removeObserver(this);
     _poll?.cancel();
+    _flashTimer?.cancel();
     _live?.cancel();
     _ctl.dispose();
     _focus.dispose();
@@ -373,6 +381,7 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
   void _startEdit(Message m) {
     setState(() {
       _editing = m;
+      _replyingTo = null;
       _attachment = null;
     });
     _ctl.value = TextEditingValue(
@@ -380,6 +389,44 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
       selection: TextSelection.collapsed(offset: m.content.length),
     );
     _focus.requestFocus();
+  }
+
+  void _startReply(Message m) {
+    if (_editing != null) _cancelEdit();
+    setState(() => _replyingTo = m);
+    _focus.requestFocus();
+  }
+
+  void _cancelReply() => setState(() => _replyingTo = null);
+
+  void _flash(int id) {
+    _flashTimer?.cancel();
+    setState(() => _flashId = id);
+    _flashTimer = Timer(_flashFor, () {
+      if (mounted) setState(() => _flashId = null);
+    });
+  }
+
+  /// Javob berilgan xabarga o'tadi: ko'rinmasa ro'yxatni suradi, yuklanmagan bo'lsa eskilarini yuklaydi.
+  Future<void> _jumpTo(int id) async {
+    for (var step = 0; step < _jumpSteps && mounted; step++) {
+      final target = _keys[id]?.currentContext;
+      if (target != null && target.mounted) {
+        await Scrollable.ensureVisible(target, alignment: 0.5, duration: AppDurations.medium);
+        if (mounted) _flash(id);
+        return;
+      }
+      final loaded = _messages.any((m) => m.id == id);
+      if (!_scroll.hasClients) return;
+      final position = _scroll.position;
+      if (!loaded || position.pixels >= position.maxScrollExtent) {
+        if (!_hasOlder) return;
+        await _loadOlder();
+      } else {
+        _scroll.jumpTo(math.min(position.pixels + position.viewportDimension * 0.8, position.maxScrollExtent));
+      }
+      await WidgetsBinding.instance.endOfFrame;
+    }
   }
 
   Future<void> _send() async {
@@ -405,16 +452,18 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
       return;
     }
     final path = _attachment;
+    final reply = _replyingTo;
     if (content.isEmpty && path == null) return;
     setState(() => _sending = true);
     Message? created;
-    final ok = await runAction(context, () async => created = await _api.send(_port.id, content, imagePath: path));
+    final ok = await runAction(context, () async => created = await _api.send(_port.id, content, imagePath: path, replyTo: reply?.id));
     if (!mounted) return;
     setState(() => _sending = false);
     if (ok && created != null) {
       _ctl.clear();
       setState(() {
         _attachment = null;
+        if (_replyingTo?.id == reply?.id) _replyingTo = null;
         if (!_messages.any((m) => m.id == created!.id)) _messages = [created!, ..._messages];
       });
       widget.onLast(created);
@@ -429,6 +478,7 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
     final mine = m.isMine(widget.meId) && open;
     final canDelete = m.canDelete(widget.meId) && open;
     final items = <(String, AppIcons, String)>[
+      if (open) ('reply', AppIcons.reply, l10n.chatReply),
       if (m.content.isNotEmpty) ('text', AppIcons.copy, l10n.chatCopyText),
       if (m.imageUrl != null) ('image', AppIcons.image, l10n.chatCopyImage),
       for (final d in m.documents) ('doc:${d.id}', AppIcons.file, l10n.chatCopyFile(d.name)),
@@ -452,6 +502,7 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
       ),
     );
     if (!mounted) return;
+    if (choice == 'reply') _startReply(m);
     if (choice == 'edit') _startEdit(m);
     if (choice == 'delete') await _delete(m);
     if (choice == 'text') await _copyText(m);
@@ -474,11 +525,18 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
     if (!ok || !mounted) return;
     final done = await runAction(context, () => _api.delete(m.id));
     if (!done || !mounted) return;
-    setState(
-      () => _messages = [
-        for (final x in _messages) x.id == m.id ? x.deleted() : x,
-      ],
-    );
+    setState(() {
+      _messages = [
+        for (final x in _messages)
+          if (x.id == m.id)
+            x.deleted()
+          else if (x.reply?.id == m.id)
+            x.withReplyDeleted()
+          else
+            x,
+      ];
+      if (_replyingTo?.id == m.id) _replyingTo = null;
+    });
     if (_editing?.id == m.id) _cancelEdit();
     widget.onLast(_messages.firstOrNull);
   }
@@ -495,7 +553,14 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
     }
   }
 
-  MessageHandlers get _handlers => MessageHandlers(onTask: _openTask, onDoc: (d) => showDocumentInfo(context, d, _port), onActions: _actions);
+  MessageHandlers get _handlers => MessageHandlers(
+    onTask: _openTask,
+    onDoc: (d) => showDocumentInfo(context, d, _port),
+    onActions: _actions,
+    onReply: _port.closed ? null : _startReply,
+    onDelete: _port.closed ? null : _delete,
+    onQuote: _jumpTo,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -539,6 +604,8 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
             sending: _sending,
             editing: _editing != null,
             onCancelEdit: _cancelEdit,
+            reply: _replyingTo == null ? null : (name: quoteName(context, MessageReply.of(_replyingTo!), widget.meId), text: quoteText(context, MessageReply.of(_replyingTo!))),
+            onCancelReply: _cancelReply,
             attachmentPath: _attachment,
             onRemoveAttachment: () => setState(() => _attachment = null),
           ),
@@ -635,7 +702,14 @@ class _ChatPaneState extends State<ChatPane> with WidgetsBindingObserver {
             if (m.isEvent)
               EventLine(message: m, meId: widget.meId, handlers: handlers)
             else
-              MessageBubble(message: m, meId: widget.meId, first: first, handlers: handlers),
+              MessageBubble(
+                key: _keys.putIfAbsent(m.id, GlobalKey.new),
+                message: m,
+                meId: widget.meId,
+                first: first,
+                handlers: handlers,
+                flash: _flashId == m.id,
+              ),
           ],
         );
       },

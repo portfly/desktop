@@ -602,6 +602,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get chatEditing => 'تعديل الرسالة';
 
   @override
+  String get chatReply => 'رد';
+
+  @override
+  String chatReplyingTo(String name) {
+    return 'رد على $name';
+  }
+
+  @override
+  String get chatCancelReply => 'إلغاء الرد';
+
+  @override
   String get chatWriteHint => 'اكتب رسالة…';
 
   @override

@@ -37,6 +37,27 @@ class MentionedDocument {
   bool get isImage => kind == 'image';
 }
 
+/// Javob berilgan xabarning qisqa ko'rinishi (server `reply`): asl xabar o'chsa null, `replyDeleted` true bo'ladi.
+class MessageReply {
+  const MessageReply({required this.id, required this.content, required this.hasImage, this.user});
+
+  factory MessageReply.fromJson(Json json) => MessageReply(
+    id: json.integer('id'),
+    content: json.string('content'),
+    hasImage: json.flag('has_image'),
+    user: json.object('user') == null ? null : Person.fromJson(json.object('user')!),
+  );
+
+  factory MessageReply.of(Message message) => MessageReply(id: message.id, content: message.content, hasImage: message.imageUrl != null, user: message.user);
+
+  final int id;
+  final String content;
+  final bool hasImage;
+  final Person? user;
+
+  bool isMine(int userId) => user != null && user!.id == userId;
+}
+
 class Message {
   const Message({
     required this.id,
@@ -54,6 +75,8 @@ class Message {
     this.documents = const [],
     this.deletedAt,
     this.deleteUntil,
+    this.reply,
+    this.replyDeleted = false,
   });
 
   factory Message.fromJson(Json json) {
@@ -74,6 +97,8 @@ class Message {
       documents: mentions.objects('documents').map(MentionedDocument.fromJson).toList(),
       deletedAt: json.date('deleted_at'),
       deleteUntil: json.date('delete_until'),
+      reply: json.object('reply') == null ? null : MessageReply.fromJson(json.object('reply')!),
+      replyDeleted: json.flag('reply_deleted'),
     );
   }
 
@@ -92,6 +117,8 @@ class Message {
   final List<MentionedDocument> documents;
   final DateTime? deletedAt;
   final DateTime? deleteUntil;
+  final MessageReply? reply;
+  final bool replyDeleted;
 
   bool get isEvent => kind == MessageKind.event;
   bool get isDeleted => deletedAt != null;
@@ -106,6 +133,25 @@ class Message {
     updatedAt: updatedAt,
     user: user,
     deletedAt: DateTime.now(),
+  );
+
+  Message withReplyDeleted() => Message(
+    id: id,
+    portId: portId,
+    kind: kind,
+    content: content,
+    createdAt: createdAt,
+    updatedAt: updatedAt,
+    user: user,
+    imageUrl: imageUrl,
+    imageWidth: imageWidth,
+    imageHeight: imageHeight,
+    users: users,
+    tasks: tasks,
+    documents: documents,
+    deletedAt: deletedAt,
+    deleteUntil: deleteUntil,
+    replyDeleted: true,
   );
   bool get edited => !isEvent && updatedAt.difference(createdAt).inSeconds > 2;
   bool isMine(int userId) => user != null && user!.id == userId;

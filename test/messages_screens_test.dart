@@ -51,10 +51,14 @@ Map<String, Object?> message(
   String kind = 'message',
   String? at,
   Map<String, Object?>? mentions,
+  Map<String, Object?>? reply,
+  bool replyDeleted = false,
 }) => {
   'id': id,
   'port': portId,
   'port_uid': 'abcdefghijk',
+  'reply': reply,
+  'reply_deleted': replyDeleted,
   'user': from ?? bob,
   'kind': kind,
   'content': content,
@@ -512,6 +516,95 @@ void main() {
     expect(find.text('First note, fixed', findRichText: true), findsOneWidget);
     await unmount(tester);
   });
+
+  testWidgets('replying from the long-press menu sends reply_to and shows the quote', (tester) async {
+    final harness = Harness((r) {
+      if (r.url.path == '/ports/messages/' && r.method == 'POST') {
+        return message(
+          10,
+          'Sure',
+          from: me,
+          at: '2026-11-04T11:00:00Z',
+          reply: {'id': 2, 'user': bob, 'content': 'Hello @owner_one', 'has_image': false},
+        );
+      }
+      return chatApi(r);
+    });
+    await harness.pump(tester);
+
+    await tester.longPress(find.text('Hello @owner_one', findRichText: true));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reply'));
+    await tester.pumpAndSettle();
+    expect(find.text('Replying to Member Two'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).last, 'Sure');
+    await tester.tap(find.byTooltip('Send'));
+    await tester.pumpAndSettle();
+
+    final post = harness.where('POST', '/ports/messages/').single;
+    expect(jsonDecode(post.body), {'port': 7, 'content': 'Sure', 'reply_to': 2});
+    expect(find.text('Replying to Member Two'), findsNothing);
+    expect(find.text('Sure', findRichText: true), findsOneWidget);
+    expect(find.text('Member Two'), findsWidgets);
+    await unmount(tester);
+  });
+
+  testWidgets('Escape cancels a reply and a deleted original shows as deleted', (tester) async {
+    final harness = Harness(
+      (r) => chatApi(
+        r,
+        messages: [
+          message(5, 'Answer', from: me, at: '2026-11-04T11:00:00Z', replyDeleted: true),
+          message(2, 'Question', at: '2026-11-04T09:00:00Z'),
+        ],
+      ),
+    );
+    await harness.pump(tester);
+    expect(find.text('Message deleted'), findsOneWidget);
+
+    await tester.longPress(find.text('Question', findRichText: true));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reply'));
+    await tester.pumpAndSettle();
+    expect(find.text('Replying to Member Two'), findsOneWidget);
+    await tester.tap(find.byType(TextField).last);
+    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+    await tester.pumpAndSettle();
+    expect(find.text('Replying to Member Two'), findsNothing);
+    await unmount(tester);
+  });
+
+  testWidgets('on desktop pointing at a message shows Reply and Delete', (tester) async {
+    final harness = Harness((r) {
+      if (r.method == 'DELETE') return http.Response('', 204);
+      return chatApi(r);
+    });
+    await harness.pump(tester);
+
+    final mouse = await tester.createGesture(kind: PointerDeviceKind.mouse);
+    await mouse.addPointer(location: Offset.zero);
+    addTearDown(mouse.removePointer);
+    Offset note() => tester.getCenter(find.text('First note', findRichText: true).first);
+    await mouse.moveTo(note());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Reply'));
+    await tester.pumpAndSettle();
+    expect(find.text('Replying to You'), findsOneWidget);
+
+    await mouse.moveTo(Offset.zero);
+    await tester.pumpAndSettle();
+    await mouse.moveTo(note());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byType(AppModal), matching: find.text('Delete')));
+    await tester.pumpAndSettle();
+    expect(harness.where('DELETE', '/ports/messages/1/'), hasLength(1));
+    expect(find.text('Replying to You'), findsNothing);
+    await unmount(tester);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   testWidgets('other people messages offer no edit menu to a member', (tester) async {
     final harness = Harness((r) => chatApi(r, ports: [port(role: 'accepted')]));

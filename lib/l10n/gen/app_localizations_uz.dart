@@ -548,6 +548,17 @@ class AppLocalizationsUz extends AppLocalizations {
   String get chatEditing => 'Xabar tahrirlanmoqda';
 
   @override
+  String get chatReply => 'Javob berish';
+
+  @override
+  String chatReplyingTo(String name) {
+    return '$name ga javob';
+  }
+
+  @override
+  String get chatCancelReply => 'Javobni bekor qilish';
+
+  @override
   String get chatWriteHint => 'Xabar yozing…';
 
   @override

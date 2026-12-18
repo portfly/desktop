@@ -548,6 +548,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chatEditing => 'Editing message';
 
   @override
+  String get chatReply => 'Reply';
+
+  @override
+  String chatReplyingTo(String name) {
+    return 'Replying to $name';
+  }
+
+  @override
+  String get chatCancelReply => 'Cancel reply';
+
+  @override
   String get chatWriteHint => 'Write a message…';
 
   @override

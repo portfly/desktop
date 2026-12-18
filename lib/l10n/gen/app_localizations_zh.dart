@@ -548,6 +548,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chatEditing => '正在编辑消息';
 
   @override
+  String get chatReply => '回复';
+
+  @override
+  String chatReplyingTo(String name) {
+    return '回复 $name';
+  }
+
+  @override
+  String get chatCancelReply => '取消回复';
+
+  @override
   String get chatWriteHint => '输入消息…';
 
   @override

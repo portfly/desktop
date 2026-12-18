@@ -549,6 +549,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get chatEditing => 'Mesaj düzenleniyor';
 
   @override
+  String get chatReply => 'Yanıtla';
+
+  @override
+  String chatReplyingTo(String name) {
+    return '$name adlı kişiye yanıt';
+  }
+
+  @override
+  String get chatCancelReply => 'Yanıtı iptal et';
+
+  @override
   String get chatWriteHint => 'Bir mesaj yazın…';
 
   @override

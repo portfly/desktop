@@ -548,6 +548,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get chatEditing => '메시지 수정 중';
 
   @override
+  String get chatReply => '답장';
+
+  @override
+  String chatReplyingTo(String name) {
+    return '$name님에게 답장';
+  }
+
+  @override
+  String get chatCancelReply => '답장 취소';
+
+  @override
   String get chatWriteHint => '메시지 입력…';
 
   @override

@@ -31,6 +31,8 @@ class ChatComposer extends StatelessWidget {
     required this.onCancelEdit,
     required this.attachmentPath,
     required this.onRemoveAttachment,
+    this.reply,
+    this.onCancelReply,
   });
 
   final TextEditingController controller;
@@ -46,6 +48,8 @@ class ChatComposer extends StatelessWidget {
   final VoidCallback onCancelEdit;
   final String? attachmentPath;
   final VoidCallback onRemoveAttachment;
+  final ({String name, String text})? reply;
+  final VoidCallback? onCancelReply;
 
   @override
   Widget build(BuildContext context) {
@@ -97,6 +101,43 @@ class ChatComposer extends StatelessWidget {
                   ],
                 ),
               ),
+            if (reply != null && !editing)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Row(
+                  children: [
+                    AppIcon(AppIcons.reply, size: 16, color: c.accentSoft),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Container(
+                        padding: const EdgeInsetsDirectional.only(start: 8),
+                        decoration: BoxDecoration(
+                          border: BorderDirectional(start: BorderSide(color: c.accent, width: 3)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              l10n.chatReplyingTo(reply!.name),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppText.caption.copyWith(color: c.accentSoft, fontWeight: FontWeight.w600),
+                            ),
+                            if (reply!.text.isNotEmpty)
+                              Text(
+                                reply!.text,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: AppText.small.copyWith(color: c.textMuted),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    AppIconButton(icon: AppIcons.x, label: l10n.chatCancelReply, size: 36, iconSize: 16, onPressed: onCancelReply),
+                  ],
+                ),
+              ),
             if (attachmentPath != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -135,6 +176,8 @@ class ChatComposer extends StatelessWidget {
                       if (enterSends) const SingleActivator(LogicalKeyboardKey.enter): onSend,
                       const SingleActivator(LogicalKeyboardKey.keyV, control: true): onPaste,
                       const SingleActivator(LogicalKeyboardKey.keyV, meta: true): onPaste,
+                      if (editing) const SingleActivator(LogicalKeyboardKey.escape): onCancelEdit,
+                      if (!editing && reply != null && onCancelReply != null) const SingleActivator(LogicalKeyboardKey.escape): onCancelReply!,
                     },
                     child: AppTextField(
                       controller: controller,

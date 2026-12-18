@@ -1119,6 +1119,24 @@ abstract class AppLocalizations {
   /// **'Editing message'**
   String get chatEditing;
 
+  /// No description provided for @chatReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get chatReply;
+
+  /// No description provided for @chatReplyingTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Replying to {name}'**
+  String chatReplyingTo(String name);
+
+  /// No description provided for @chatCancelReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel reply'**
+  String get chatCancelReply;
+
   /// No description provided for @chatWriteHint.
   ///
   /// In en, this message translates to:
