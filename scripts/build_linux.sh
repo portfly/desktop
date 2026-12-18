@@ -49,6 +49,10 @@ done
 mkdir -p "$PKG/usr/share/icons/hicolor/symbolic/apps"
 cp assets/tray/tray-symbolic.svg "$PKG/usr/share/icons/hicolor/symbolic/apps/$APP_ID-symbolic.svg"
 cp assets/tray/tray-unread-symbolic.svg "$PKG/usr/share/icons/hicolor/symbolic/apps/$APP_ID-unread-symbolic.svg"
+mkdir -p "$PKG/usr/share/bash-completion/completions" "$PKG/usr/share/zsh/vendor-completions" "$PKG/usr/share/fish/vendor_completions.d"
+"$BUNDLE/bin/$BINARY" completion bash > "$PKG/usr/share/bash-completion/completions/$BINARY"
+"$BUNDLE/bin/$BINARY" completion zsh > "$PKG/usr/share/zsh/vendor-completions/_$BINARY"
+"$BUNDLE/bin/$BINARY" completion fish > "$PKG/usr/share/fish/vendor_completions.d/$BINARY.fish"
 # Debian me'yori: papkalar 755, fayllar 644 (bajariladiganlar 755)
 chmod -R u=rwX,go=rX "$PKG"
 INSTALLED_SIZE="$(du -sk --exclude=DEBIAN "$PKG" | cut -f1)"

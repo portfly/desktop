@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.16
+
+- `portfly upgrade` installs the latest version from the terminal, and `portfly version` tells you when a new one is out.
+- Manage ports from the terminal: create and change a port, invite people, answer join requests, invites and job offers.
+- `portfly chat <port> --follow` keeps showing new messages; with `--json` each message is one line for bots and scripts.
+- Press Tab to complete commands and options. On Linux it works in bash, zsh and fish right away; elsewhere see `portfly completion --help`.
+
 ## 1.0.15
 
 - Portfly now works from the terminal. Type `portfly help` to see the commands: your tasks, ports, timer, time reports, chat and notifications. Add `--json` to use the output in scripts and other programs.

@@ -6,9 +6,12 @@ import 'src/api.dart';
 import 'src/args.dart';
 import 'src/commands/account.dart';
 import 'src/commands/chat.dart';
+import 'src/commands/manage.dart';
 import 'src/commands/ports.dart';
 import 'src/commands/tasks.dart';
 import 'src/commands/time.dart';
+import 'src/commands/upgrade.dart';
+import 'src/completion.dart';
 import 'src/context.dart';
 import 'src/term.dart';
 
@@ -23,6 +26,7 @@ class Command {
     this.details = '',
     this.options = const [],
     this.examples = const [],
+    this.hidden = false,
   });
 
   final String name;
@@ -34,6 +38,7 @@ class Command {
   final String details;
   final List<Option> options;
   final List<String> examples;
+  final bool hidden;
 
   Set<String> get flags => {for (final o in options) if (o.value == null) o.name};
 
@@ -62,6 +67,10 @@ const _assign = Option('assign', 'Usernames separated by commas; "me" for yourse
 const _group = Option('group', 'Column: todo, progress, review or done', value: 'column', short: 'g');
 const _user = Option('user', 'Username, "me" or user id', value: 'user', short: 'u');
 const _task = Option('task', 'Task key', value: 'key', short: 't');
+const _budget = Option('budget', 'Fixed price in USD; "none" removes it', value: 'amount');
+const _deadline = Option('deadline', 'Date like 2027-01-31; "none" removes it', value: 'date');
+const _visibility = Option('visibility', 'private, link or public', value: 'visibility');
+const _roles = Option('roles', 'Roles you hire, separated by commas', value: 'roles');
 const _range = [
   Option('today', 'Only today'),
   Option('week', 'This week, from Monday'),
@@ -82,7 +91,13 @@ Future<int> _help(Context c) async {
 }
 
 Future<int> _version(Context c) async {
-  c.term.json ? c.term.printJson({'version': version}) : c.term.line('Portfly $version');
+  final newer = await newerVersion();
+  if (c.term.json) {
+    c.term.printJson({'version': version, 'latest': ?newer});
+    return 0;
+  }
+  c.term.line('Portfly $version');
+  if (newer != null) c.term.line(c.term.dim('Portfly $newer is available. Run: portfly upgrade'));
   return 0;
 }
 
@@ -110,6 +125,49 @@ final commands = <Command>[
       aliases: ['team'], options: [_limit]),
   Command('docs', 'Ports', 'docs <port>', 'Documents of a port', listDocuments,
       aliases: ['documents'], options: [_search, _limit]),
+  Command('port add', 'Ports', 'port add <name> [options]', 'Create a port', addPort,
+      aliases: ['port new', 'port create'],
+      details: 'The port starts private. A public port needs a verified phone number. The price is paid on the website.',
+      options: [_desc, _budget, _deadline, _visibility, _roles, Option('hiring', 'Open to applications')],
+      examples: ['portfly port add "Online shop" --budget 500 --deadline 2027-02-01', 'portfly port add "Landing page" --visibility link']),
+  Command('port edit', 'Ports', 'port edit <port> [options]', 'Change a port (owner)', editPort,
+      aliases: ['port update', 'port set'],
+      options: [
+        Option('name', 'New name', value: 'text'),
+        _desc,
+        _budget,
+        _deadline,
+        _visibility,
+        Option('status', 'track, risk or review', value: 'status'),
+        _roles,
+        Option('hiring', 'Open to applications'),
+        Option('not-hiring', 'Closed to applications'),
+      ],
+      examples: ['portfly port edit shop --status risk', 'portfly port edit shop --deadline none']),
+  Command('invite', 'Ports', 'invite <port> <username>', 'Invite someone to your port', inviteMember,
+      aliases: ['members invite'],
+      options: [Option('role', 'Their role in the team, e.g. Designer', value: 'title')],
+      examples: ['portfly invite shop @alex --role Designer']),
+  Command('members accept', 'Ports', 'members accept <port> <username>', 'Accept a join request', (c) => answerRequest(c, accept: true)),
+  Command('members decline', 'Ports', 'members decline <port> <username>', 'Decline a join request',
+      (c) => answerRequest(c, accept: false)),
+  Command('members edit', 'Ports', 'members edit <port> <username>', 'Change a member\'s role or admin rights', editMember,
+      options: [
+        Option('role', 'Role in the team', value: 'title'),
+        Option('admin', 'Can manage tasks'),
+        Option('no-admin', 'Not an admin'),
+      ],
+      examples: ['portfly members edit shop @alex --admin']),
+  Command('invites', 'Ports', 'invites', 'Invites and job offers waiting for your answer', listInvites, aliases: ['offers']),
+  Command('invites accept', 'Ports', 'invites accept <port>', 'Accept an invite or job offer', (c) => answerInvite(c, accept: true),
+      aliases: ['offers accept'], details: 'Accepting a job offer joins the team at the offered amount. Nothing is paid now.'),
+  Command('invites decline', 'Ports', 'invites decline <port>', 'Decline an invite or job offer',
+      (c) => answerInvite(c, accept: false), aliases: ['offers decline']),
+  Command('join', 'Ports', 'join <port uid>', 'Ask to join an open port', joinPort,
+      options: [
+        Option('role', 'One of the roles the port hires', value: 'role'),
+        Option('note', 'A short note to the owner; "-" reads it from stdin', value: 'text'),
+      ]),
 
   Command('tasks', 'Tasks', 'tasks', 'Your current tasks', listTasks,
       details: 'Tasks assigned to you on the boards of open ports, grouped by column. Owners and admins can '
@@ -178,7 +236,10 @@ final commands = <Command>[
       examples: ['portfly log --today --user me', 'portfly log --task UXC']),
 
   Command('chat', 'Chat', 'chat <port>', 'Latest messages of a port chat', readChat,
-      aliases: ['chat show', 'messages'], options: [_limit], examples: ['portfly chat "Online shop" -n 50']),
+      aliases: ['chat show', 'messages'],
+      details: 'With --follow new messages keep coming until Ctrl+C; with --json too, one JSON object per line.',
+      options: [Option('follow', 'Keep showing new messages', short: 'f'), _limit],
+      examples: ['portfly chat "Online shop" -n 50', 'portfly chat shop -f', 'portfly chat shop -f --json | my-bot']),
   Command('send', 'Chat', 'send <port> <text>', 'Send a message; @user and #KEY work', sendMessage,
       aliases: ['chat send'],
       details: 'Without text, or with "-", the message is read from stdin.',
@@ -194,6 +255,22 @@ final commands = <Command>[
       readNotifications, aliases: ['notifs read', 'inbox read']),
 
   Command('open', 'App', 'open', 'Open the Portfly app (also with no command)', _open),
+  Command('upgrade', 'App', 'upgrade', 'Install the latest version of Portfly', upgrade,
+      aliases: ['update'],
+      details: 'Downloads the new version and installs it like the Upgrade button in the app. On Linux it asks for '
+          'your password; on Windows the installer runs in the background; on macOS the new version opens in Finder.',
+      options: [Option('check', "Only check, don't install")],
+      examples: ['portfly upgrade', 'portfly upgrade --check']),
+  Command('completion', 'App', 'completion <shell>', 'Tab completion for bash, zsh, fish or PowerShell', _completion,
+      details: 'Prints a script that completes commands, options and their values when you press Tab.\n'
+          'Linux packages install it for bash, zsh and fish already.',
+      examples: [
+        'echo \'source <(portfly completion bash)\' >> ~/.bashrc',
+        'echo \'source <(portfly completion zsh)\' >> ~/.zshrc',
+        'portfly completion fish > ~/.config/fish/completions/portfly.fish',
+        'portfly completion powershell >> \$PROFILE',
+      ]),
+  Command('__complete', 'App', '__complete', '', _complete, hidden: true),
   Command('help', 'App', 'help [command]', 'Help for a command', _help),
   Command('version', 'App', 'version', 'Show the version', _version),
 ];
@@ -201,11 +278,13 @@ final commands = <Command>[
 const _topics = {
   'me': 'Your account and plan',
   'status': 'What needs you now: notifications, chat, timer',
-  'ports': 'Your ports, their team and documents',
+  'ports': 'Your ports: create, team, invites, documents',
   'tasks': 'Your tasks: list, add, edit, move, done',
   'timer': 'Start and pause the timer, time reports',
   'chat': 'Read and send port chat messages',
   'notifications': 'Your notifications',
+  'upgrade': 'Install the latest version of Portfly',
+  'completion': 'Tab completion for your shell',
 };
 
 const _families = {'ports': 'Ports', 'tasks': 'Tasks', 'timer': 'Time', 'chat': 'Chat', 'notifications': 'Notifications'};
@@ -239,6 +318,54 @@ const _shortcuts = {
     if (command.name == first || command.aliases.contains(first)) return (command, 1);
   }
   return null;
+}
+
+Future<int> _completion(Context c) async {
+  final shell = c.args.require(0, 'shell: bash, zsh, fish or powershell').toLowerCase();
+  if (!completionShells.contains(shell)) throw CliError.usage('Unknown shell "$shell". Use: ${completionShells.join(', ')}.');
+  c.term.line(completionScript(shell));
+  return 0;
+}
+
+const _choices = {
+  'group': ['todo', 'progress', 'review', 'done'],
+  'priority': ['low', 'medium', 'high'],
+  'level': ['easy', 'normal', 'hard'],
+  'type': ['story', 'task', 'bug'],
+  'visibility': ['private', 'link', 'public'],
+  'status': ['track', 'risk', 'review'],
+};
+
+Future<int> _complete(Context c) async => 0;
+
+/// Tab uchun variantlar: oxirgi so'z "=" bilan keladi (bo'sh so'zni ham shell'lar yo'qotmasin).
+List<String> complete(List<String> words) {
+  final current = words.isEmpty ? '' : words.last.replaceFirst(RegExp(r'^='), '');
+  final before = words.isEmpty ? <String>[] : words.sublist(0, words.length - 1);
+  List<String> matching(Iterable<String> items) => items.where((i) => i.startsWith(current)).toSet().toList()..sort();
+  final visible = commands.where((c) => !c.hidden);
+  if (before.isEmpty) return matching(visible.map((c) => c.name.split(' ').first));
+  final found = _find(before);
+  if (found == null) return const [];
+  final (command, used) = found;
+  if (used == 1 && before.length == 1) {
+    final subs = visible.where((c) => c.name.startsWith('${command.name.split(' ').first} ') && c.name.contains(' '));
+    if (!current.startsWith('-') && subs.isNotEmpty) {
+      final words = matching(subs.map((c) => c.name.split(' ')[1]));
+      if (words.isNotEmpty || current.isNotEmpty) return words;
+    }
+  }
+  final previous = before.last;
+  if (previous.startsWith('--')) {
+    final values = _choices[previous.substring(2)];
+    if (values != null && command.valued.contains(previous.substring(2))) return matching(values);
+  }
+  if (command.name == 'completion' && before.length == used) return matching(completionShells);
+  if (command.name == 'task move' && before.length == used + 1) return matching(_choices['group']!);
+  if (current.startsWith('-')) {
+    return matching([for (final o in command.options) '--${o.name}', '--json', '--help']);
+  }
+  return const [];
 }
 
 String _mainHelp(Term t) {
@@ -285,7 +412,7 @@ String _commandHelp(Command c, Term t) {
   }
   final family = _families[c.name];
   if (family != null) {
-    final related = commands.where((o) => o.section == family && o != c).toList();
+    final related = commands.where((o) => o.section == family && o != c && !o.hidden).toList();
     final width = related.fold(0, (w, o) => o.usage.length > w ? o.usage.length : w) + 2;
     out
       ..writeln()
@@ -334,6 +461,11 @@ Future<int> openApp(List<String> args) async {
 /// Terminal buyrug'i: buyruqsiz yoki ilova argumenti (--hidden, havola) bilan — ilovani ochadi.
 Future<int> run(List<String> raw) async {
   if (raw.isEmpty || raw.first == '--hidden' || raw.first.contains('://')) return openApp(raw);
+  if (raw.first == '__complete') {
+    final items = complete(raw.sublist(1));
+    if (items.isNotEmpty) stdout.writeln(items.join('\n'));
+    return 0;
+  }
   final found = _find(raw);
   final term = Term(json: raw.contains('--json'), noColor: raw.contains('--no-color'));
   if (found == null) {

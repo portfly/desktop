@@ -50,7 +50,7 @@ lib/
   yangisi bo'lsa tepada xabar chiqadi, tugma shu kompyuterga mos faylni yuklab oladi.
 - **Kompyuter yonganda ochilish** (`autostart.dart`). Windows va Linux'da `--hidden` bilan: oyna ko'rinmaydi.
 - **Terminal buyrug'i** (`cli/`). Alohida konsol dasturi (`dart compile exe`), ilova bilan birga o'rnatiladi:
-  `portfly help`, `portfly tasks`, `portfly start UXC`, `portfly send <port> "..."`, `--json`. Buyruqsiz yoki
+  `portfly help`, `portfly tasks`, `portfly start UXC`, `portfly send <port> "..."`, `portfly upgrade`, `--json`. Buyruqsiz yoki
   `--hidden` bilan ilovani ochadi. Ilova saqlagan sessiyani o'qiydi, tokenni faqat xotirada yangilaydi.
 - **Bitta nusxa.** Ilova qayta ochilsa, ishlab turgan oyna oldinga chiqadi (debug buildda o'chiq).
 

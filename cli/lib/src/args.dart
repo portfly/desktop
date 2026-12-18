@@ -20,6 +20,7 @@ const shortNames = {
   'u': 'user',
   't': 'task',
   'd': 'desc',
+  'f': 'follow',
 };
 
 class Args {
