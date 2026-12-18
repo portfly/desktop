@@ -2200,6 +2200,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'المؤقت فوق النوافذ الأخرى';
+
+  @override
+  String get settingsDesktopTimerHint => 'أثناء تشغيل المؤقت تبقى ساعة صغيرة على الشاشة. حرّكها إلى أي مكان وبدّل المهام منها.';
+
+  @override
   String get taskScreenTitle => 'مهامي';
 
   @override
@@ -2672,4 +2678,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get taskImagesOnly => 'يمكن إرفاق الصور فقط — ارفع الملفات الأخرى في «المستندات».';
+
+  @override
+  String get timerPanelPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get timerPanelMyTasks => 'مهامي';
+
+  @override
+  String get timerPanelNoTasks => 'لا توجد مهام مفتوحة أخرى';
+
+  @override
+  String get timerPanelOpen => 'فتح المهمة';
 }

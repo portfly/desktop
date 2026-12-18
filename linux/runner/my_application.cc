@@ -6,12 +6,14 @@
 #endif
 
 #include "flutter/generated_plugin_registrant.h"
+#include "mini_panel.h"
 
 struct _MyApplication {
   GtkApplication parent_instance;
   char** dart_entrypoint_arguments;
   GtkWindow* window;
   FlMethodChannel* channel;
+  MiniPanel* mini_panel;
   gboolean hidden;
 };
 
@@ -143,6 +145,8 @@ static void my_application_activate(GApplication* application) {
       "portfly/window", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(
       self->channel, window_method_call_cb, self, nullptr);
+  self->mini_panel = mini_panel_new(
+      fl_engine_get_binary_messenger(fl_view_get_engine(view)));
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }
@@ -194,6 +198,7 @@ static void my_application_shutdown(GApplication* application) {
 static void my_application_dispose(GObject* object) {
   MyApplication* self = MY_APPLICATION(object);
   g_clear_pointer(&self->dart_entrypoint_arguments, g_strfreev);
+  g_clear_pointer(&self->mini_panel, mini_panel_free);
   g_clear_object(&self->channel);
   G_OBJECT_CLASS(my_application_parent_class)->dispose(object);
 }

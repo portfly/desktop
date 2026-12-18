@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "Das Fenster schließt sich, das Symbol neben der Uhr bleibt.",
   "settingsDesktopAutostart": "Beim Start des Computers öffnen",
   "settingsDesktopVersion": "Version {version}",
+  "settingsDesktopTimer": "Timer über anderen Fenstern",
+  "settingsDesktopTimerHint": "Solange Ihr Timer läuft, bleibt eine kleine Uhr auf dem Bildschirm. Verschieben Sie sie beliebig und wechseln Sie dort die Aufgabe.",
   "taskScreenTitle": "Meine Aufgaben",
   "taskScopeMine": "Meine",
   "taskEditTitle": "Aufgabe bearbeiten",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "Eine Aufgabe kann bis zu {count} Bilder enthalten.",
   "taskCreatedImagesFailed": "{key} erstellt, aber einige Bilder wurden nicht hochgeladen: {reason}",
   "taskSavedImagesFailed": "Gespeichert, aber einige Bilder wurden nicht aktualisiert: {reason}",
-  "taskImagesOnly": "Nur Bilder können angehängt werden – andere Dateien laden Sie unter „Dokumente“ hoch."
+  "taskImagesOnly": "Nur Bilder können angehängt werden – andere Dateien laden Sie unter „Dokumente“ hoch.",
+  "timerPanelPaused": "Pausiert",
+  "timerPanelMyTasks": "Meine Aufgaben",
+  "timerPanelNoTasks": "Keine weiteren offenen Aufgaben",
+  "timerPanelOpen": "Aufgabe öffnen"
 }

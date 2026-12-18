@@ -57,7 +57,7 @@ std::optional<PopupContent> ReadContent(const EncodableValue* arguments) {
   return content;
 }
 
-}  // namespace
+}
 
 PopupChannel::PopupChannel(flutter::BinaryMessenger* messenger)
     : channel_(messenger, "portfly/popup",

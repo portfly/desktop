@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "ウィンドウは閉じ、時計の横のアイコンは残ります。",
   "settingsDesktopAutostart": "パソコンの起動時に開く",
   "settingsDesktopVersion": "バージョン {version}",
+  "settingsDesktopTimer": "タイマーを他のウィンドウの上に表示",
+  "settingsDesktopTimerHint": "タイマーの作動中は小さな時計が画面に残ります。好きな場所に動かし、そこからタスクを切り替えられます。",
   "taskScreenTitle": "マイタスク",
   "taskScopeMine": "自分",
   "taskEditTitle": "タスクを編集",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "タスクに追加できる画像は最大 {count} 枚です。",
   "taskCreatedImagesFailed": "{key} を作成しましたが、一部の画像はアップロードされませんでした：{reason}",
   "taskSavedImagesFailed": "保存しましたが、一部の画像は更新されませんでした：{reason}",
-  "taskImagesOnly": "添付できるのは画像のみです。その他のファイルは「ドキュメント」にアップロードしてください。"
+  "taskImagesOnly": "添付できるのは画像のみです。その他のファイルは「ドキュメント」にアップロードしてください。",
+  "timerPanelPaused": "一時停止中",
+  "timerPanelMyTasks": "自分のタスク",
+  "timerPanelNoTasks": "ほかに未完了のタスクはありません",
+  "timerPanelOpen": "タスクを開く"
 }

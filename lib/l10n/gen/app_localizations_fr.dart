@@ -2119,6 +2119,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'Minuteur au-dessus des autres fenêtres';
+
+  @override
+  String get settingsDesktopTimerHint =>
+      'Pendant que votre minuteur tourne, une petite horloge reste à l\'écran. Déplacez-la où vous voulez et changez de tâche depuis elle.';
+
+  @override
   String get taskScreenTitle => 'Mes tâches';
 
   @override
@@ -2568,4 +2575,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get taskImagesOnly => 'Seules les images peuvent être jointes : téléversez les autres fichiers dans Documents.';
+
+  @override
+  String get timerPanelPaused => 'En pause';
+
+  @override
+  String get timerPanelMyTasks => 'Mes tâches';
+
+  @override
+  String get timerPanelNoTasks => 'Aucune autre tâche ouverte';
+
+  @override
+  String get timerPanelOpen => 'Ouvrir la tâche';
 }

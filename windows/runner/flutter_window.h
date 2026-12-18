@@ -6,6 +6,7 @@
 
 #include <memory>
 
+#include "mini_panel.h"
 #include "popup_channel.h"
 #include "win32_window.h"
 
@@ -33,6 +34,8 @@ class FlutterWindow : public Win32Window {
   std::unique_ptr<flutter::FlutterViewController> flutter_controller_;
 
   std::unique_ptr<PopupChannel> popups_;
+
+  std::unique_ptr<MiniPanel> mini_panel_;
 };
 
 #endif  // RUNNER_FLUTTER_WINDOW_H_

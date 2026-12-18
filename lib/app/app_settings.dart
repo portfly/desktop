@@ -12,10 +12,20 @@ class AppSettings extends ChangeNotifier {
     bool fullscreen = false,
     bool systemNotifications = true,
     bool keepInTray = true,
+    bool timerPanel = true,
     KeyValueStore? storage,
-  }) : this._(storage, themeMode, locale, localeChosen, fullscreen, systemNotifications, keepInTray);
+  }) : this._(storage, themeMode, locale, localeChosen, fullscreen, systemNotifications, keepInTray, timerPanel);
 
-  AppSettings._(this._storage, this._themeMode, this._locale, this._localeChosen, this._fullscreen, this._systemNotifications, this._keepInTray);
+  AppSettings._(
+    this._storage,
+    this._themeMode,
+    this._locale,
+    this._localeChosen,
+    this._fullscreen,
+    this._systemNotifications,
+    this._keepInTray,
+    this._timerPanel,
+  );
 
   static const defaultLocale = Locale('en');
 
@@ -49,6 +59,7 @@ class AppSettings extends ChangeNotifier {
       fullscreen: saved?['fullscreen'] == true,
       systemNotifications: saved?['systemNotifications'] != false,
       keepInTray: saved?['keepInTray'] != false,
+      timerPanel: saved?['timerPanel'] != false,
     );
   }
 
@@ -61,6 +72,7 @@ class AppSettings extends ChangeNotifier {
   bool _fullscreen;
   bool _systemNotifications;
   bool _keepInTray;
+  bool _timerPanel;
 
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
@@ -70,6 +82,15 @@ class AppSettings extends ChangeNotifier {
 
   /// X bosilganda ilova yopilmaydi, soat yonidagi belgida qoladi.
   bool get keepInTray => _keepInTray;
+
+  /// Timer yurganda hamma oynalar ustida turadigan kichik soat.
+  bool get timerPanel => _timerPanel;
+
+  bool get dark => switch (_themeMode) {
+    ThemeMode.light => false,
+    ThemeMode.dark => true,
+    ThemeMode.system => PlatformDispatcher.instance.platformBrightness == Brightness.dark,
+  };
 
   set themeMode(ThemeMode value) {
     if (value == _themeMode) return;
@@ -92,6 +113,12 @@ class AppSettings extends ChangeNotifier {
   set keepInTray(bool value) {
     if (value == _keepInTray) return;
     _keepInTray = value;
+    _save();
+  }
+
+  set timerPanel(bool value) {
+    if (value == _timerPanel) return;
+    _timerPanel = value;
     _save();
   }
 
@@ -126,6 +153,7 @@ class AppSettings extends ChangeNotifier {
       'fullscreen': _fullscreen,
       'systemNotifications': _systemNotifications,
       'keepInTray': _keepInTray,
+      'timerPanel': _timerPanel,
     });
     notifyListeners();
   }

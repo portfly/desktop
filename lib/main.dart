@@ -6,8 +6,11 @@ import 'app/desktop_integration.dart';
 import 'core/platform/app_updater.dart';
 import 'core/platform/autostart.dart';
 import 'core/storage/key_value_store.dart';
+import 'features/tasks/application/timer_panel_state.dart';
+import 'features/tasks/presentation/timer_panel_app.dart';
 
 Future<void> main(List<String> args) async {
+  if (args.contains(timerPanelArgument)) return runTimerPanel();
   WidgetsFlutterBinding.ensureInitialized();
   final hidden = args.contains(kHiddenArgument);
   final services = AppServices.create(storage: await PrefsKeyValueStore.create());

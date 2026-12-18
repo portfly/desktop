@@ -2075,6 +2075,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'Timer on top of other windows';
+
+  @override
+  String get settingsDesktopTimerHint => 'While your timer runs, a small clock stays on the screen. Move it anywhere, switch tasks from it.';
+
+  @override
   String get taskScreenTitle => 'My tasks';
 
   @override
@@ -2511,4 +2517,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taskImagesOnly => 'Only images can be attached — upload other files in Documents.';
+
+  @override
+  String get timerPanelPaused => 'Paused';
+
+  @override
+  String get timerPanelMyTasks => 'My tasks';
+
+  @override
+  String get timerPanelNoTasks => 'No other open tasks';
+
+  @override
+  String get timerPanelOpen => 'Open task';
 }

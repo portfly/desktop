@@ -140,7 +140,8 @@ Secret'larsiz ham Release chiqadi: installerlar imzosiz bo'ladi (Windows SmartSc
 ### 4. Muammo bo'lsa
 
 - **Build yiqildi** — kod tuzatilib, yana `main` ga push qilinadi. Versiya hali chiqmagani uchun build qaytadan boshlanadi,
-  raqamlarni oshirish shart emas. Vaqtinchalik xato bo'lsa: Actions → *Re-run failed jobs*.
+  raqamlarni oshirish shart emas. Vaqtinchalik xato bo'lsa: Actions → *Re-run failed jobs*. GitHub runner (ko'pincha macOS)
+  topib bermasa, `retry.yml` 5 daqiqadan keyin o'zi qayta urinadi, ko'pi bilan 2 marta; kod xatosida urinmaydi.
 - **Chiqqan versiyada xato bor** — tuzatib, yangi versiya chiqariladi.
 - **Release'siz sinov build** — Actions → Release → *Run workflow*. Installerlar artifact sifatida qoladi.
 

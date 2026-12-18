@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "Окно закроется, значок возле часов останется.",
   "settingsDesktopAutostart": "Открывать при включении компьютера",
   "settingsDesktopVersion": "Версия {version}",
+  "settingsDesktopTimer": "Таймер поверх других окон",
+  "settingsDesktopTimerHint": "Пока идёт ваш таймер, на экране остаются маленькие часы. Их можно перенести куда угодно и переключать задачи прямо из них.",
   "taskScreenTitle": "Мои задачи",
   "taskScopeMine": "Мои",
   "taskEditTitle": "Изменить задачу",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "К задаче можно прикрепить до {count} изображений.",
   "taskCreatedImagesFailed": "{key} создана, но некоторые изображения не загрузились: {reason}",
   "taskSavedImagesFailed": "Сохранено, но некоторые изображения не обновились: {reason}",
-  "taskImagesOnly": "Прикреплять можно только изображения — другие файлы загружайте в «Документы»."
+  "taskImagesOnly": "Прикреплять можно только изображения — другие файлы загружайте в «Документы».",
+  "timerPanelPaused": "На паузе",
+  "timerPanelMyTasks": "Мои задачи",
+  "timerPanelNoTasks": "Других открытых задач нет",
+  "timerPanelOpen": "Открыть задачу"
 }

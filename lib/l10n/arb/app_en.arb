@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "The window closes, the icon near the clock stays.",
   "settingsDesktopAutostart": "Open when the computer starts",
   "settingsDesktopVersion": "Version {version}",
+  "settingsDesktopTimer": "Timer on top of other windows",
+  "settingsDesktopTimerHint": "While your timer runs, a small clock stays on the screen. Move it anywhere, switch tasks from it.",
   "taskScreenTitle": "My tasks",
   "taskScopeMine": "Mine",
   "taskEditTitle": "Edit task",
@@ -739,6 +741,10 @@
   "taskCreatedImagesFailed": "{key} created, but some images were not uploaded: {reason}",
   "taskSavedImagesFailed": "Saved, but some images were not updated: {reason}",
   "taskImagesOnly": "Only images can be attached — upload other files in Documents.",
+  "timerPanelPaused": "Paused",
+  "timerPanelMyTasks": "My tasks",
+  "timerPanelNoTasks": "No other open tasks",
+  "timerPanelOpen": "Open task",
   "@minutesAgo": {
     "placeholders": {
       "count": {

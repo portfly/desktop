@@ -149,5 +149,7 @@
   "settingsDesktopTray": "Keep running after closing",
   "settingsDesktopTrayHint": "The window closes, the icon near the clock stays.",
   "settingsDesktopAutostart": "Open when the computer starts",
-  "settingsDesktopVersion": "Version {version}"
+  "settingsDesktopVersion": "Version {version}",
+  "settingsDesktopTimer": "Timer on top of other windows",
+  "settingsDesktopTimerHint": "While your timer runs, a small clock stays on the screen. Move it anywhere, switch tasks from it."
 }

@@ -2176,6 +2176,13 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'Таймер поверх других окон';
+
+  @override
+  String get settingsDesktopTimerHint =>
+      'Пока идёт ваш таймер, на экране остаются маленькие часы. Их можно перенести куда угодно и переключать задачи прямо из них.';
+
+  @override
   String get taskScreenTitle => 'Мои задачи';
 
   @override
@@ -2634,4 +2641,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get taskImagesOnly => 'Прикреплять можно только изображения — другие файлы загружайте в «Документы».';
+
+  @override
+  String get timerPanelPaused => 'На паузе';
+
+  @override
+  String get timerPanelMyTasks => 'Мои задачи';
+
+  @override
+  String get timerPanelNoTasks => 'Других открытых задач нет';
+
+  @override
+  String get timerPanelOpen => 'Открыть задачу';
 }

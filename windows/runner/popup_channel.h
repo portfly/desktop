@@ -25,4 +25,4 @@ class PopupChannel {
   PopupStack popups_;
 };
 
-#endif  // RUNNER_POPUP_CHANNEL_H_
+#endif

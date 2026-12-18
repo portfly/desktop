@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "窗口会关闭，时钟旁边的图标会保留。",
   "settingsDesktopAutostart": "开机时打开",
   "settingsDesktopVersion": "版本 {version}",
+  "settingsDesktopTimer": "计时器置于其他窗口之上",
+  "settingsDesktopTimerHint": "计时器运行时，屏幕上会保留一个小时钟。可随意拖动，并可从中切换任务。",
   "taskScreenTitle": "我的任务",
   "taskScopeMine": "我的",
   "taskEditTitle": "编辑任务",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "每个任务最多可添加 {count} 张图片。",
   "taskCreatedImagesFailed": "{key} 已创建，但部分图片未能上传：{reason}",
   "taskSavedImagesFailed": "已保存，但部分图片未能更新：{reason}",
-  "taskImagesOnly": "只能附加图片，其他文件请上传到“文档”。"
+  "taskImagesOnly": "只能附加图片，其他文件请上传到“文档”。",
+  "timerPanelPaused": "已暂停",
+  "timerPanelMyTasks": "我的任务",
+  "timerPanelNoTasks": "没有其他未完成的任务",
+  "timerPanelOpen": "打开任务"
 }

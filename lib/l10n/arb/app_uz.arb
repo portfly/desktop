@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "Oyna yopiladi, soat yonidagi belgi qoladi.",
   "settingsDesktopAutostart": "Kompyuter yonganda ochilsin",
   "settingsDesktopVersion": "Versiya: {version}",
+  "settingsDesktopTimer": "Timer boshqa oynalar ustida",
+  "settingsDesktopTimerHint": "Timeringiz yurganda ekranda kichik soat turadi. Uni istalgan joyga surish va undan vazifani almashtirish mumkin.",
   "taskScreenTitle": "Vazifalarim",
   "taskScopeMine": "Meniki",
   "taskEditTitle": "Vazifani tahrirlash",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "Vazifaga {count} tagacha rasm biriktirish mumkin.",
   "taskCreatedImagesFailed": "{key} yaratildi, lekin ba'zi rasmlar yuklanmadi: {reason}",
   "taskSavedImagesFailed": "Saqlandi, lekin ba'zi rasmlar yangilanmadi: {reason}",
-  "taskImagesOnly": "Faqat rasm biriktirish mumkin — boshqa fayllarni “Hujjatlar”ga yuklang."
+  "taskImagesOnly": "Faqat rasm biriktirish mumkin — boshqa fayllarni “Hujjatlar”ga yuklang.",
+  "timerPanelPaused": "Pauzada",
+  "timerPanelMyTasks": "Mening vazifalarim",
+  "timerPanelNoTasks": "Boshqa ochiq vazifa yo'q",
+  "timerPanelOpen": "Vazifani ochish"
 }

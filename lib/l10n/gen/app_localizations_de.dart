@@ -2080,6 +2080,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'Timer über anderen Fenstern';
+
+  @override
+  String get settingsDesktopTimerHint =>
+      'Solange Ihr Timer läuft, bleibt eine kleine Uhr auf dem Bildschirm. Verschieben Sie sie beliebig und wechseln Sie dort die Aufgabe.';
+
+  @override
   String get taskScreenTitle => 'Meine Aufgaben';
 
   @override
@@ -2522,4 +2529,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get taskImagesOnly => 'Nur Bilder können angehängt werden – andere Dateien laden Sie unter „Dokumente“ hoch.';
+
+  @override
+  String get timerPanelPaused => 'Pausiert';
+
+  @override
+  String get timerPanelMyTasks => 'Meine Aufgaben';
+
+  @override
+  String get timerPanelNoTasks => 'Keine weiteren offenen Aufgaben';
+
+  @override
+  String get timerPanelOpen => 'Aufgabe öffnen';
 }

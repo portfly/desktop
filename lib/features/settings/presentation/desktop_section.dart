@@ -57,6 +57,13 @@ class _DesktopSectionState extends State<DesktopSection> {
           value: settings.systemNotifications,
           onChanged: (value) => settings.systemNotifications = value,
         ),
+        const SizedBox(height: 8),
+        ToggleRow(
+          label: l10n.settingsDesktopTimer,
+          hint: l10n.settingsDesktopTimerHint,
+          value: settings.timerPanel,
+          onChanged: (value) => settings.timerPanel = value,
+        ),
         if (tray != null)
           ValueListenableBuilder(
             valueListenable: tray,

@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "Pencere kapanır, saatin yanındaki simge kalır.",
   "settingsDesktopAutostart": "Bilgisayar açılınca başlat",
   "settingsDesktopVersion": "Sürüm {version}",
+  "settingsDesktopTimer": "Diğer pencerelerin üstünde zamanlayıcı",
+  "settingsDesktopTimerHint": "Zamanlayıcınız çalışırken ekranda küçük bir saat kalır. İstediğiniz yere taşıyın, görevleri oradan değiştirin.",
   "taskScreenTitle": "Görevlerim",
   "taskScopeMine": "Benim",
   "taskEditTitle": "Görevi düzenle",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "Bir göreve en fazla {count} görsel eklenebilir.",
   "taskCreatedImagesFailed": "{key} oluşturuldu, ancak bazı görseller yüklenemedi: {reason}",
   "taskSavedImagesFailed": "Kaydedildi, ancak bazı görseller güncellenemedi: {reason}",
-  "taskImagesOnly": "Yalnızca görsel eklenebilir — diğer dosyaları Belgeler'e yükleyin."
+  "taskImagesOnly": "Yalnızca görsel eklenebilir — diğer dosyaları Belgeler'e yükleyin.",
+  "timerPanelPaused": "Duraklatıldı",
+  "timerPanelMyTasks": "Görevlerim",
+  "timerPanelNoTasks": "Başka açık görev yok",
+  "timerPanelOpen": "Görevi aç"
 }

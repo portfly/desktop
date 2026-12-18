@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "La fenêtre se ferme, l’icône près de l’horloge reste.",
   "settingsDesktopAutostart": "Ouvrir au démarrage de l’ordinateur",
   "settingsDesktopVersion": "Version {version}",
+  "settingsDesktopTimer": "Minuteur au-dessus des autres fenêtres",
+  "settingsDesktopTimerHint": "Pendant que votre minuteur tourne, une petite horloge reste à l'écran. Déplacez-la où vous voulez et changez de tâche depuis elle.",
   "taskScreenTitle": "Mes tâches",
   "taskScopeMine": "Les miennes",
   "taskEditTitle": "Modifier la tâche",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "Une tâche peut contenir jusqu’à {count} images.",
   "taskCreatedImagesFailed": "{key} créée, mais certaines images n’ont pas été téléversées : {reason}",
   "taskSavedImagesFailed": "Enregistré, mais certaines images n’ont pas été mises à jour : {reason}",
-  "taskImagesOnly": "Seules les images peuvent être jointes : téléversez les autres fichiers dans Documents."
+  "taskImagesOnly": "Seules les images peuvent être jointes : téléversez les autres fichiers dans Documents.",
+  "timerPanelPaused": "En pause",
+  "timerPanelMyTasks": "Mes tâches",
+  "timerPanelNoTasks": "Aucune autre tâche ouverte",
+  "timerPanelOpen": "Ouvrir la tâche"
 }

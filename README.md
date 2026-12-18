@@ -40,6 +40,10 @@ lib/
 - **Xabarnomalar** (`system_notifier.dart`, `desktop_alerts.dart`). Windows va macOS'da burchakda chiqadigan o'z oynachamiz:
   rasmini `popup_painter.dart` chizadi, oynani `windows/runner/toast_popup.cpp` va `macos/Runner/ToastPopup.swift` ko'rsatadi, ruxsat
   so'ralmaydi. Linux'da tizimniki (D-Bus), chunki Wayland oynani burchakka qo'ydirmaydi. Bildirishnomalar va chat xabarlari, oyna oldinda bo'lsa ham; faqat ko'z oldida ochiq chat jim turadi. Chat belgilashi (@) ikki marta chiqmaydi, bitta port xabarlari bitta xabarnomada almashadi.
+- **Timer panelchasi** (`timer_panel.dart`, `timer_panel_app.dart`). O'z timerim yursa hamma oynalar ustida kichik soat
+  chiqadi; ostida ochiq vazifalarim, ▶ bilan timer o'sha vazifaga o'tadi. Panelcha alohida Flutter dvigatelida ishlaydi
+  (`--mini-panel`), ishni asosiy ilova qiladi, xabarlar `portfly/mini` kanalida. Oyna: `windows/runner/mini_panel.cpp`,
+  `linux/runner/mini_panel.cc`, `macos/Runner/MiniPanel.swift`. Wayland'da doim ustida turmasligi mumkin.
 - **Yangi versiya** (`update_checker.dart`). Ochilganda va har 6 soatda `https://portfly.me/releases/desktop.json`;
   yangisi bo'lsa tepada xabar chiqadi, tugma shu kompyuterga mos faylni yuklab oladi.
 - **Kompyuter yonganda ochilish** (`autostart.dart`). Windows va Linux'da `--hidden` bilan: oyna ko'rinmaydi.

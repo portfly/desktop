@@ -4,6 +4,7 @@ import ServiceManagement
 
 class MainFlutterWindow: NSWindow {
   private var popups: PopupChannel?
+  private var miniPanel: MiniPanel?
 
   override func awakeFromNib() {
     let flutterViewController = FlutterViewController()
@@ -14,6 +15,7 @@ class MainFlutterWindow: NSWindow {
     RegisterGeneratedPlugins(registry: flutterViewController)
     registerAutostart(flutterViewController.engine.binaryMessenger)
     popups = PopupChannel(flutterViewController.engine.binaryMessenger)
+    miniPanel = MiniPanel(flutterViewController.engine.binaryMessenger)
 
     super.awakeFromNib()
   }

@@ -126,5 +126,9 @@
   "taskImagesLimit": "A task can have up to {count} images.",
   "taskCreatedImagesFailed": "{key} created, but some images were not uploaded: {reason}",
   "taskSavedImagesFailed": "Saved, but some images were not updated: {reason}",
-  "taskImagesOnly": "Only images can be attached — upload other files in Documents."
+  "taskImagesOnly": "Only images can be attached — upload other files in Documents.",
+  "timerPanelPaused": "Paused",
+  "timerPanelMyTasks": "My tasks",
+  "timerPanelNoTasks": "No other open tasks",
+  "timerPanelOpen": "Open task"
 }

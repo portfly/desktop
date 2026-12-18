@@ -28,6 +28,8 @@ bool FlutterWindow::OnCreate() {
   RegisterPlugins(flutter_controller_->engine());
   popups_ = std::make_unique<PopupChannel>(
       flutter_controller_->engine()->messenger());
+  mini_panel_ = std::make_unique<MiniPanel>(
+      flutter_controller_->engine()->messenger());
   SetChildContent(flutter_controller_->view()->GetNativeWindow());
 
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -43,6 +45,7 @@ bool FlutterWindow::OnCreate() {
 }
 
 void FlutterWindow::OnDestroy() {
+  mini_panel_ = nullptr;
   popups_ = nullptr;
   if (flutter_controller_) {
     flutter_controller_ = nullptr;

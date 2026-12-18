@@ -3777,6 +3777,18 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String settingsDesktopVersion(String version);
 
+  /// No description provided for @settingsDesktopTimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer on top of other windows'**
+  String get settingsDesktopTimer;
+
+  /// No description provided for @settingsDesktopTimerHint.
+  ///
+  /// In en, this message translates to:
+  /// **'While your timer runs, a small clock stays on the screen. Move it anywhere, switch tasks from it.'**
+  String get settingsDesktopTimerHint;
+
   /// No description provided for @taskScreenTitle.
   ///
   /// In en, this message translates to:
@@ -4544,6 +4556,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only images can be attached — upload other files in Documents.'**
   String get taskImagesOnly;
+
+  /// No description provided for @timerPanelPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get timerPanelPaused;
+
+  /// No description provided for @timerPanelMyTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'My tasks'**
+  String get timerPanelMyTasks;
+
+  /// No description provided for @timerPanelNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No other open tasks'**
+  String get timerPanelNoTasks;
+
+  /// No description provided for @timerPanelOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open task'**
+  String get timerPanelOpen;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

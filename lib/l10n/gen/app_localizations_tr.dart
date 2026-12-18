@@ -2075,6 +2075,12 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'Diğer pencerelerin üstünde zamanlayıcı';
+
+  @override
+  String get settingsDesktopTimerHint => 'Zamanlayıcınız çalışırken ekranda küçük bir saat kalır. İstediğiniz yere taşıyın, görevleri oradan değiştirin.';
+
+  @override
   String get taskScreenTitle => 'Görevlerim';
 
   @override
@@ -2512,4 +2518,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get taskImagesOnly => 'Yalnızca görsel eklenebilir — diğer dosyaları Belgeler\'e yükleyin.';
+
+  @override
+  String get timerPanelPaused => 'Duraklatıldı';
+
+  @override
+  String get timerPanelMyTasks => 'Görevlerim';
+
+  @override
+  String get timerPanelNoTasks => 'Başka açık görev yok';
+
+  @override
+  String get timerPanelOpen => 'Görevi aç';
 }

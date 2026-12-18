@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "창은 닫히고 시계 옆 아이콘은 남습니다.",
   "settingsDesktopAutostart": "컴퓨터가 켜질 때 열기",
   "settingsDesktopVersion": "버전 {version}",
+  "settingsDesktopTimer": "다른 창 위에 타이머 표시",
+  "settingsDesktopTimerHint": "타이머가 실행되는 동안 작은 시계가 화면에 남습니다. 원하는 곳으로 옮기고 여기서 작업을 전환할 수 있습니다.",
   "taskScreenTitle": "내 작업",
   "taskScopeMine": "내 것",
   "taskEditTitle": "작업 수정",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "작업에는 이미지를 최대 {count}개까지 첨부할 수 있어요.",
   "taskCreatedImagesFailed": "{key} 작업을 만들었지만 일부 이미지는 업로드되지 않았어요: {reason}",
   "taskSavedImagesFailed": "저장했지만 일부 이미지는 업데이트되지 않았어요: {reason}",
-  "taskImagesOnly": "이미지만 첨부할 수 있어요. 다른 파일은 문서에 업로드하세요."
+  "taskImagesOnly": "이미지만 첨부할 수 있어요. 다른 파일은 문서에 업로드하세요.",
+  "timerPanelPaused": "일시 정지됨",
+  "timerPanelMyTasks": "내 작업",
+  "timerPanelNoTasks": "다른 진행 중인 작업이 없습니다",
+  "timerPanelOpen": "작업 열기"
 }

@@ -2066,6 +2066,12 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => '计时器置于其他窗口之上';
+
+  @override
+  String get settingsDesktopTimerHint => '计时器运行时，屏幕上会保留一个小时钟。可随意拖动，并可从中切换任务。';
+
+  @override
   String get taskScreenTitle => '我的任务';
 
   @override
@@ -2502,4 +2508,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get taskImagesOnly => '只能附加图片，其他文件请上传到“文档”。';
+
+  @override
+  String get timerPanelPaused => '已暂停';
+
+  @override
+  String get timerPanelMyTasks => '我的任务';
+
+  @override
+  String get timerPanelNoTasks => '没有其他未完成的任务';
+
+  @override
+  String get timerPanelOpen => '打开任务';
 }

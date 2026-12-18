@@ -55,7 +55,7 @@ HBITMAP CreateBitmap(const PopupContent& content) {
   return bitmap;
 }
 
-}  // namespace
+}
 
 struct PopupStack::Popup {
   ~Popup() {

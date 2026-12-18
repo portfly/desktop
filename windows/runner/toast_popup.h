@@ -53,4 +53,4 @@ class PopupStack {
   std::vector<std::unique_ptr<Popup>> popups_;
 };
 
-#endif  // RUNNER_TOAST_POPUP_H_
+#endif

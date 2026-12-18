@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+- While your timer runs, a small clock stays on top of other windows. It is faint until you point at it, can be moved anywhere and resized, and lists your open tasks so you can switch with one click. Turn it off in Settings → On this computer.
+
 ## 1.0.4
 
 - On Windows and macOS, notifications are now Portfly's own cards in the corner of the screen, with the sender's photo. They need no permission.

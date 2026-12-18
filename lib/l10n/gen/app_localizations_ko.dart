@@ -2066,6 +2066,12 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => '다른 창 위에 타이머 표시';
+
+  @override
+  String get settingsDesktopTimerHint => '타이머가 실행되는 동안 작은 시계가 화면에 남습니다. 원하는 곳으로 옮기고 여기서 작업을 전환할 수 있습니다.';
+
+  @override
   String get taskScreenTitle => '내 작업';
 
   @override
@@ -2502,4 +2508,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get taskImagesOnly => '이미지만 첨부할 수 있어요. 다른 파일은 문서에 업로드하세요.';
+
+  @override
+  String get timerPanelPaused => '일시 정지됨';
+
+  @override
+  String get timerPanelMyTasks => '내 작업';
+
+  @override
+  String get timerPanelNoTasks => '다른 진행 중인 작업이 없습니다';
+
+  @override
+  String get timerPanelOpen => '작업 열기';
 }

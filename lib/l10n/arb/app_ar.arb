@@ -611,6 +611,8 @@
   "settingsDesktopTrayHint": "تُغلق النافذة وتبقى الأيقونة بجانب الساعة.",
   "settingsDesktopAutostart": "الفتح عند تشغيل الكمبيوتر",
   "settingsDesktopVersion": "الإصدار {version}",
+  "settingsDesktopTimer": "المؤقت فوق النوافذ الأخرى",
+  "settingsDesktopTimerHint": "أثناء تشغيل المؤقت تبقى ساعة صغيرة على الشاشة. حرّكها إلى أي مكان وبدّل المهام منها.",
   "taskScreenTitle": "مهامي",
   "taskScopeMine": "مهامي",
   "taskEditTitle": "تعديل المهمة",
@@ -738,5 +740,9 @@
   "taskImagesLimit": "الحد الأقصى لصور المهمة هو {count}.",
   "taskCreatedImagesFailed": "تم إنشاء {key}، لكن بعض الصور لم تُرفع: {reason}",
   "taskSavedImagesFailed": "تم الحفظ، لكن بعض الصور لم تُحدَّث: {reason}",
-  "taskImagesOnly": "يمكن إرفاق الصور فقط — ارفع الملفات الأخرى في «المستندات»."
+  "taskImagesOnly": "يمكن إرفاق الصور فقط — ارفع الملفات الأخرى في «المستندات».",
+  "timerPanelPaused": "متوقف مؤقتًا",
+  "timerPanelMyTasks": "مهامي",
+  "timerPanelNoTasks": "لا توجد مهام مفتوحة أخرى",
+  "timerPanelOpen": "فتح المهمة"
 }

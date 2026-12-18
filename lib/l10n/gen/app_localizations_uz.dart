@@ -2075,6 +2075,12 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'Timer boshqa oynalar ustida';
+
+  @override
+  String get settingsDesktopTimerHint => 'Timeringiz yurganda ekranda kichik soat turadi. Uni istalgan joyga surish va undan vazifani almashtirish mumkin.';
+
+  @override
   String get taskScreenTitle => 'Vazifalarim';
 
   @override
@@ -2512,4 +2518,16 @@ class AppLocalizationsUz extends AppLocalizations {
 
   @override
   String get taskImagesOnly => 'Faqat rasm biriktirish mumkin — boshqa fayllarni “Hujjatlar”ga yuklang.';
+
+  @override
+  String get timerPanelPaused => 'Pauzada';
+
+  @override
+  String get timerPanelMyTasks => 'Mening vazifalarim';
+
+  @override
+  String get timerPanelNoTasks => 'Boshqa ochiq vazifa yo\'q';
+
+  @override
+  String get timerPanelOpen => 'Vazifani ochish';
 }

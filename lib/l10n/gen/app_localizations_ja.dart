@@ -2066,6 +2066,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get settingsDesktopTimer => 'タイマーを他のウィンドウの上に表示';
+
+  @override
+  String get settingsDesktopTimerHint => 'タイマーの作動中は小さな時計が画面に残ります。好きな場所に動かし、そこからタスクを切り替えられます。';
+
+  @override
   String get taskScreenTitle => 'マイタスク';
 
   @override
@@ -2502,4 +2508,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get taskImagesOnly => '添付できるのは画像のみです。その他のファイルは「ドキュメント」にアップロードしてください。';
+
+  @override
+  String get timerPanelPaused => '一時停止中';
+
+  @override
+  String get timerPanelMyTasks => '自分のタスク';
+
+  @override
+  String get timerPanelNoTasks => 'ほかに未完了のタスクはありません';
+
+  @override
+  String get timerPanelOpen => 'タスクを開く';
 }
