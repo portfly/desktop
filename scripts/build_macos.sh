@@ -34,6 +34,10 @@ if [ -n "${SPARKLE_PUBLIC_ED_KEY:-}" ]; then
   /usr/libexec/PlistBuddy -c "Add :SUPublicEDKey string $SPARKLE_PUBLIC_ED_KEY" "$APP/Contents/Info.plist"
 fi
 
+# --- Terminal buyrug'i: Contents/Resources/bin/portfly (ilova imzosidan oldin alohida imzolanadi) ----
+CLI="$APP/Contents/Resources/bin/$BINARY"
+build_cli "$CLI"
+
 # --- Sertifikat (CI): vaqtinchalik keychain ------------------------------------------------
 KEYCHAIN=""
 cleanup() { if [ -n "$KEYCHAIN" ]; then security delete-keychain "$KEYCHAIN" 2>/dev/null || true; fi; }
@@ -56,6 +60,7 @@ fi
 SIGNED=0
 if [ -n "${MACOS_SIGN_IDENTITY:-}" ]; then
   log "Imzolash: $MACOS_SIGN_IDENTITY"
+  codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$CLI"
   # Hardened runtime — notarizatsiya talabi; ichki framework'lar (Flutter, Sparkle) ham imzolanadi
   codesign --force --deep --options runtime --timestamp \
     --entitlements macos/Runner/Release.entitlements \
@@ -64,6 +69,7 @@ if [ -n "${MACOS_SIGN_IDENTITY:-}" ]; then
   SIGNED=1
 else
   echo "MACOS_SIGN_IDENTITY yo'q — imzolanmagan build (Gatekeeper ogohlantiradi)"
+  codesign --force --sign - "$CLI"
 fi
 
 # --- DMG: Applications'ga sudrab tashlash oynasi -------------------------------------------

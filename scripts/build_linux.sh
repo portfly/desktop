@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linux: .deb (/opt/portfly, /usr/bin symlink, .desktop, ikonka) va AppImage -> dist/
+# Linux: .deb (/opt/portfly, /usr/bin/portfly — terminal buyrug'i, .desktop, ikonka) va AppImage -> dist/
 #
 #   ./scripts/build_linux.sh
 #
@@ -25,6 +25,7 @@ flutter pub get
 flutter build linux --release ${DART_DEFINES[@]+"${DART_DEFINES[@]}"}
 BUNDLE="$ROOT/build/linux/$FLUTTER_ARCH/release/bundle"
 [ -x "$BUNDLE/$BINARY" ] || { echo "Bundle topilmadi: $BUNDLE" >&2; exit 1; }
+build_cli "$BUNDLE/bin/$BINARY"
 
 STAGE="$ROOT/build/installers/linux"
 rm -rf "$STAGE"
@@ -36,7 +37,7 @@ PKG="$STAGE/deb"
 log ".deb $DEB_VERSION ($DEB_ARCH)"
 mkdir -p "$PKG/DEBIAN" "$PKG/opt/$BINARY" "$PKG/usr/bin" "$PKG/usr/share/applications"
 cp -a "$BUNDLE/." "$PKG/opt/$BINARY/"
-ln -s "/opt/$BINARY/$BINARY" "$PKG/usr/bin/$BINARY"
+ln -s "/opt/$BINARY/bin/$BINARY" "$PKG/usr/bin/$BINARY"
 install -m 0644 installers/linux/$APP_ID.desktop "$PKG/usr/share/applications/$APP_ID.desktop"
 mkdir -p "$PKG/usr/share/metainfo"
 sed -e "s|@VERSION@|$VERSION|" -e "s|@DATE@|$(date -u +%Y-%m-%d)|" installers/linux/$APP_ID.metainfo.xml.in > "$PKG/usr/share/metainfo/$APP_ID.metainfo.xml"

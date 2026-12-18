@@ -104,35 +104,46 @@ begin
   Result := Pos(';' + Uppercase(Dir) + ';', ';' + Uppercase(Paths) + ';');
 end;
 
+function RemovePathEntry(Paths, Dir: String): String;
+var
+  At: Integer;
+begin
+  Result := Paths;
+  At := PathEntryPos(Result, Dir);
+  while At > 0 do
+  begin
+    if At > 1 then
+      Delete(Result, At - 1, Length(Dir) + 1)
+    else
+      Delete(Result, 1, Length(Dir) + 1);
+    At := PathEntryPos(Result, Dir);
+  end;
+end;
+
 procedure AddAppToPath;
 var
   Paths, Dir: String;
 begin
-  Dir := ExpandConstant('{app}');
+  Dir := ExpandConstant('{app}\bin');
   if not RegQueryStringValue(EnvRoot, EnvKey, 'Path', Paths) then
     Paths := '';
-  if PathEntryPos(Paths, Dir) > 0 then
-    exit;
-  if (Paths <> '') and (Copy(Paths, Length(Paths), 1) <> ';') then
-    Paths := Paths + ';';
-  RegWriteExpandStringValue(EnvRoot, EnvKey, 'Path', Paths + Dir);
+  Paths := RemovePathEntry(Paths, ExpandConstant('{app}'));
+  if PathEntryPos(Paths, Dir) = 0 then
+  begin
+    if (Paths <> '') and (Copy(Paths, Length(Paths), 1) <> ';') then
+      Paths := Paths + ';';
+    Paths := Paths + Dir;
+  end;
+  RegWriteExpandStringValue(EnvRoot, EnvKey, 'Path', Paths);
 end;
 
 procedure RemoveAppFromPath;
 var
-  Paths, Dir: String;
-  At: Integer;
+  Paths: String;
 begin
-  Dir := ExpandConstant('{app}');
   if not RegQueryStringValue(EnvRoot, EnvKey, 'Path', Paths) then
     exit;
-  At := PathEntryPos(Paths, Dir);
-  if At = 0 then
-    exit;
-  if At > 1 then
-    Delete(Paths, At - 1, Length(Dir) + 1)
-  else
-    Delete(Paths, 1, Length(Dir) + 1);
+  Paths := RemovePathEntry(RemovePathEntry(Paths, ExpandConstant('{app}\bin')), ExpandConstant('{app}'));
   RegWriteExpandStringValue(EnvRoot, EnvKey, 'Path', Paths);
 end;
 

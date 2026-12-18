@@ -1,0 +1,13 @@
+name: portfly_cli
+description: Portfly terminal command.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  http: ^1.6.0
+  path: ^1.9.1
+dev_dependencies:
+  test: ^1.34.0

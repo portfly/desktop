@@ -35,5 +35,14 @@ generate_icons() {
   if [ "${1:-}" != "--no-launcher" ]; then dart run flutter_launcher_icons; fi
 }
 
+# Terminal buyrug'i (cli/): alohida konsol dasturi, ilova bilan birga o'rnatiladi
+build_cli() {
+  log "portfly CLI"
+  local defines=("-DAPP_VERSION=$VERSION")
+  if [ -n "${API_URL:-}" ]; then defines+=("-DAPI_URL=$API_URL"); fi
+  mkdir -p "$(dirname "$1")"
+  (cd "$ROOT/cli" && dart pub get && dart compile exe bin/portfly.dart -o "$1" "${defines[@]}")
+}
+
 mkdir -p "$DIST"
 log "$APP_NAME $VERSION (build $BUILD_NUMBER)"

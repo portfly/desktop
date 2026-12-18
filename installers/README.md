@@ -47,8 +47,8 @@ Talab: Flutter, Visual Studio (C++ desktop va "C++ ATL" — tizim xabarnomalari 
 - Start menyu va ish stoli yorlig'i (ish stoli — o'rnatishda belgilanadigan katakcha, odatiy yoqilgan), uninstaller
   ("Ilovalar va xususiyatlar"), ilova ikonkasi.
 - Odatiy o'rnatish — joriy foydalanuvchi uchun (administrator kerak emas); o'rnatuvchida "barcha foydalanuvchilar" ni tanlash mumkin.
-- Ilova papkasi PATH'ga qo'shiladi (joriy foydalanuvchi yoki tizim PATH'i), shuning uchun CMD/PowerShell'da `portfly` yozilsa ochiladi;
-  o'chirilganda PATH'dan olib tashlanadi.
+- Terminal buyrug'i `{app}\bin\portfly.exe`: shu papka PATH'ga qo'shiladi (joriy foydalanuvchi yoki tizim PATH'i), CMD va
+  PowerShell'da `portfly help`. 1.0.14 qo'shgan `{app}` yozuvi olib tashlanadi; o'chirilganda ikkalasi ham PATH'dan ketadi.
 - **Portable**: zip ochiladi va `Portfly\portfly.exe` ishga tushiriladi, o'rnatish kerak emas. Ma'lumotlar baribir
   `%APPDATA%\Portfly` da turadi (1.0.7 gacha `%APPDATA%\me.portfly\Portfly`, birinchi ochilishda ko'chiriladi).
 - **Yangilash**: `AppId` o'zgarmaydi — yangi installer avvalgi versiyani topadi, ishlab turgan ilovani yopadi va
@@ -60,6 +60,10 @@ Talab: Flutter, Visual Studio (C++ desktop va "C++ ATL" — tizim xabarnomalari 
 Talab: Xcode, CocoaPods, `brew install create-dmg`, Python + Pillow.
 
 DMG oynasi: ilova ikonkasi va `Applications` papkasiga havola — sudrab tashlab o'rnatiladi.
+
+Terminal buyrug'i ilova ichida: `Portfly.app/Contents/Resources/bin/portfly` (ilovadan oldin alohida imzolanadi). Ilova
+sandbox'da, PATH'ga o'zi qo'sha olmaydi:
+`sudo ln -sf /Applications/Portfly.app/Contents/Resources/bin/portfly /usr/local/bin/portfly`.
 
 Imzolash va notarizatsiya (berilmasa — imzosiz build, Gatekeeper ogohlantiradi):
 
@@ -78,10 +82,11 @@ Talab: Flutter, `clang cmake ninja-build pkg-config libgtk-3-dev`
 , `dpkg-deb`, Python + Pillow. `appimagetool`
 birinchi ishga tushirishda `build/tools/` ga yuklab olinadi (yoki `APPIMAGETOOL=<yo'l>`).
 
-- `.deb`: ilova `/opt/portfly`, buyruq `/usr/bin/portfly` (symlink), menyu yorlig'i
+- `.deb`: ilova `/opt/portfly`, terminal buyrug'i `/opt/portfly/bin/portfly` (`/usr/bin/portfly` symlink), menyu yorlig'i
   `/usr/share/applications/me.portfly.app.desktop`, ikonkalar `/usr/share/icons/hicolor/*/apps/`.
   O'rnatish: `sudo apt install ./dist/portfly_*.deb`. Yangilanganda fonda turgan eski nusxa yopiladi (`postinst`).
-- AppImage: o'rnatishsiz ishga tushadi — `chmod +x Portfly-*.AppImage && ./Portfly-*.AppImage`.
+- AppImage: o'rnatishsiz ishga tushadi — `chmod +x Portfly-*.AppImage && ./Portfly-*.AppImage`; buyruq bilan
+  (`./Portfly-*.AppImage tasks`) terminal buyrug'i ishlaydi.
   GStreamer AppImage ichida yo'q — tizimda bo'lishi kerak (Ubuntu/Fedora desktop'da odatda o'rnatilgan).
 
 ## Chiqarish (GitHub Release)

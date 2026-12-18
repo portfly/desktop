@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.15
+
+- Portfly now works from the terminal. Type `portfly help` to see the commands: your tasks, ports, timer, time reports, chat and notifications. Add `--json` to use the output in scripts and other programs.
+- `portfly` with no command still opens the app.
+- On Windows the command works in CMD and PowerShell after installing. Open a new terminal window first.
+- On macOS, link the command once: `sudo ln -sf /Applications/Portfly.app/Contents/Resources/bin/portfly /usr/local/bin/portfly`.
+
 ## 1.0.14
 
 - On Windows, typing `portfly` in CMD or PowerShell opens Portfly. Open a new terminal window after installing.

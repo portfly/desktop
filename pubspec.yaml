@@ -2,7 +2,7 @@ name: portfly
 description: "Portfly for Windows, macOS and Linux: tasks, team and portfolio."
 publish_to: 'none'
 
-version: 1.0.14+17
+version: 1.0.15+18
 
 environment:
   sdk: ^3.13.4

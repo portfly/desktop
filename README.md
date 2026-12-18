@@ -49,6 +49,9 @@ lib/
 - **Yangi versiya** (`update_checker.dart`). Ochilganda va har 6 soatda `https://portfly.me/releases/desktop.json`;
   yangisi bo'lsa tepada xabar chiqadi, tugma shu kompyuterga mos faylni yuklab oladi.
 - **Kompyuter yonganda ochilish** (`autostart.dart`). Windows va Linux'da `--hidden` bilan: oyna ko'rinmaydi.
+- **Terminal buyrug'i** (`cli/`). Alohida konsol dasturi (`dart compile exe`), ilova bilan birga o'rnatiladi:
+  `portfly help`, `portfly tasks`, `portfly start UXC`, `portfly send <port> "..."`, `--json`. Buyruqsiz yoki
+  `--hidden` bilan ilovani ochadi. Ilova saqlagan sessiyani o'qiydi, tokenni faqat xotirada yangilaydi.
 - **Bitta nusxa.** Ilova qayta ochilsa, ishlab turgan oyna oldinga chiqadi (debug buildda o'chiq).
 
 ## Qoidalar

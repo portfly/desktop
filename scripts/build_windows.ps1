@@ -52,6 +52,20 @@ Invoke-Checked 'flutter' (@('build', 'windows', '--release') + $defines)
 $Release = Join-Path $Root 'build\windows\x64\runner\Release'
 if (-not (Test-Path (Join-Path $Release 'portfly.exe'))) { throw "Build topilmadi: $Release" }
 
+# --- Terminal buyrug'i (cli\) — {app}\bin\portfly.exe, PATH'ga installer qo'shadi --------------
+Log 'portfly CLI'
+$cliDefines = @("-DAPP_VERSION=$Version")
+if ($env:API_URL) { $cliDefines += "-DAPI_URL=$($env:API_URL)" }
+$Cli = Join-Path $Release 'bin\portfly.exe'
+New-Item -ItemType Directory -Force -Path (Split-Path $Cli) | Out-Null
+Push-Location (Join-Path $Root 'cli')
+try {
+    Invoke-Checked 'dart' @('pub', 'get')
+    Invoke-Checked 'dart' (@('compile', 'exe', 'bin\portfly.dart', '-o', $Cli) + $cliDefines)
+} finally {
+    Pop-Location
+}
+
 # --- Imzolash (ixtiyoriy) -------------------------------------------------------------------
 $pfx = $null
 if ($env:WINDOWS_CERT_PFX_BASE64) {
@@ -67,6 +81,7 @@ function Sign-File([string]$file) {
     Invoke-Checked $signtool @('sign', '/f', $pfx, '/p', $env:WINDOWS_CERT_PASSWORD, '/fd', 'sha256', '/tr', 'http://timestamp.digicert.com', '/td', 'sha256', $file)
 }
 Sign-File (Join-Path $Release 'portfly.exe')
+Sign-File $Cli
 
 # --- Portable (o'rnatishsiz) ------------------------------------------------------------------
 Log 'Portable'
