@@ -18,7 +18,7 @@ Skriptlarga versiya berilmaydi — yangi chiqarishda faqat `pubspec.yaml` o'zgar
 
 ```
 installers/
-  windows/portfly_app.iss        Inno Setup skripti (AppId doimiy)
+  windows/portfly.iss            Inno Setup skripti (AppId doimiy)
   linux/me.portfly.app.desktop  menyu yorlig'i (.deb va AppImage)
   linux/deb/                            control shabloni, postinst/postrm
   linux/appimage/AppRun                 AppImage kirish nuqtasi
@@ -47,8 +47,8 @@ Talab: Flutter, Visual Studio (C++ desktop va "C++ ATL" — tizim xabarnomalari 
 - Start menyu va ish stoli yorlig'i (ish stoli — o'rnatishda belgilanadigan katakcha, odatiy yoqilgan), uninstaller
   ("Ilovalar va xususiyatlar"), ilova ikonkasi.
 - Odatiy o'rnatish — joriy foydalanuvchi uchun (administrator kerak emas); o'rnatuvchida "barcha foydalanuvchilar" ni tanlash mumkin.
-- **Portable**: zip ochiladi va `Portfly\portfly_app.exe` ishga tushiriladi, o'rnatish kerak emas. Ma'lumotlar baribir
-  `%APPDATA%` da turadi.
+- **Portable**: zip ochiladi va `Portfly\portfly.exe` ishga tushiriladi, o'rnatish kerak emas. Ma'lumotlar baribir
+  `%APPDATA%\Portfly` da turadi (1.0.7 gacha `%APPDATA%\me.portfly\Portfly`, birinchi ochilishda ko'chiriladi).
 - **Yangilash**: `AppId` o'zgarmaydi — yangi installer avvalgi versiyani topadi, ishlab turgan ilovani yopadi va
   o'sha papkaga almashtiradi (eski `data\` tozalanadi). Foydalanuvchi ma'lumotlari (`%APPDATA%`) saqlanadi.
 - Imzolash (ixtiyoriy): `WINDOWS_CERT_PFX_BASE64`, `WINDOWS_CERT_PASSWORD` — exe va installer `signtool` bilan imzolanadi.
@@ -76,7 +76,7 @@ Talab: Flutter, `clang cmake ninja-build pkg-config libgtk-3-dev`
 , `dpkg-deb`, Python + Pillow. `appimagetool`
 birinchi ishga tushirishda `build/tools/` ga yuklab olinadi (yoki `APPIMAGETOOL=<yo'l>`).
 
-- `.deb`: ilova `/opt/portfly_app`, buyruq `/usr/bin/portfly_app` (symlink), menyu yorlig'i
+- `.deb`: ilova `/opt/portfly`, buyruq `/usr/bin/portfly` (symlink; eski `/usr/bin/portfly_app` ham qoldi), menyu yorlig'i
   `/usr/share/applications/me.portfly.app.desktop`, ikonkalar `/usr/share/icons/hicolor/*/apps/`.
   O'rnatish: `sudo apt install ./dist/portfly_*.deb`. Yangilanganda fonda turgan eski nusxa yopiladi (`postinst`).
 - AppImage: o'rnatishsiz ishga tushadi — `chmod +x Portfly-*.AppImage && ./Portfly-*.AppImage`.

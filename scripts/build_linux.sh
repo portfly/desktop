@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Linux: .deb (/opt/portfly_app, /usr/bin symlink, .desktop, ikonka) va AppImage -> dist/
+# Linux: .deb (/opt/portfly, /usr/bin symlink, .desktop, ikonka) va AppImage -> dist/
 #
 #   ./scripts/build_linux.sh
 #
@@ -37,6 +37,9 @@ log ".deb $DEB_VERSION ($DEB_ARCH)"
 mkdir -p "$PKG/DEBIAN" "$PKG/opt/$BINARY" "$PKG/usr/bin" "$PKG/usr/share/applications"
 cp -a "$BUNDLE/." "$PKG/opt/$BINARY/"
 ln -s "/opt/$BINARY/$BINARY" "$PKG/usr/bin/$BINARY"
+ln -s "/opt/$BINARY/$BINARY" "$PKG/usr/bin/portfly_app"
+mkdir -p "$PKG/opt/portfly_app"
+ln -s "/opt/$BINARY/$BINARY" "$PKG/opt/portfly_app/portfly_app"
 install -m 0644 installers/linux/$APP_ID.desktop "$PKG/usr/share/applications/$APP_ID.desktop"
 for png in "$ICONS"/*.png; do
   size="$(basename "$png" .png)"

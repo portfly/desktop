@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/features/auth/presentation/forgot_screen.dart';
+import 'package:portfly/features/auth/presentation/forgot_screen.dart';
 
 import 'support/shell_harness.dart';
 

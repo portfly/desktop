@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:portfly_app/core/network/api_client.dart';
-import 'package:portfly_app/features/messages/application/mentions.dart';
-import 'package:portfly_app/features/messages/data/message_models.dart';
-import 'package:portfly_app/features/messages/data/messages_api.dart';
-import 'package:portfly_app/features/messages/presentation/chat_format.dart';
-import 'package:portfly_app/features/messages/presentation/thread_list.dart';
-import 'package:portfly_app/features/tasks/data/task_models.dart';
+import 'package:portfly/core/network/api_client.dart';
+import 'package:portfly/features/messages/application/mentions.dart';
+import 'package:portfly/features/messages/data/message_models.dart';
+import 'package:portfly/features/messages/data/messages_api.dart';
+import 'package:portfly/features/messages/presentation/chat_format.dart';
+import 'package:portfly/features/messages/presentation/thread_list.dart';
+import 'package:portfly/features/tasks/data/task_models.dart';
 
 Map<String, Object?> userJson(int id, String username, String name) => {'id': id, 'username': username, 'full_name': name, 'photo': null, 'badges': <String>[]};
 

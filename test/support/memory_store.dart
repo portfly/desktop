@@ -1,4 +1,4 @@
-import 'package:portfly_app/core/storage/key_value_store.dart';
+import 'package:portfly/core/storage/key_value_store.dart';
 
 class MemoryStore implements KeyValueStore {
   final Map<String, Map<String, Object?>> json = {};

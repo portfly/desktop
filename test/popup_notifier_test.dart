@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/core/platform/popup_notifier.dart';
-import 'package:portfly_app/core/platform/popup_painter.dart';
-import 'package:portfly_app/core/platform/system_notifier.dart';
-import 'package:portfly_app/core/theme/app_colors.dart';
+import 'package:portfly/core/platform/popup_notifier.dart';
+import 'package:portfly/core/platform/popup_painter.dart';
+import 'package:portfly/core/platform/system_notifier.dart';
+import 'package:portfly/core/theme/app_colors.dart';
 
 PopupStyle _style([TextDirection direction = TextDirection.ltr]) => (colors: AppColors.light, direction: direction);
 

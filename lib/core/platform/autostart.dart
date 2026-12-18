@@ -53,6 +53,12 @@ class Autostart {
     }
   }
 
+  /// Yoqilgan yozuvni joriy dastur yo'li bilan qayta yozadi: dastur nomi yoki joyi o'zgarsa ham kompyuter yonganda ochilaveradi.
+  Future<void> refresh() async {
+    if (!kReleaseMode || defaultTargetPlatform == TargetPlatform.macOS) return;
+    if (await isEnabled() == true) await setEnabled(true);
+  }
+
   File get _entry {
     final env = Platform.environment;
     final config = env['XDG_CONFIG_HOME'];

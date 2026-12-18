@@ -6,7 +6,7 @@ cd "$ROOT"
 
 APP_NAME="Portfly"
 APP_ID="me.portfly.app"
-BINARY="portfly_app"
+BINARY="portfly"
 DIST="$ROOT/dist"
 
 FULL_VERSION="$(sed -n 's/^version:[[:space:]]*\([^[:space:]#]*\).*/\1/p' pubspec.yaml | head -1)"

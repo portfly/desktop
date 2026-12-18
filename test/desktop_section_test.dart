@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/core/platform/autostart.dart';
-import 'package:portfly_app/features/settings/presentation/desktop_section.dart';
+import 'package:portfly/core/platform/autostart.dart';
+import 'package:portfly/features/settings/presentation/desktop_section.dart';
 
 import 'support/shell_harness.dart';
 
@@ -15,6 +15,9 @@ class FakeAutostart implements Autostart {
 
   @override
   Future<void> setEnabled(bool next) async => value = next;
+
+  @override
+  Future<void> refresh() async {}
 }
 
 void main() {

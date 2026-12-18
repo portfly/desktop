@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:portfly_app/core/network/api_client.dart';
-import 'package:portfly_app/core/network/api_exception.dart';
+import 'package:portfly/core/network/api_client.dart';
+import 'package:portfly/core/network/api_exception.dart';
 
 class Tokens implements TokenStore {
   Tokens({this.accessToken, this.refreshToken});

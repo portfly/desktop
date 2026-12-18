@@ -1,6 +1,6 @@
 ; Portfly — Windows installer (Inno Setup 6).
 ; Qo'lda emas, scripts/build_windows.ps1 orqali kompilyatsiya qilinadi — versiya pubspec.yaml dan uzatiladi:
-;   ISCC /DAppVersion=1.2.3 /DAppBuild=45 /DSourceDir=...\Release /DOutputDir=...\dist /DRepoDir=... portfly_app.iss
+;   ISCC /DAppVersion=1.2.3 /DAppBuild=45 /DSourceDir=...\Release /DOutputDir=...\dist /DRepoDir=... portfly.iss
 
 #ifndef AppVersion
   #error AppVersion berilmagan (scripts/build_windows.ps1 dan ishga tushiring)
@@ -19,7 +19,7 @@
 #endif
 
 #define AppName "Portfly"
-#define AppExe "portfly_app.exe"
+#define AppExe "portfly.exe"
 #define AppPublisher "Portfly"
 #define AppUrl "https://portfly.me"
 
@@ -67,6 +67,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [InstallDelete]
 ; Eski versiyaning Flutter resurslari qolib ketmasin (yangilashda toza almashtirish)
 Type: filesandordirs; Name: "{app}\data"
+Type: files; Name: "{app}\portfly_app.exe"
 
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
@@ -74,6 +75,13 @@ Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs 
 [Icons]
 Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
+Name: "{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\{#AppName}"; Filename: "{app}\{#AppExe}"; Check: IsPinned
+
+[Code]
+function IsPinned: Boolean;
+begin
+  Result := FileExists(ExpandConstant('{userappdata}\Microsoft\Internet Explorer\Quick Launch\User Pinned\TaskBar\{#AppName}.lnk'));
+end;
 
 [Registry]
 ; "Kompyuter yonganda ochilsin" yozuvi (ilova o'zi qo'shadi) — o'chirilganda qolib ketmasin

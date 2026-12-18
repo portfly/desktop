@@ -4,13 +4,13 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:portfly_app/core/network/api_client.dart';
-import 'package:portfly_app/features/tasks/application/task_dates.dart';
-import 'package:portfly_app/features/tasks/application/task_filters.dart';
-import 'package:portfly_app/features/tasks/application/task_time.dart';
-import 'package:portfly_app/features/tasks/data/task_models.dart';
-import 'package:portfly_app/features/tasks/data/tasks_api.dart';
-import 'package:portfly_app/l10n/l10n.dart';
+import 'package:portfly/core/network/api_client.dart';
+import 'package:portfly/features/tasks/application/task_dates.dart';
+import 'package:portfly/features/tasks/application/task_filters.dart';
+import 'package:portfly/features/tasks/application/task_time.dart';
+import 'package:portfly/features/tasks/data/task_models.dart';
+import 'package:portfly/features/tasks/data/tasks_api.dart';
+import 'package:portfly/l10n/l10n.dart';
 
 Map<String, Object?> taskJson(
   int id, {

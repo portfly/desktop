@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/features/tasks/application/task_order.dart';
-import 'package:portfly_app/features/tasks/data/task_models.dart';
+import 'package:portfly/features/tasks/application/task_order.dart';
+import 'package:portfly/features/tasks/data/task_models.dart';
 
 TaskItem _task(int id, int order) => TaskItem.fromJson({
   'id': id,

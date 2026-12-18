@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/app/app_settings.dart';
-import 'package:portfly_app/core/format/dates.dart';
-import 'package:portfly_app/core/icons/app_icon.dart';
-import 'package:portfly_app/l10n/l10n.dart';
+import 'package:portfly/app/app_settings.dart';
+import 'package:portfly/core/format/dates.dart';
+import 'package:portfly/core/icons/app_icon.dart';
+import 'package:portfly/l10n/l10n.dart';
 
 void main() {
   for (final code in AppSettings.languages.keys) {

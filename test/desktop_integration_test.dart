@@ -3,11 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:http/testing.dart';
 import 'package:flutter/widgets.dart' show SizedBox;
-import 'package:portfly_app/app/app_services.dart';
-import 'package:portfly_app/app/desktop_integration.dart';
-import 'package:portfly_app/core/platform/autostart.dart';
-import 'package:portfly_app/core/platform/system_tray.dart';
-import 'package:portfly_app/core/platform/window_mode.dart';
+import 'package:portfly/app/app_services.dart';
+import 'package:portfly/app/desktop_integration.dart';
+import 'package:portfly/core/platform/autostart.dart';
+import 'package:portfly/core/platform/system_tray.dart';
+import 'package:portfly/core/platform/window_mode.dart';
 
 import 'desktop_alerts_test.dart' show FakeNotifier;
 import 'support/memory_store.dart';
@@ -103,7 +103,7 @@ void main() {
   });
 
   test('the autostart entry quotes the path', () {
-    expect(autostartEntry('/opt/portfly_app/portfly_app'), contains('Exec="/opt/portfly_app/portfly_app" --hidden\n'));
+    expect(autostartEntry('/opt/portfly/portfly'), contains('Exec="/opt/portfly/portfly" --hidden\n'));
     expect(autostartEntry(r'/home/a b/100%$x'), contains(r'Exec="/home/a b/100%%\\$x" --hidden'));
   });
 }

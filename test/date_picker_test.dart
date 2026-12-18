@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/core/widgets/date_picker.dart';
+import 'package:portfly/core/widgets/date_picker.dart';
 
 import 'support/shell_harness.dart';
 

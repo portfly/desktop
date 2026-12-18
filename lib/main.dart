@@ -25,5 +25,6 @@ Future<void> main(List<String> args) async {
     ),
   );
   AppUpdater.init();
+  const Autostart().refresh();
   services.updates.start();
 }

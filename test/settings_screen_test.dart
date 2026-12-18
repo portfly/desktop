@@ -3,13 +3,13 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:portfly_app/core/widgets/app_button.dart';
-import 'package:portfly_app/core/widgets/app_modal.dart';
-import 'package:portfly_app/features/settings/presentation/plan_sheet.dart';
-import 'package:portfly_app/features/settings/presentation/profile_settings_screen.dart';
-import 'package:portfly_app/features/settings/presentation/security_screen.dart';
-import 'package:portfly_app/features/settings/presentation/settings_screen.dart';
-import 'package:portfly_app/features/settings/presentation/storage_screen.dart';
+import 'package:portfly/core/widgets/app_button.dart';
+import 'package:portfly/core/widgets/app_modal.dart';
+import 'package:portfly/features/settings/presentation/plan_sheet.dart';
+import 'package:portfly/features/settings/presentation/profile_settings_screen.dart';
+import 'package:portfly/features/settings/presentation/security_screen.dart';
+import 'package:portfly/features/settings/presentation/settings_screen.dart';
+import 'package:portfly/features/settings/presentation/storage_screen.dart';
 
 import 'support/shell_harness.dart';
 

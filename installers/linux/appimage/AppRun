@@ -1,4 +1,4 @@
 #!/bin/sh
 # AppImage kirish nuqtasi: Flutter bundle usr/bin ichida (lib/ va data/ yonida)
 HERE="$(dirname "$(readlink -f "$0")")"
-exec "$HERE/usr/bin/portfly_app" "$@"
+exec "$HERE/usr/bin/portfly" "$@"

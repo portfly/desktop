@@ -4,11 +4,11 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:portfly_app/app/app_services.dart';
-import 'package:portfly_app/core/platform/system_notifier.dart';
-import 'package:portfly_app/core/platform/window_mode.dart';
-import 'package:portfly_app/features/notifications/application/desktop_alerts.dart';
-import 'package:portfly_app/features/tasks/data/task_models.dart';
+import 'package:portfly/app/app_services.dart';
+import 'package:portfly/core/platform/system_notifier.dart';
+import 'package:portfly/core/platform/window_mode.dart';
+import 'package:portfly/features/notifications/application/desktop_alerts.dart';
+import 'package:portfly/features/tasks/data/task_models.dart';
 
 import 'support/memory_store.dart';
 import 'support/shell_harness.dart' show accountJson, jsonReply, pageOf;

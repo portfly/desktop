@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:portfly_app/app/shell/update_banner.dart';
-import 'package:portfly_app/core/platform/update_checker.dart';
+import 'package:portfly/app/shell/update_banner.dart';
+import 'package:portfly/core/platform/update_checker.dart';
 
 import 'support/shell_harness.dart';
 

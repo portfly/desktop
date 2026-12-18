@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../platform/data_folder.dart';
+
 abstract interface class KeyValueStore {
   Map<String, Object?>? readJson(String key);
   Future<void> writeJson(String key, Map<String, Object?>? value);
@@ -12,7 +14,10 @@ abstract interface class KeyValueStore {
 class PrefsKeyValueStore implements KeyValueStore {
   PrefsKeyValueStore(this._prefs);
 
-  static Future<PrefsKeyValueStore> create() async => PrefsKeyValueStore(await SharedPreferences.getInstance());
+  static Future<PrefsKeyValueStore> create() async {
+    await useWindowsDataFolder();
+    return PrefsKeyValueStore(await SharedPreferences.getInstance());
+  }
 
   final SharedPreferences _prefs;
 

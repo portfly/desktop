@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/app/router.dart';
-import 'package:portfly_app/features/notifications/application/notification_routes.dart';
+import 'package:portfly/app/router.dart';
+import 'package:portfly/features/notifications/application/notification_routes.dart';
 
 void main() {
   group('routeForNotificationUrl', () {

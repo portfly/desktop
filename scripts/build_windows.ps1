@@ -50,7 +50,7 @@ Log 'flutter build windows'
 Invoke-Checked 'flutter' @('pub', 'get')
 Invoke-Checked 'flutter' (@('build', 'windows', '--release') + $defines)
 $Release = Join-Path $Root 'build\windows\x64\runner\Release'
-if (-not (Test-Path (Join-Path $Release 'portfly_app.exe'))) { throw "Build topilmadi: $Release" }
+if (-not (Test-Path (Join-Path $Release 'portfly.exe'))) { throw "Build topilmadi: $Release" }
 
 # --- Imzolash (ixtiyoriy) -------------------------------------------------------------------
 $pfx = $null
@@ -66,7 +66,7 @@ function Sign-File([string]$file) {
     }
     Invoke-Checked $signtool @('sign', '/f', $pfx, '/p', $env:WINDOWS_CERT_PASSWORD, '/fd', 'sha256', '/tr', 'http://timestamp.digicert.com', '/td', 'sha256', $file)
 }
-Sign-File (Join-Path $Release 'portfly_app.exe')
+Sign-File (Join-Path $Release 'portfly.exe')
 
 # --- Portable (o'rnatishsiz) ------------------------------------------------------------------
 Log 'Portable'
@@ -93,7 +93,7 @@ Invoke-Checked $iscc @(
     "/DSourceDir=$Release",
     "/DOutputDir=$Dist",
     "/DRepoDir=$Root",
-    (Join-Path $Root 'installers\windows\portfly_app.iss')
+    (Join-Path $Root 'installers\windows\portfly.iss')
 )
 $setup = Join-Path $Dist "portfly-setup-$Version.exe"
 Sign-File $setup

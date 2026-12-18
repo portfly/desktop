@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
-import 'package:portfly_app/app/app_services.dart';
-import 'package:portfly_app/core/platform/window_mode.dart';
-import 'package:portfly_app/core/widgets/refresh_on_show.dart';
+import 'package:portfly/app/app_services.dart';
+import 'package:portfly/core/platform/window_mode.dart';
+import 'package:portfly/core/widgets/refresh_on_show.dart';
 
 import 'support/memory_store.dart';
 import 'support/shell_harness.dart';

@@ -1,9 +1,9 @@
 #!/bin/sh
 set -e
 # Soat yonidagi belgida qolgan eski nusxa yopiladi, aks holda ilova qayta ochilganda o'sha ko'rinaveradi
-for pid in $(pidof portfly_app 2>/dev/null || true); do
+for pid in $(pidof portfly portfly_app 2>/dev/null || true); do
   case "$(readlink "/proc/$pid/exe" 2>/dev/null || true)" in
-    /opt/portfly_app/portfly_app*) kill "$pid" 2>/dev/null || true ;;
+    /opt/portfly/portfly*|/opt/portfly_app/portfly_app*) kill "$pid" 2>/dev/null || true ;;
   esac
 done
 # Menyu va ikonka keshini yangilash (bo'lmasa — o'tkazib yuboriladi)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.8
+
+- The program is now called `portfly`: `portfly.exe` on Windows, `/usr/bin/portfly` on Linux. The old `portfly_app` command still works on Linux.
+- On Windows your data now lives in `%APPDATA%\Portfly`. It moves there by itself the first time 1.0.8 opens, and you stay signed in.
+- Opening Portfly when the computer starts keeps working after the update, and a taskbar pin on Windows keeps pointing to Portfly.
+
 ## 1.0.7
 
 - Reply to a chat message: the quote shows above your message, and clicking it jumps to the original.

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/features/settings/data/plan_rows.dart';
-import 'package:portfly_app/features/settings/data/settings_models.dart';
+import 'package:portfly/features/settings/data/plan_rows.dart';
+import 'package:portfly/features/settings/data/settings_models.dart';
 
 void main() {
   test('parses sessions and decides whether the current one is trusted', () {

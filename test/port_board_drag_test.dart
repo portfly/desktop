@@ -6,9 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:portfly_app/core/icons/app_icon.dart';
-import 'package:portfly_app/features/tasks/presentation/port_board.dart';
-import 'package:portfly_app/features/tasks/presentation/task_detail.dart';
+import 'package:portfly/core/icons/app_icon.dart';
+import 'package:portfly/features/tasks/presentation/port_board.dart';
+import 'package:portfly/features/tasks/presentation/task_detail.dart';
 
 import 'support/ports_harness.dart' show portJson;
 import 'support/shell_harness.dart';

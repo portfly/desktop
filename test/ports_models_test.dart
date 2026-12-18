@@ -3,11 +3,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:portfly_app/core/network/api_client.dart';
-import 'package:portfly_app/features/ports/data/document_download.dart';
-import 'package:portfly_app/features/ports/data/money_text.dart';
-import 'package:portfly_app/features/ports/data/port_models.dart';
-import 'package:portfly_app/features/ports/data/ports_api.dart';
+import 'package:portfly/core/network/api_client.dart';
+import 'package:portfly/features/ports/data/document_download.dart';
+import 'package:portfly/features/ports/data/money_text.dart';
+import 'package:portfly/features/ports/data/port_models.dart';
+import 'package:portfly/features/ports/data/ports_api.dart';
 
 import 'support/ports_harness.dart';
 

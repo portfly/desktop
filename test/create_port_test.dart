@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:portfly_app/core/widgets/app_text_field.dart';
-import 'package:portfly_app/features/ports/presentation/create_port_screen.dart';
+import 'package:portfly/core/widgets/app_text_field.dart';
+import 'package:portfly/features/ports/presentation/create_port_screen.dart';
 
 import 'support/ports_harness.dart';
 

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
-import 'package:portfly_app/app/shell/app_scaffold.dart';
-import 'package:portfly_app/app/shell/app_shell.dart';
-import 'package:portfly_app/features/notifications/presentation/notifications_screen.dart';
-import 'package:portfly_app/features/ports/presentation/ports_screen.dart';
-import 'package:portfly_app/features/tasks/presentation/tasks_screen.dart';
+import 'package:portfly/app/shell/app_scaffold.dart';
+import 'package:portfly/app/shell/app_shell.dart';
+import 'package:portfly/features/notifications/presentation/notifications_screen.dart';
+import 'package:portfly/features/ports/presentation/ports_screen.dart';
+import 'package:portfly/features/tasks/presentation/tasks_screen.dart';
 
 import 'support/shell_harness.dart';
 
