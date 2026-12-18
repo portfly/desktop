@@ -3,13 +3,15 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../config/app_config.dart';
 
-const _interval = Duration(hours: 6);
+const _interval = Duration(hours: 1);
 const _retryAfter = Duration(minutes: 15);
+const _staleAfter = Duration(minutes: 15);
 
 class AppRelease {
   const AppRelease({required this.version, required this.url, this.kind, this.size});
@@ -25,7 +27,8 @@ class AppRelease {
   final int? size;
 }
 
-/// Saytdagi oxirgi versiyani tekshiradi. Yangisi chiqqan bo'lsa [value] to'ladi va ilovada xabar ko'rinadi.
+/// Saytdagi oxirgi versiyani soatda bir marta, oynaga qaytilganda esa oxirgi tekshiruv eskirgan bo'lsa darhol tekshiradi.
+/// Yangisi chiqqan bo'lsa [value] to'ladi va tepada "Install" tugmasi chiqadi.
 class UpdateChecker extends ValueNotifier<AppRelease?> {
   UpdateChecker({http.Client? client}) : _injected = client, super(null);
 
@@ -33,15 +36,33 @@ class UpdateChecker extends ValueNotifier<AppRelease?> {
   final version = ValueNotifier<String>('');
   Timer? _timer;
   String? _dismissed;
+  AppLifecycleListener? _lifecycle;
+  DateTime? _checkedAt;
+  bool _checking = false;
 
   Future<void> start() async {
     version.value = (await PackageInfo.fromPlatform()).version;
+    _lifecycle = AppLifecycleListener(onResume: _refreshIfStale, onShow: _refreshIfStale);
     await _cycle();
   }
 
   Future<void> _cycle() async {
-    final done = await check();
-    _timer = Timer(done ? _interval : _retryAfter, _cycle);
+    if (_checking) return;
+    _timer?.cancel();
+    _checking = true;
+    try {
+      final done = await check();
+      if (done) _checkedAt = DateTime.now();
+      _timer = Timer(done ? _interval : _retryAfter, _cycle);
+    } finally {
+      _checking = false;
+    }
+  }
+
+  void _refreshIfStale() {
+    final at = _checkedAt;
+    if (at != null && DateTime.now().difference(at) < _staleAfter) return;
+    unawaited(_cycle());
   }
 
   @visibleForTesting
@@ -89,6 +110,7 @@ class UpdateChecker extends ValueNotifier<AppRelease?> {
   @override
   void dispose() {
     _timer?.cancel();
+    _lifecycle?.dispose();
     version.dispose();
     super.dispose();
   }

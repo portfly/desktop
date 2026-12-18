@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.12
+
+- New versions show up sooner: Portfly checks every hour, and right away when you come back to the window if the last check was more than 15 minutes ago.
+
 ## 1.0.11
 
 - Updates now come only through the Install button at the top. On Windows the separate update window no longer pops up, and on macOS updates are no longer checked in the background with their own window.
