@@ -33,7 +33,7 @@ class TopBarTools extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (!compact) UpdateButton(size: size, gap: gap + 4),
+        if (!compact) UpdateButton(size: size, gap: gap),
         if (!compact && services.window.supported) ...[
           AppIconButton(
             icon: AppIcons.fullscreen,
@@ -51,9 +51,7 @@ class TopBarTools extends StatelessWidget {
   }
 }
 
-const _updateLabelWidth = 1100.0;
-
-/// Yangi versiya chiqqanda yuqori panelda turadi: keng oynada yozuvi bilan, torida faqat ikonka. Bosilganda yangilanish ilova ichida yuklanib o'rnatiladi.
+/// Yangi versiya chiqqanda yuqori panelda boshqa tugmalar qatorida ikonka bo'lib turadi. Bosilganda yangilanish ilova ichida yuklanib o'rnatiladi.
 class UpdateButton extends StatelessWidget {
   const UpdateButton({super.key, this.size = 36, this.gap = 8});
 
@@ -79,57 +77,35 @@ class UpdateButton extends StatelessWidget {
         final c = context.colors;
         final l10n = context.l10n;
         final stage = installer.stage;
-        final busy = stage != UpdateStage.idle;
-        final label = switch (stage) {
-          UpdateStage.downloading => switch (installer.progress) {
-            final share? => l10n.updateDownloading('${(share * 100).round()}'),
-            null => l10n.updateDownloadingPlain,
-          },
-          UpdateStage.installing => l10n.updateInstalling,
-          UpdateStage.idle => l10n.updateInstall(release.version),
-        };
-        final wide = MediaQuery.sizeOf(context).width >= _updateLabelWidth;
-        final height = ToolbarDensity.of(context)?.height ?? context.tap(size);
-        final icon = busy
-            ? SizedBox.square(
-                dimension: 16,
-                child: CircularProgressIndicator(strokeWidth: 2, value: stage == UpdateStage.downloading ? installer.progress : null, color: c.link),
-              )
-            : AppIcon(AppIcons.download, size: 18, strokeWidth: 2, color: c.link);
-        return Padding(
-          padding: EdgeInsetsDirectional.only(end: gap),
-          child: Pressable(
-            onTap: busy ? null : () => _install(context, release),
-            tooltip: wide ? l10n.updateAvailable(release.version) : label,
-            semanticLabel: label,
-            builder: (context, s) => AnimatedContainer(
-              duration: AppDurations.fast,
-              height: height,
-              width: wide ? null : height,
-              padding: wide ? const EdgeInsets.symmetric(horizontal: 12) : null,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: c.accentTint,
-                borderRadius: AppRadius.all(AppRadius.md),
-                border: Border.all(color: s.active ? c.accentLine : Colors.transparent),
+        final Widget button;
+        if (stage == UpdateStage.idle) {
+          button = AppIconButton(icon: AppIcons.download, label: l10n.updateUpgrade, size: size, color: c.link, dot: true, onPressed: () => _install(context, release));
+        } else {
+          final label = switch (stage) {
+            UpdateStage.downloading => switch (installer.progress) {
+              final share? => l10n.updateDownloading('${(share * 100).round()}'),
+              null => l10n.updateDownloadingPlain,
+            },
+            _ => l10n.updateInstalling,
+          };
+          final side = ToolbarDensity.of(context)?.height ?? context.tap(size);
+          button = Tooltip(
+            message: label,
+            child: Semantics(
+              label: label,
+              child: SizedBox.square(
+                dimension: side,
+                child: Center(
+                  child: SizedBox.square(
+                    dimension: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2, value: stage == UpdateStage.downloading ? installer.progress : null, color: c.link),
+                  ),
+                ),
               ),
-              child: wide
-                  ? Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        icon,
-                        const SizedBox(width: 8),
-                        Text(
-                          label,
-                          maxLines: 1,
-                          style: AppText.body.copyWith(fontWeight: FontWeight.w600, color: c.link),
-                        ),
-                      ],
-                    )
-                  : icon,
             ),
-          ),
-        );
+          );
+        }
+        return Padding(padding: EdgeInsetsDirectional.only(end: gap), child: button);
       },
     );
   }

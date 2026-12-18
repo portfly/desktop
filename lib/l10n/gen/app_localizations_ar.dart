@@ -539,14 +539,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get desktopStillRunningHint => 'ستظهر الرسائل الجديدة هنا. لإغلاقه تمامًا، استخدم الأيقونة بجانب الساعة.';
 
   @override
-  String updateAvailable(String version) {
-    return 'يتوفر Portfly $version';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return 'تثبيت $version';
-  }
+  String get updateUpgrade => 'تحديث';
 
   @override
   String updateDownloading(String percent) {

@@ -485,14 +485,7 @@ class AppLocalizationsUz extends AppLocalizations {
   String get desktopStillRunningHint => 'Yangi xabarlar shu yerda chiqadi. Butunlay yopish uchun soat yonidagi belgidan foydalaning.';
 
   @override
-  String updateAvailable(String version) {
-    return 'Portfly $version chiqdi';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return '$version ni o\'rnatish';
-  }
+  String get updateUpgrade => 'Yangilash';
 
   @override
   String updateDownloading(String percent) {

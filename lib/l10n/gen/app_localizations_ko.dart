@@ -485,14 +485,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get desktopStillRunningHint => '새 메시지가 여기에 표시됩니다. 완전히 종료하려면 시계 옆 아이콘을 사용하세요.';
 
   @override
-  String updateAvailable(String version) {
-    return 'Portfly $version 버전이 나왔습니다';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return '$version 설치';
-  }
+  String get updateUpgrade => '업데이트';
 
   @override
   String updateDownloading(String percent) {

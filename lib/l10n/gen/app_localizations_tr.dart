@@ -486,14 +486,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get desktopStillRunningHint => 'Yeni mesajlar burada görünecek. Tamamen kapatmak için saatin yanındaki simgeyi kullanın.';
 
   @override
-  String updateAvailable(String version) {
-    return 'Portfly $version yayınlandı';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return '$version sürümünü yükle';
-  }
+  String get updateUpgrade => 'Güncelle';
 
   @override
   String updateDownloading(String percent) {

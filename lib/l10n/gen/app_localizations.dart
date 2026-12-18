@@ -1005,17 +1005,11 @@ abstract class AppLocalizations {
   /// **'New messages will show up here. To close it completely, use the icon near the clock.'**
   String get desktopStillRunningHint;
 
-  /// No description provided for @updateAvailable.
+  /// No description provided for @updateUpgrade.
   ///
   /// In en, this message translates to:
-  /// **'Portfly {version} is available'**
-  String updateAvailable(String version);
-
-  /// No description provided for @updateInstall.
-  ///
-  /// In en, this message translates to:
-  /// **'Install {version}'**
-  String updateInstall(String version);
+  /// **'Upgrade'**
+  String get updateUpgrade;
 
   /// No description provided for @updateDownloading.
   ///

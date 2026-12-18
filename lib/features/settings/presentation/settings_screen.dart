@@ -10,7 +10,10 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/widgets/display.dart';
 import '../../../core/widgets/pressable.dart';
+import '../../../core/widgets/app_menu.dart';
 import '../../../core/widgets/selection.dart';
+import '../../../core/widgets/sheet_select.dart';
+import '../../../core/widgets/user_badges.dart';
 import '../../../l10n/l10n.dart';
 import 'desktop_section.dart';
 import 'plan_sheet.dart';
@@ -65,7 +68,7 @@ class SettingsScreen extends StatelessWidget {
                                       style: AppText.title.copyWith(fontSize: 17, color: c.textStrong),
                                     ),
                                   ),
-                                  if (account.isVerified) ...[const SizedBox(width: 6), AppIcon(AppIcons.verified, size: 16, color: c.info)],
+                                  if (account.isVerified) const UserBadges(badges: ['verified'], size: 18),
                                 ],
                               ),
                               const SizedBox(height: 4),
@@ -77,7 +80,7 @@ class SettingsScreen extends StatelessWidget {
                                   StatusBadge(
                                     label: account.isPremium ? l10n.homePlanPremium : l10n.settingsPlanFree,
                                     tone: account.isPremium ? BadgeTone.accent : BadgeTone.neutral,
-                                    icon: AppIcons.star,
+                                    icon: account.isPremium ? AppIcons.badgePremium : null,
                                   ),
                                 ],
                               ),
@@ -121,11 +124,33 @@ class SettingsScreen extends StatelessWidget {
             const SizedBox(height: 20),
             Text(l10n.language, style: AppText.caption.copyWith(color: c.textMuted)),
             const SizedBox(height: 7),
-            for (final e in AppSettings.languages.entries)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 6),
-                child: SelectTile(title: e.value, selected: e.key == settings.locale.languageCode, onTap: () => settings.locale = Locale(e.key)),
+            Builder(
+              builder: (field) => FieldTile(
+                text: AppSettings.languages[settings.locale.languageCode],
+                placeholder: l10n.language,
+                onTap: () async {
+                  final anchor = anchorOf(field);
+                  final code = await showAppMenu<String>(
+                    field,
+                    anchor: anchor,
+                    width: anchor.width,
+                    items: [
+                      for (final e in AppSettings.languages.entries) AppMenuItem(value: e.key, label: e.value, selected: e.key == settings.locale.languageCode),
+                    ],
+                  );
+                  if (code != null) settings.locale = Locale(code);
+                },
               ),
+            ),
+            ValueListenableBuilder(
+              valueListenable: services.updates.version,
+              builder: (context, version, _) => version.isEmpty
+                  ? const SizedBox.shrink()
+                  : Padding(
+                      padding: const EdgeInsets.only(top: 18),
+                      child: Text(l10n.settingsDesktopVersion(version), style: AppText.small.copyWith(color: c.textDim)),
+                    ),
+            ),
           ],
         ),
       ),

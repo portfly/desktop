@@ -83,15 +83,6 @@ class _DesktopSectionState extends State<DesktopSection> {
             padding: const EdgeInsets.only(top: 8),
             child: ToggleRow(label: l10n.settingsDesktopAutostart, value: autostart, onChanged: _setAutostart),
           ),
-        ValueListenableBuilder(
-          valueListenable: _services.updates.version,
-          builder: (context, version, _) => version.isEmpty
-              ? const SizedBox.shrink()
-              : Padding(
-                  padding: const EdgeInsets.only(top: 12),
-                  child: Text(l10n.settingsDesktopVersion(version), style: AppText.small.copyWith(color: c.textDim)),
-                ),
-        ),
       ],
     );
   }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.13
+
+- The update button is now a small icon next to full screen. Point at it to see "Upgrade", click to install.
+- Settings are shorter: the language is picked from one dropdown, and the app version is shown at the very end.
+- The verified and Premium marks look like on the website: a blue seal next to your name and a briefcase on the Premium label.
+
 ## 1.0.12
 
 - New versions show up sooner: Portfly checks every hour, and right away when you come back to the window if the last check was more than 15 minutes ago.

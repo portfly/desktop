@@ -2,7 +2,10 @@
 
 enum AppIcons {
   alertTriangle('alert-triangle'),
+  apple('apple'),
   arrowRight('arrow-right', directional: true),
+  badgePremium('badge-premium'),
+  badgeVerified('badge-verified'),
   barChart('bar-chart'),
   bell('bell'),
   bookmark('bookmark'),
@@ -51,6 +54,7 @@ enum AppIcons {
   infoCircle('info-circle'),
   lineChart('line-chart'),
   link('link'),
+  linux('linux'),
   list('list'),
   lock('lock'),
   logout('logout', directional: true),
@@ -95,6 +99,7 @@ enum AppIcons {
   users('users'),
   verified('verified'),
   video('video'),
+  windows('windows'),
   workspaceArt('workspace-art'),
   x('x');
 

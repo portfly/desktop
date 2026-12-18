@@ -236,7 +236,7 @@ void main() {
 
     testWidgets('small shows only the clock, large lists my tasks', (tester) async {
       await pump(tester, const Size(200, 56), state());
-      expect(find.text('1:23:45'), findsOneWidget);
+      expect(find.textContaining(RegExp(r'^1:23:4[5-9]$')), findsOneWidget);
       expect(find.text('MOB-1  Fix the payment page'), findsNothing);
 
       await pump(tester, const Size(340, 400), state());

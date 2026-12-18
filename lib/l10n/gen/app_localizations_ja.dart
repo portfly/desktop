@@ -485,14 +485,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get desktopStillRunningHint => '新しいメッセージはここに表示されます。完全に終了するには、時計の横のアイコンを使ってください。';
 
   @override
-  String updateAvailable(String version) {
-    return 'Portfly $version が利用できます';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return '$version をインストール';
-  }
+  String get updateUpgrade => 'アップデート';
 
   @override
   String updateDownloading(String percent) {

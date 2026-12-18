@@ -6,6 +6,7 @@ import '../../../../core/theme/app_tokens.dart';
 import '../../../../core/format/formatters.dart';
 import '../../../../core/widgets/board.dart';
 import '../../../../core/widgets/display.dart';
+import '../../../../core/widgets/user_badges.dart';
 import '../../../../core/layout/page_width.dart';
 
 const double _sideWidth = 360;
@@ -336,7 +337,7 @@ class PortPerson extends StatelessWidget {
                         style: AppText.body.copyWith(fontWeight: FontWeight.w600, color: c.text),
                       ),
                     ),
-                    if (verified) ...[const SizedBox(width: 4), AppIcon(AppIcons.verified, size: 14, color: c.accentSoft)],
+                    if (verified) const UserBadges(badges: ['verified'], size: 15),
                     if (tag != null) ...[const SizedBox(width: 6), Text(tag!, style: AppText.small.copyWith(color: c.textFaint))],
                   ],
                 ),

@@ -520,14 +520,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get desktopStillRunningHint => 'Новые сообщения будут появляться здесь. Чтобы закрыть полностью, используйте значок возле часов.';
 
   @override
-  String updateAvailable(String version) {
-    return 'Доступна версия Portfly $version';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return 'Установить $version';
-  }
+  String get updateUpgrade => 'Обновить';
 
   @override
   String updateDownloading(String percent) {

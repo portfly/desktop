@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -7,6 +8,7 @@ import 'package:http/testing.dart';
 import 'package:portfly/app/shell/top_bar_tools.dart';
 import 'package:portfly/core/platform/update_checker.dart';
 import 'package:portfly/core/platform/update_installer.dart';
+import 'package:portfly/core/widgets/app_icon_button.dart';
 
 import 'support/shell_harness.dart';
 
@@ -108,38 +110,35 @@ void main() {
 
     testWidgets('is hidden when there is no new version', (tester) async {
       final harness = await open(tester, const Size(1280, 800));
-      expect(find.text('Install 1.2.0'), findsNothing);
-      expect(find.byTooltip('Install 1.2.0'), findsNothing);
-      expect(find.byTooltip('Portfly 1.2.0 is available'), findsNothing);
-      await harness.dispose(tester);
-    });
-
-    testWidgets('shows its label in a wide window', (tester) async {
-      final harness = await open(tester, const Size(1280, 800), release: page);
       expect(find.byType(UpdateButton), findsOneWidget);
-      expect(find.text('Install 1.2.0'), findsOneWidget);
-      expect(find.byTooltip('Portfly 1.2.0 is available'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-
-      harness.services.updates.value = null;
-      await tester.pumpAndSettle();
-      expect(find.text('Install 1.2.0'), findsNothing);
+      expect(find.byTooltip('Upgrade'), findsNothing);
+      expect(find.bySemanticsLabel('Upgrade'), findsNothing);
       await harness.dispose(tester);
     });
 
-    testWidgets('is only an icon with a tooltip in a narrow window', (tester) async {
-      final harness = await open(tester, const Size(900, 700), release: page);
-      expect(find.byType(UpdateButton), findsOneWidget);
-      expect(find.text('Install 1.2.0'), findsNothing);
-      expect(find.byTooltip('Install 1.2.0'), findsOneWidget);
-      expect(tester.takeException(), isNull);
-      await harness.dispose(tester);
-    });
+    for (final size in const [Size(1280, 800), Size(900, 700)]) {
+      testWidgets('is an Upgrade icon without the version at ${size.width.round()}px', (tester) async {
+        final harness = await open(tester, size, release: page);
+        expect(find.byType(UpdateButton), findsOneWidget);
+        expect(find.descendant(of: find.byType(UpdateButton), matching: find.byType(AppIconButton)), findsOneWidget);
+        expect(find.byTooltip('Upgrade'), findsOneWidget);
+        expect(find.bySemanticsLabel('Upgrade'), findsOneWidget);
+        expect(find.descendant(of: find.byType(UpdateButton), matching: find.byType(Text)), findsNothing);
+        expect(find.textContaining('1.2.0'), findsNothing);
+        expect(find.textContaining('Install'), findsNothing);
+        expect(tester.takeException(), isNull);
+
+        harness.services.updates.value = null;
+        await tester.pumpAndSettle();
+        expect(find.byTooltip('Upgrade'), findsNothing);
+        await harness.dispose(tester);
+      });
+    }
 
     testWidgets('a tap hands the release to the installer', (tester) async {
       final launched = fakeLauncher(tester);
       final harness = await open(tester, const Size(1280, 800), release: page);
-      await tester.tap(find.text('Install 1.2.0'));
+      await tester.tap(find.byTooltip('Upgrade'));
       await tester.pumpAndSettle();
       expect(launched, ['https://portfly.me/download']);
       expect(find.textContaining("Couldn't install the update"), findsNothing);
@@ -154,7 +153,7 @@ void main() {
       expect(done(), isTrue);
     }
 
-    testWidgets('shows a plain downloading label while the size is unknown', (tester) async {
+    testWidgets('says Downloading… while the size is unknown and returns to Upgrade after a failure', (tester) async {
       final gate = Completer<http.Response>();
       final harness = ShellHarness((r) {
         if (r.url.path.endsWith('.deb')) return gate.future;
@@ -165,16 +164,19 @@ void main() {
       await tester.pumpAndSettle();
       final installer = harness.services.installer;
 
-      await tester.tap(find.text('Install 1.2.0'));
+      await tester.tap(find.byTooltip('Upgrade'));
       await settleUntil(tester, () => installer.stage == UpdateStage.downloading);
       expect(installer.progress, isNull);
-      expect(find.text('Downloading…'), findsOneWidget);
-      expect(find.descendant(of: find.byType(UpdateButton), matching: find.textContaining('%')), findsNothing);
-      expect(find.text('Install 1.2.0'), findsNothing);
+      expect(find.byTooltip('Downloading…'), findsOneWidget);
+      expect(find.bySemanticsLabel('Downloading…'), findsOneWidget);
+      expect(find.descendant(of: find.byType(UpdateButton), matching: find.byType(CircularProgressIndicator)), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').contains('%')), findsNothing);
+      expect(find.byTooltip('Upgrade'), findsNothing);
 
       gate.complete(http.Response('', 404));
       await settleUntil(tester, () => installer.stage == UpdateStage.idle);
-      expect(find.text('Install 1.2.0'), findsOneWidget);
+      expect(find.byTooltip('Upgrade'), findsOneWidget);
+      expect(find.byTooltip('Downloading…'), findsNothing);
       expect(find.textContaining("Couldn't install the update"), findsOneWidget);
       await tester.pumpAndSettle(const Duration(seconds: 10));
       await harness.dispose(tester);
@@ -183,7 +185,7 @@ void main() {
     testWidgets('a failed install shows a toast', (tester) async {
       final launched = fakeLauncher(tester, opens: false);
       final harness = await open(tester, const Size(900, 700), release: page);
-      await tester.tap(find.byTooltip('Install 1.2.0'));
+      await tester.tap(find.byTooltip('Upgrade'));
       await tester.pump();
       expect(launched, ['https://portfly.me/download']);
       expect(find.textContaining("Couldn't install the update"), findsOneWidget);

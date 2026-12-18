@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:portfly/core/widgets/app_button.dart';
 import 'package:portfly/core/widgets/app_modal.dart';
+import 'package:portfly/core/widgets/sheet_select.dart';
 import 'package:portfly/features/settings/presentation/plan_sheet.dart';
 import 'package:portfly/features/settings/presentation/profile_settings_screen.dart';
 import 'package:portfly/features/settings/presentation/security_screen.dart';
@@ -87,11 +88,48 @@ void main() {
     final harness = ShellHarness((r) => null);
     await harness.pump(tester, const SettingsScreen(), size: tall);
 
+    await tester.tap(find.byType(FieldTile));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Русский'));
     await tester.pumpAndSettle();
 
     expect(harness.services.settings.locale, const Locale('ru'));
     expect(jsonDecode(harness.where('PATCH', '/auth/me/').single.body), {'language': 'ru'});
+  });
+
+  testWidgets('SettingsScreen language field opens a menu and picks a language', (tester) async {
+    final harness = ShellHarness((r) => null);
+    await harness.pump(tester, const SettingsScreen(), size: tall);
+
+    expect(find.byType(FieldTile), findsOneWidget);
+    expect(find.descendant(of: find.byType(FieldTile), matching: find.text('English')), findsOneWidget);
+    expect(find.text("O'zbekcha"), findsNothing);
+
+    await tester.tap(find.byType(FieldTile));
+    await tester.pumpAndSettle();
+    expect(find.text("O'zbekcha"), findsOneWidget);
+    expect(find.text('한국어'), findsOneWidget);
+
+    await tester.tap(find.text("O'zbekcha"));
+    await tester.pumpAndSettle();
+
+    expect(harness.services.settings.locale, const Locale('uz'));
+    expect(find.text('한국어'), findsNothing);
+    expect(find.descendant(of: find.byType(FieldTile), matching: find.text("O'zbekcha")), findsOneWidget);
+  });
+
+  testWidgets('SettingsScreen shows the app version at the very end', (tester) async {
+    final harness = ShellHarness((r) => null);
+    await harness.pump(tester, const SettingsScreen(), size: tall);
+    expect(find.textContaining('Version '), findsNothing);
+
+    harness.services.updates.version.value = '1.0.12';
+    await tester.pumpAndSettle();
+
+    final version = find.text('Version 1.0.12');
+    expect(version, findsOneWidget);
+    final language = tester.getRect(find.byType(FieldTile));
+    expect(tester.getTopLeft(version).dy, greaterThan(language.bottom));
   });
 
   testWidgets('SettingsScreen shows plan usage and the Free vs Premium table', (tester) async {

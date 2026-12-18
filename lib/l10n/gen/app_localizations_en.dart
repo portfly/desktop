@@ -485,14 +485,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get desktopStillRunningHint => 'New messages will show up here. To close it completely, use the icon near the clock.';
 
   @override
-  String updateAvailable(String version) {
-    return 'Portfly $version is available';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return 'Install $version';
-  }
+  String get updateUpgrade => 'Upgrade';
 
   @override
   String updateDownloading(String percent) {

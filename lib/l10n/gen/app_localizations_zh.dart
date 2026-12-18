@@ -485,14 +485,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get desktopStillRunningHint => '新消息会显示在这里。要完全关闭，请使用时钟旁边的图标。';
 
   @override
-  String updateAvailable(String version) {
-    return 'Portfly $version 已发布';
-  }
-
-  @override
-  String updateInstall(String version) {
-    return '安装 $version';
-  }
+  String get updateUpgrade => '升级';
 
   @override
   String updateDownloading(String percent) {
