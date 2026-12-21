@@ -83,7 +83,7 @@ class AppTopBar extends StatelessWidget {
     final corner = onBack != null && !compact;
 
     return WindowCaption(
-      height: onBack == null ? 60 : 52,
+      height: onBack == null ? 52 : kHeaderHeight,
       padding: compact ? 16 : AppSpace.page,
       start: corner ? 0 : null,
       child: Row(
@@ -141,7 +141,7 @@ class _CornerBack extends StatelessWidget {
       builder: (context, s) => AnimatedContainer(
         duration: AppDurations.fast,
         width: 56,
-        height: 52,
+        height: kHeaderHeight,
         alignment: Alignment.center,
         color: s.pressed ? c.surface3 : (s.active ? c.surface2 : Colors.transparent),
         child: AppIcon(AppIcons.chevronLeft, size: 22, color: s.active ? c.text : c.textSecondary),

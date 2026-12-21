@@ -79,10 +79,7 @@ class SegmentedControl<T> extends StatelessWidget {
             top: inset,
             bottom: inset,
             child: DecoratedBox(
-              decoration: BoxDecoration(
-                border: Border.all(color: c.border),
-                borderRadius: AppRadius.all(ToolbarDensity.radius),
-              ),
+              decoration: BoxDecoration(color: c.surface2, borderRadius: AppRadius.all(ToolbarDensity.radius)),
             ),
           ),
           Padding(
@@ -140,7 +137,12 @@ class _Segment<T> extends StatelessWidget {
               if (!iconOnly && option.icon != null) SizedBox(width: raised ? 8 : 6),
             ],
             label: iconOnly ? null : option.label,
-            style: AppText.caption.copyWith(fontSize: raised ? 14 : 13, fontWeight: FontWeight.w600, color: fg, height: 1),
+            style: AppText.caption.copyWith(
+              fontSize: raised && !compact ? 14 : 13,
+              fontWeight: compact ? FontWeight.w500 : FontWeight.w600,
+              color: fg,
+              height: 1,
+            ),
           ),
         );
         return compact ? TapArea(child: box) : box;
@@ -195,7 +197,7 @@ class _Chip<T> extends StatelessWidget {
         final box = AnimatedContainer(
           duration: AppDurations.fast,
           height: density?.height ?? context.tap(36),
-          padding: EdgeInsets.symmetric(horizontal: density == null ? 14 : 12),
+          padding: EdgeInsets.symmetric(horizontal: density == null ? 14 : 10),
           decoration: BoxDecoration(color: bg, borderRadius: AppRadius.all(density == null ? 18 : ToolbarDensity.radius)),
           child: _FitRow(
             leading: [
@@ -208,7 +210,7 @@ class _Chip<T> extends StatelessWidget {
               ],
             ],
             label: option.label,
-            style: AppText.body.copyWith(fontWeight: FontWeight.w500, color: fg, height: 1),
+            style: (density == null ? AppText.body : AppText.caption).copyWith(fontWeight: FontWeight.w500, color: fg, height: 1),
             trailing: [
               if (option.count != null) ...[
                 const SizedBox(width: 6),

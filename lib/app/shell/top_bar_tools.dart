@@ -300,7 +300,7 @@ class _ProfileButton extends StatelessWidget {
               shape: BoxShape.circle,
               border: Border.all(color: active ? c.accentLine : Colors.transparent, width: 2),
             ),
-            child: UserAvatar(name: name, photo: account?.photo, size: ToolbarDensity.of(context) == null ? 30 : 24),
+            child: UserAvatar(name: name, photo: account?.photo, size: (ToolbarDensity.of(context)?.height ?? 36) - 6),
           ),
         );
       },

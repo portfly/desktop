@@ -6,8 +6,8 @@ import 'breakpoints.dart';
 class ToolbarDensity extends InheritedWidget {
   const ToolbarDensity({super.key, required this.height, required super.child});
 
-  static const double regular = 34;
-  static const double fullscreen = 30;
+  static const double regular = 32;
+  static const double fullscreen = 28;
   static const double radius = 8;
 
   final double height;

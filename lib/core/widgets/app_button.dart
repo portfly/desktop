@@ -108,6 +108,9 @@ class AppButton extends StatelessWidget {
     final enabled = onPressed != null && !loading;
     final density = ToolbarDensity.of(context);
     final h = density?.height ?? context.tap(height ?? size.height, size.touchHeight);
+    final font = density == null ? size.font : 13.0;
+    final iconSize = density == null ? size.icon : 15.0;
+    final gap = density == null ? 8.0 : 6.0;
 
     return Pressable(
       onTap: enabled ? onPressed : null,
@@ -120,17 +123,17 @@ class AppButton extends StatelessWidget {
           mainAxisSize: block ? MainAxisSize.max : MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if (loading) _Spinner(color: p.fg) else if (icon != null) AppIcon(icon!, size: size.icon, strokeWidth: 2, color: p.fg),
-            if (loading || icon != null) const SizedBox(width: 8),
+            if (loading) _Spinner(color: p.fg) else if (icon != null) AppIcon(icon!, size: iconSize, strokeWidth: 2, color: p.fg),
+            if (loading || icon != null) SizedBox(width: gap),
             Flexible(
               child: Text(
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: AppText.body.copyWith(fontSize: size.font, fontWeight: FontWeight.w600, color: p.fg, height: 1),
+                style: AppText.body.copyWith(fontSize: font, fontWeight: density == null ? FontWeight.w600 : FontWeight.w500, color: p.fg, height: 1),
               ),
             ),
-            if (iconRight != null) ...[const SizedBox(width: 8), AppIcon(iconRight!, size: size.icon, strokeWidth: 2, color: p.fg)],
+            if (iconRight != null) ...[SizedBox(width: gap), AppIcon(iconRight!, size: iconSize, strokeWidth: 2, color: p.fg)],
             if (trailing != null) ...[
               const SizedBox(width: 8),
               DefaultTextStyle.merge(

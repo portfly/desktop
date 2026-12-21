@@ -57,13 +57,15 @@ class AppIconButton extends StatelessWidget {
             height: size,
             decoration: BoxDecoration(
               color: bg,
-              borderRadius: AppRadius.all(round ? size / 2 : (variant == AppIconButtonVariant.surface ? AppRadius.lg : AppRadius.md)),
+              borderRadius: AppRadius.all(
+                round ? size / 2 : (density != null ? ToolbarDensity.radius : (variant == AppIconButtonVariant.surface ? AppRadius.lg : AppRadius.md)),
+              ),
               border: s.focused ? Border.all(color: c.accentLine, width: 2) : null,
             ),
             child: Stack(
               alignment: Alignment.center,
               children: [
-                AppIcon(icon, size: iconSize, strokeWidth: 1.8, color: fg),
+                AppIcon(icon, size: density == null ? iconSize : iconSize - 1, strokeWidth: 1.8, color: fg),
                 if (dot)
                   PositionedDirectional(
                     top: size * 0.25,

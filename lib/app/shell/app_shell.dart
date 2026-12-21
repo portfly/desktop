@@ -22,7 +22,7 @@ const _unreadInterval = Duration(seconds: 60);
 const _tabChrome = 56.0;
 const _navChrome = 360.0;
 const _navMaxTextScale = 1.2;
-final _tabStyle = AppText.body.copyWith(fontWeight: FontWeight.w600);
+final _tabStyle = AppText.body.copyWith(fontWeight: FontWeight.w500);
 
 typedef _Tab = ({int branch, AppIcons icon, String label, bool dot});
 
@@ -160,14 +160,13 @@ class _TopNav extends StatelessWidget {
   Widget _row(bool full) => LayoutBuilder(
     builder: (context, box) {
       final labels = _labelsFit(context, box.maxWidth);
-      final tools = full ? const ToolbarDensity(height: ToolbarDensity.fullscreen, child: TopBarTools()) : const TopBarTools();
       return Row(
         children: [
-          BrandLogo(size: full ? 22 : 24, showName: labels),
+          BrandLogo(size: full ? 20 : 22, showName: labels),
           SizedBox(width: full ? 14 : 20),
           for (final tab in tabs) _TopTab(tab: tab, active: tab.branch == current, showLabel: labels, compact: full, onTap: () => onTap(tab.branch)),
           const Spacer(),
-          tools,
+          const TopBarTools(),
         ],
       );
     },
@@ -185,7 +184,7 @@ class _TopNav extends StatelessWidget {
       child: SafeArea(
         bottom: false,
         child: WindowCaption(
-          height: 52,
+          height: kHeaderHeight,
           padding: 16,
           child: controls == null ? _row(false) : ListenableBuilder(listenable: controls, builder: (context, _) => _row(controls.fullscreen)),
         ),
@@ -214,34 +213,35 @@ class _TopTab extends StatelessWidget {
       builder: (context, s) {
         final box = AnimatedContainer(
           duration: AppDurations.fast,
-          height: compact ? 30 : 36,
-          width: showLabel ? null : (compact ? 36 : 44),
-          margin: EdgeInsetsDirectional.only(end: compact ? 2 : 6),
+          height: compact ? ToolbarDensity.fullscreen : ToolbarDensity.regular,
+          width: showLabel ? null : (compact ? 34 : 40),
+          margin: EdgeInsetsDirectional.only(end: compact ? 2 : 4),
           padding: EdgeInsets.symmetric(horizontal: showLabel ? (compact ? 10 : 12) : 0),
           alignment: Alignment.center,
-          decoration: BoxDecoration(color: active ? c.accentTint : (s.active ? c.surface2 : null), borderRadius: AppRadius.all(AppRadius.md)),
+          decoration: BoxDecoration(color: active ? c.accentTint : (s.active ? c.surface2 : null), borderRadius: AppRadius.all(ToolbarDensity.radius)),
           child: showLabel
               ? Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _TabIcon(tab: tab, color: color),
+                    _TabIcon(tab: tab, color: color, size: compact ? 18 : 20),
                     SizedBox(width: compact ? 6 : 8),
                     Text(tab.label, maxLines: 1, style: _tabStyle.copyWith(color: active ? c.link : c.textSecondary)),
                   ],
                 )
-              : _TabIcon(tab: tab, color: color),
+              : _TabIcon(tab: tab, color: color, size: compact ? 18 : 20),
         );
-        return compact ? TapArea(child: box) : box;
+        return TapArea(child: box);
       },
     );
   }
 }
 
 class _TabIcon extends StatelessWidget {
-  const _TabIcon({required this.tab, required this.color});
+  const _TabIcon({required this.tab, required this.color, required this.size});
 
   final _Tab tab;
   final Color color;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -249,7 +249,7 @@ class _TabIcon extends StatelessWidget {
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        AppIcon(tab.icon, size: 22, color: color),
+        AppIcon(tab.icon, size: size, color: color),
         if (tab.dot)
           PositionedDirectional(
             top: -2,

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../../core/layout/toolbar_density.dart';
 import '../../core/platform/window_controls.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
@@ -10,12 +11,14 @@ import '../app_services.dart';
 
 enum CaptionStyle { none, macos, custom }
 
+const double kHeaderHeight = 44;
+
 const double kMacWindowButtonsWidth = 72;
 
 const double kCaptionButtonWidth = 46;
 
-const double _fullscreenTrim = 12;
-const double _fullscreenMinHeight = 44;
+const double _fullscreenTrim = 8;
+const double _fullscreenMinHeight = 36;
 
 WindowControls? windowControlsOf(BuildContext context) => context.getInheritedWidgetOfExactType<AppServicesScope>()?.services.window.controls;
 
@@ -46,7 +49,7 @@ class WindowCaption extends StatelessWidget {
       return Container(
         height: height,
         padding: EdgeInsetsDirectional.only(start: start ?? padding, end: padding),
-        child: child,
+        child: ToolbarDensity(height: ToolbarDensity.regular, child: child!),
       );
     }
     return ListenableBuilder(
@@ -68,7 +71,11 @@ class WindowCaption extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   SizedBox(width: mac ? kMacWindowButtonsWidth : start ?? padding),
-                  Expanded(child: child ?? const SizedBox.shrink()),
+                  Expanded(
+                    child: child == null
+                        ? const SizedBox.shrink()
+                        : ToolbarDensity(height: full ? ToolbarDensity.fullscreen : ToolbarDensity.regular, child: child!),
+                  ),
                   SizedBox(width: buttons ? 8 : padding),
                   if (buttons) WindowButtons(controls: controls),
                 ],

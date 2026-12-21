@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.18
+
+- The header is lower, and lower still in full screen, so more of your work fits on the screen.
+- Buttons, tabs and filters in the header and toolbars are smaller and share one style.
+
 ## 1.0.17
 
 - Your sign-in is now kept encrypted in the system keychain: Windows protected storage, macOS Keychain, or the GNOME/KDE keyring on Linux. You stay signed in after the update.
